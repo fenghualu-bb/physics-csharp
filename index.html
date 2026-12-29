@@ -90,6 +90,22 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 .msg{background:var(--soft);border-radius:8px;padding:14px 16px;white-space:pre-wrap;margin:8px 0}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}#toast.on{opacity:1}
 .rd{max-width:760px}
+.errs{border-left:4px solid var(--red);background:var(--soft);padding:10px 14px;margin:12px 0;font-size:15.5px;line-height:1.6}.errs p{margin:4px 0 0}
+.fx{margin:8px 0;background:var(--soft);border-radius:8px;overflow-x:auto;font:14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}
+.ln{display:flex;width:max-content;min-width:100%;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:4px 12px 4px 0;min-height:36px;white-space:pre;font:inherit;color:inherit}
+.ln i{font-style:normal;flex:none;width:2.4em;text-align:right;color:var(--mut)}.ln:disabled{color:inherit}.ln span{white-space:pre}.ln b{color:var(--pen);font-weight:600}.ln .cs{color:var(--red)}.ln .cc{color:var(--mut)}
+.ln.ch{background:var(--sel)}.ln.ok{box-shadow:inset 4px 0 var(--pen)}.ln.no{box-shadow:inset 4px 0 var(--red)}.ln.rt span{color:var(--pen);font-weight:700}
+.ln.on{width:100%;position:sticky;left:0;background:var(--sel);padding-right:8px}.ln.on input{flex:1;min-height:44px;border:2px solid var(--pen);border-radius:6px;background:var(--bg);padding:0 8px;font:16px ui-monospace,Menlo,Consolas,monospace}
+.cap{margin:16px 0 6px;font-size:15px;color:var(--mut)}.cap b{color:var(--ink)}
+.tool{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}.tool button{min-height:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:14px;line-height:1.3;padding:4px}.tool small{display:block;color:var(--mut);font-size:13px}
+.win{border:1px solid #6b7280;background:#f0f0f0;color:#111;max-width:420px}.win.on{outline:2px dashed var(--pen);outline-offset:2px}
+.tb{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;border:0;background:#fff;color:#111;min-height:40px;padding:0 10px;font-size:15px;text-align:left}.tb i{font-style:normal;color:#444;flex:none}.tb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd{min-height:130px;padding:12px;cursor:pointer}.bd>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.bd>p{color:#666;text-align:center;margin:36px 0;font-size:14px}
+.u{border:1px solid transparent;background:none;color:#111;min-height:36px;padding:2px 6px;font-size:15px;line-height:1.2;max-width:100%;overflow-wrap:anywhere;text-align:left}.u i{font-style:normal}
+.u.TextBox{background:#fff;border-color:#7a7a7a;min-width:110px}.u.ComboBox{background:#fff;border-color:#7a7a7a;min-width:90px;display:flex;justify-content:space-between;gap:8px}.u.Button{background:#e1e1e1;border-color:#8a8a8a;min-width:76px;text-align:center}.u[data-dim]{color:#888}.u.on{outline:2px dashed #1a45c4;outline-offset:1px}
+.tray{border:1px solid var(--line);border-top:0;max-width:420px;padding:6px;background:var(--soft)}.u.Timer{color:var(--ink)}
+.pg{border:1px solid var(--line);max-width:420px}.pg label{display:grid;grid-template-columns:44% 56%;border-top:1px solid var(--line);align-items:center;font-size:15px}.pg label:first-child{border-top:0}.pg span{padding:0 10px;overflow-wrap:anywhere}.pg input,.pg select{width:100%;min-height:42px;border:0;border-left:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;border-radius:0}
+.tb2{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:16px;line-height:1.55}.tb2 td{border-top:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}.tb2 td:first-child{width:38%;font-weight:600;overflow-wrap:anywhere}
 @media(min-width:900px){
  .learn{display:grid;grid-template-columns:290px minmax(0,1fr);gap:48px}.side{display:block;position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow-y:auto}.pick,.pick-l{display:none}
  .side h2{font-size:15px;margin:16px 0 4px;color:var(--mut)}.side button{display:flex;width:100%;gap:8px;text-align:left;border:0;background:none;padding:7px 10px;border-radius:6px;font-size:15.5px;line-height:1.5}.side button:hover{background:var(--soft)}.side button[aria-current=true]{background:var(--sel);color:var(--pen);font-weight:700}.side i{font-style:normal;margin-left:auto;color:var(--pen);flex:none}
@@ -797,6 +813,474 @@ class Program
 }`,[['using System;','usingSystem;'],['class 和 static void Main','class'+W+'\\{.*staticvoidMain\\('],['定义数组 int[] a = …','int\\[\\]'+W+'='],['和从 0 开始',W+'=0[,;]'],['最大值先等于第一个元素','='+W+'\\[0\\]'],['循环到 Length','(for\\(.*<'+W+'\\.Length|foreach\\(int'+W+'in)'],['累加 +=','('+W+'\\+=|('+W+')=\\2\\+)'],['比较并更新最大值','if\\(.*[<>].*\\)'],['平均值先转 double','(\\(double\\)|\\*1\\.0|1\\.0\\*|/\\(double\\))'],['输出结果','Console\\.WriteLine\\(']]);
 
 
+/* C# 机考题型：VS 操作、拖控件改属性、窗体补空、改错、写程序。g 是题型，决定不同机考形式下的先后 */
+
+const sampleN=(a,k)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rint(0,i);[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,k).sort((x,y)=>x-y);};
+const G0={c17:'w',c7:'o',c8:'o',c12:'o',c13:'o',c22:'o',c23:'d',c24:'d',c25:'d',c18:'k',c19:'k',c20:'k',c21:'k'};
+const P0={c17:'a',c21:'a',c13:'b',c22:'b',c25:'b',c1:'b',c2:'b',c3:'b',c4:'c',c5:'c',c6:'b',c9:'b',c10:'c',c11:'b',c14:'b',c15:'c',c16:'c'};
+const T0={c17:'补空：加减乘按钮',c7:'补空：写一个类',c8:'补空：属性 get 和 set',c12:'补空：抽象类加多态',c13:'补空：接口和 base',c22:'补空：冒泡排序',c23:'写程序：学生类',c24:'写程序：图形抽象类',c25:'写程序：数组统计',c18:'选择：类型和基础概念',c19:'选择：类和方法',c20:'选择：抽象类和接口',c21:'选择：窗体控件和集合'};
+for(const x of C){x.g=G0[x.id]||'r';if(P0[x.id])x.pri=P0[x.id];x.t=T0[x.id]||'读程序：'+x.t;}
+
+/* ---------- VS 操作 ---------- */
+const V0='0 VS 操作和报错',W6='6 委托和窗体';
+bankc('m1',V0,'a','上机：从打开到交卷','打开 .sln → 改属性、写代码 → Ctrl+F5 运行 → 看结果 → 全部保存 → 按要求交。','F4 属性窗口，Ctrl+F5 运行，Shift+F5 停止，Ctrl+Shift+S 全部保存','每做完一小步就运行一次。一次写很多再运行，报错会堆在一起找不到。',[
+ ['考试文件夹里有一个现成的工程，应该双击哪个文件打开？',['扩展名是 .sln 的文件','扩展名是 .cs 的文件','扩展名是 .exe 的文件','bin 文件夹里的文件'],'.sln 是解决方案，双击它，窗体和代码才会一起打开。只打开 .cs 不能运行。'],
+ ['想改按钮上显示的字，最快的做法是：',['单击按钮，在属性窗口改 Text','双击按钮，在代码里写','在按钮上直接打字','改按钮的 Name'],'单击选中，属性窗口（没有就按 F4）里改 Text。双击是写代码用的。'],
+ ['给按钮写单击代码，第一步是：',['在设计界面双击这个按钮','自己在代码里打出整个方法','在 Program.cs 里写','在属性窗口改 Click'],'双击会自动生成方法，并且把按钮和方法连起来。自己打出来的方法没有连上，点按钮不会有反应。'],
+ ['窗体界面不见了，只看到代码，怎么回到设计界面？',['在解决方案资源管理器里双击 Form1.cs','重新建一个工程','关掉 Visual Studio 重开','按 F5'],'双击 Form1.cs，或者在代码里按 Shift+F7。'],
+ ['运行程序，不进入调试的快捷键是：',['Ctrl+F5','F9','F4','Ctrl+S'],'Ctrl+F5。控制台程序用它运行，黑窗口不会一闪就关。'],
+ ['代码突然改不动了，最可能是因为：',['程序还在运行，先关掉它的窗口或按 Shift+F5','文件坏了','键盘坏了','工程过期了'],'用 F5 运行时，代码可能被锁住；用 Ctrl+F5 运行时能改，但窗口没关，下一次生成会失败。先关掉再改最稳。'],
+ ['运行时弹出“存在生成错误，是否继续并运行上次的成功生成？”，应该选：',['否，回去看错误列表','是，继续运行','关掉 Visual Studio','不管它，直接交卷'],'选“是”运行的是旧程序，你会以为改了没用。选“否”，去改错误列表里的第一条。'],
+ ['错误列表里有 8 条错误，先改哪一条？',['第一条','最后一条','随便一条','字最多的一条'],'后面的错误常常是第一条引起的。改完第一条就重新生成一次。'],
+ ['不小心双击了窗体，多出来一个空的 Form1_Load，应该：',['留着不管','只把这段代码删掉','删掉整个窗体','重做一遍'],'空方法没有影响。只删代码不删连接，反而会报错。'],
+ ['交卷之前，要确认的是：',['全部保存，并且文件在指定的文件夹里','把代码背一遍','把工程删掉重建','只保存当前文件'],'Ctrl+Shift+S 全部保存，再到文件夹里看一眼修改时间。题目说“原文件名保存”就不要改名。'],
+ ['一个解决方案里有好几个项目，运行出来的不是你做的那题，应该：',['右键那个项目，设为启动项目','删掉别的项目','重新建工程','改窗体标题'],'右键项目，选“设为启动项目”，再运行。'],
+ ['网页自动判分的题要求输出 15，你的程序输出“结果是15”，会怎样？',['判错，要一字不差','判对，意思一样','扣一半分','由老师再看'],'自动判分是拿输出逐字比较的。题目没要求的提示文字一个都不要多写。'],
+ ['在 Form1.cs 里自己加一个新类，应该写在哪里？',['Form1 类的后面，或者新建一个类文件','Form1 类的前面','按钮单击方法的里面','Program.cs 的 Main 里面'],'窗体类必须是文件里的第一个类，写在它前面，设计界面会打不开。']]);
+
+bankc('m10',V0,'a','看懂报错，知道改哪里','先看编号和行号，双击错误跳到那一行，看那一行和它的上一行。','CS1002 少分号，CS0103 名字写错，CS0029 类型不对','不同版本的提示文字略有不同，看编号最准。',[
+ ['CS1002：应输入 ;',['这一行或上一行末尾少了分号','少了大括号','变量名写错','少了 using'],'提示的位置常常在下一行，要往上看一行。'],
+ ['CS0103：当前上下文中不存在名称“txtNmae”',['名字拼错了，或者变量没有定义','少了分号','类型不对','少了返回值'],'先核对拼写和大小写，再看控件的 Name 是不是真的改成了这个名字。'],
+ ['CS0029：无法将类型“string”隐式转换为“int”',['要用 int.Parse 转换','要加分号','要加 public','要加 using'],'文本框和 ReadLine 得到的都是字符串，用 int.Parse(…) 转成整数。'],
+ ['CS0029：无法将类型“double”隐式转换为“string”',['后面加 .ToString()','前面加 double.Parse','加分号','改成 int'],'要放进 Text 的必须是字符串，数字后面加 .ToString()。'],
+ ['CS0029：无法将类型“int”隐式转换为“bool”，出错行是 if (n = 0)',['= 改成 ==','0 改成 1','if 改成 while','n 改成 bool'],'一个等号是赋值，两个等号才是判断。'],
+ ['CS1513：应输入 }',['少了右大括号','少了分号','少了右小括号','多了一个类'],'从下往上数大括号，每个 { 都要有对应的 }。'],
+ ['CS0161：并非所有的代码路径都返回值',['方法有返回类型，却少写了 return','参数写多了','方法名写错','少了 static'],'返回类型不是 void，每条路都要有 return。'],
+ ['CS0122：“Student.name”不可访问，因为它具有一定的保护级别',['name 是 private，改用公开的属性 Name','name 拼错了','少了 new','少了 return'],'类外面不能碰 private 字段，要用 public 的属性或方法。'],
+ ['CS0534：“Circle”不实现继承的抽象成员“Shape.Area()”',['子类里要写 public override … Area()','父类要去掉 abstract','子类要写 new','要多写一个构造函数'],'继承抽象类，就要把抽象方法全部重写。'],
+ ['CS1061：“Form1”未包含“button1_Click”的定义',['删了事件方法，但连接还在，把报错的那一行删掉','按钮坏了','少了 using','窗体改名了'],'双击错误，会跳到 Form1.Designer.cs，删掉写着 button1_Click 的那一行。'],
+ ['CS1056：意外的字符“；”',['用了中文标点，换成英文的','少了分号','多了一个空格','字符串没加引号'],'写代码前切到英文输入法。分号、括号、引号、逗号都要是英文的。'],
+ ['CS0246：未能找到类型或命名空间名“List<>”',['文件最上面少了 using System.Collections.Generic;','少了分号','少了 new','List 要小写'],'没拼错的话，就是少了 using。'],
+ ['运行时弹出“输入字符串的格式不正确”',['要转成数字的文本框是空的，或者里面不是数字','少了分号','控件名写错','除数是 0'],'这是运行时的错误，用 try 和 catch 接住，弹出提示。'],
+ ['运行时弹出“索引超出了数组界限”',['循环条件多写了等号，应该是 i < a.Length','数组没有排序','数组名写错','少了 break'],'下标最大是 Length - 1，所以用小于号，不用小于等于。']]);
+
+bankc('m3',W6,'a','选对事件','题目说“当……时”，就是在问事件。在属性窗口点闪电图标，双击事件名，就会生成方法。','点击 Click，改选 SelectedIndexChanged，到时间 Tick，打开窗体 Load','双击控件只会生成它最常用的那个事件，别的事件要到闪电图标里找。',[
+ ['“单击按钮时，计算总价”，写在哪个事件里？',['Click','Load','Tick','TextChanged'],'按钮的单击事件是 Click，双击按钮就生成。'],
+ ['“当下拉框选择的月份改变时”，写在下拉框的哪个事件里？',['SelectedIndexChanged','Click','Load','TextAlign'],'ComboBox 和 ListBox 改选都是 SelectedIndexChanged，双击下拉框就生成。'],
+ ['“每隔 1 秒更新一次时间”，代码写在：',['timer1 的 Tick','窗体的 Click','按钮的 Load','timer1 的 Interval'],'Interval 是间隔，是属性。到时间执行的代码写在 Tick 事件里。'],
+ ['“程序启动时，下拉框里就有 12 个月份”，代码写在：',['窗体的 Load','按钮的 Click','下拉框的 SelectedIndexChanged','timer1 的 Tick'],'窗体一打开就要做的事写在 Form1_Load，双击窗体空白处生成。'],
+ ['“文本框内容一变，字数标签就跟着变”，写在文本框的：',['TextChanged','Click','ReadOnly','Load'],'TextChanged：内容每变一次就执行一次。'],
+ ['“切换单选按钮时，价格马上更新”，写在单选按钮的：',['CheckedChanged','Checked','SelectedIndex','Load'],'Checked 是属性，CheckedChanged 才是事件。'],
+ ['“在窗体上按方向键，方块移动”，写在窗体的：',['KeyDown','Click','Load','Resize'],'按下键盘是 KeyDown，方向键用 e.KeyCode 判断。'],
+ ['“单击退出按钮，关闭窗体”，Click 里写：',['this.Close();','this.Stop();','this.Delete();','this.Hidden();'],'关闭当前窗体用 Close。退出整个程序用 Application.Exit()。'],
+ ['属性窗口里，切换到事件列表要点：',['闪电图标','扳手图标','字母 A 图标','放大镜图标'],'闪电图标是事件，它左边的图标是属性。'],
+ ['把别人的 button1_Click 代码粘贴进来，点按钮没反应，原因是：',['按钮的 Click 没有连到这个方法','代码太长','少了注释','按钮太小'],'先双击按钮生成空方法，再把大括号里面的内容粘进去。']]);
+
+/* ---------- 拖控件、改属性 ---------- */
+const YN=['True','False'],CLR=['ControlText','Black','Red','Blue','Green','Gray','LightGray'],BG=['Control','White','LightBlue','LightYellow','Pink','LightGreen'];
+const UIP={ // 属性名、默认值、可选值；名字和 VS 属性窗口里的一样
+ Form:{n:'窗体',p:[['Name','Form1'],['BackColor','Control',BG],['Font.Size','9'],['MaximizeBox','True',YN],['Size','300, 300'],['Text','Form1']]},
+ Label:{n:'标签',b:'label',p:[['Name','*'],['Font.Size','9'],['ForeColor','ControlText',CLR],['Text','*'],['Visible','True',YN]]},
+ TextBox:{n:'文本框',b:'textBox',p:[['Name','*'],['ForeColor','ControlText',CLR],['MaxLength','32767'],['Multiline','False',YN],['PasswordChar',''],['ReadOnly','False',YN],['Text','']]},
+ Button:{n:'按钮',b:'button',p:[['Name','*'],['Enabled','True',YN],['Size','75, 23'],['Text','*']]},
+ RadioButton:{n:'单选按钮',b:'radioButton',p:[['Name','*'],['Checked','False',YN],['Text','*']]},
+ CheckBox:{n:'复选框',b:'checkBox',p:[['Name','*'],['Checked','False',YN],['Text','*']]},
+ ComboBox:{n:'下拉框',b:'comboBox',p:[['Name','*'],['DropDownStyle','DropDown',['DropDown','DropDownList','Simple']],['Items',''],['Text','']]},
+ Timer:{n:'计时器',b:'timer',p:[['Name','*'],['Enabled','False',YN],['Interval','100']]}};
+const uiNew=(type,k)=>{const o={};for(const [p,d] of UIP[type].p)o[p]=d==='*'?UIP[type].b+k:d;return{t:type,p:o};};
+const UISC=[ // 每个场景：[控件类型, 属性要求, 题目里的说法]
+ ({ti,nm,cl})=>({title:'登记窗体',req:[['Form',{Text:ti,Size:'320, 240'},`把窗体标题改为“${ti}”，大小改为 320 × 240`],['Label',{Text:nm},`添加一个标签，显示“${nm}”`],['TextBox',{Name:'txtName',Text:'请输入',ForeColor:cl},`在标签右边添加文本框，名称 txtName，内容“请输入”，文字颜色 ${cl}`],['RadioButton',{Name:'rdbMale',Text:'男',Checked:'True'},'添加单选按钮，名称 rdbMale，显示“男”，设为选中'],['RadioButton',{Name:'rdbFemale',Text:'女'},'添加单选按钮，名称 rdbFemale，显示“女”'],['Button',{Name:'btnOK',Text:'确定'},'添加按钮，名称 btnOK，显示“确定”']]}),
+ ({mx,lo})=>({title:'登录窗体',req:[['Form',{Text:'用户登录',MaximizeBox:'False'},'把窗体标题改为“用户登录”，不允许最大化'],['Label',{Text:'用户名'},'添加标签，显示“用户名”'],['TextBox',{Name:'txtUser',MaxLength:String(mx)},`在它右边添加文本框，名称 txtUser，最多输入 ${mx} 个字符`],['Label',{Text:'密码'},'添加标签，显示“密码”'],['TextBox',{Name:'txtPwd',PasswordChar:'*'},'在它右边添加文本框，名称 txtPwd，输入时显示 *'],['Button',{Name:'btnLogin',Text:lo},`添加按钮，名称 btnLogin，显示“${lo}”`]]}),
+ ({fs,iv})=>({title:'计时窗体',req:[['Form',{Text:'计时器',BackColor:'LightYellow'},'把窗体标题改为“计时器”，背景颜色改为 LightYellow'],['Label',{Name:'lblTime',Text:'0','Font.Size':String(fs)},`添加标签，名称 lblTime，显示“0”，字号 ${fs}`],['Button',{Name:'btnStart',Text:'开始'},'添加按钮，名称 btnStart，显示“开始”'],['Button',{Name:'btnStop',Text:'停止',Enabled:'False'},'添加按钮，名称 btnStop，显示“停止”，初始不可用'],['Timer',{Interval:String(iv*1000)},`添加计时器，每 ${iv} 秒触发一次`]]}),
+ ({ti})=>({title:'计算窗体',req:[['Form',{Text:ti+'计算'},`把窗体标题改为“${ti}计算”`],['TextBox',{Name:'txtA'},'添加文本框，名称 txtA'],['ComboBox',{Name:'cmbOp',Items:'加,减,乘',DropDownStyle:'DropDownList'},'添加下拉框，名称 cmbOp，选项为 加、减、乘，只能选不能输入'],['TextBox',{Name:'txtB'},'添加文本框，名称 txtB'],['Button',{Name:'btnCalc',Text:'计算'},'添加按钮，名称 btnCalc，显示“计算”'],['TextBox',{Name:'txtResult',ReadOnly:'True'},'添加文本框，名称 txtResult，设为只读']]})];
+const UIHOW={Text:'界面上显示的字',Name:'代码里用的名字',Size:'写成“宽, 高”','Font.Size':'点 Font 左边的加号展开，改 Size',ForeColor:'文字颜色',BackColor:'背景颜色',Checked:'True 就是选中',PasswordChar:'填一个 *',MaxLength:'最多几个字符',MaximizeBox:'False 就不能最大化',Enabled:'False 就是灰的，不能点',Interval:'单位是毫秒，1 秒填 1000',Items:'点右边的三个点，每行写一个',DropDownStyle:'DropDownList 只能选不能输入',ReadOnly:'True 就不能改'};
+addc({id:'m2',g:'u',ch:W6,pri:'a',t:'操作题：拖控件、改属性',see:'这种题不用写代码：从工具箱拖控件，在属性窗口改属性。一条要求对应一个属性。',f:'Name 是代码里的名字，Text 是界面上的字',trap:'改完名称再写代码。先双击按钮再改 Name，方法名还是旧的，看着乱，但不影响运行。',ui:true,
+ ex:{i:0,ti:'基本信息',nm:'姓名',cl:'Gray'},rnd:()=>{const i=rint(0,3);return{i,ti:pick(i===3?['简单','整数','购物']:['学生登记','会员信息','报名信息']),nm:pick(['姓名','学号','班级']),cl:pick(['Gray','Blue','Red']),mx:pick([6,8,10,12]),lo:pick(['登录','进入']),fs:pick([16,18,20]),iv:pick([1,2,5])};},
+ make:p=>{const s=UISC[p.i](p);return{q:`按要求完成${s.title}。`,list:s.req.map(r=>r[2]),steps:s.req.map(([t,o],i)=>`${t==='Form'?'单击窗体空白处':`从工具箱拖一个 ${t}（${UIP[t].n}）`}，在属性窗口改：${Object.keys(o).map(k=>`${k} 填 ${o[k]}${UIHOW[k]&&k!=='Text'&&k!=='Name'?`（${UIHOW[k]}）`:''}`).join('；')}。`),ans:[{k:'ui',req:s.req}]};}});
+
+/* ---------- 随机挖空：⟦答案¦别的写法~为什么⟧ ---------- */
+const holes=src=>{const B=[];const code=src.replace(/⟦([^~⟧]+)~([^⟧]+)⟧/g,(m,a,w)=>{B.push({acc:a.split('¦'),why:w});return '\u0001'+(B.length-1)+'\u0002';});return{code,B};};
+const cloze=(id,g,ch,pri,t,see,f,trap,n,vars)=>{const H=vars.map(v=>({q:v[0],...holes(v[1])}));
+ addc({id,g,ch,pri,t,see,f,trap,ex:{i:0,b:H[0].B.map((_,i)=>i)},rnd:()=>{const i=rint(0,H.length-1);return{i,b:sampleN(H[i].B.map((_,k)=>k),Math.min(n,H[i].B.length))};},
+ make:({i,b})=>{const h=H[i];return{q:h.q,code:h.code.replace(/\u0001(\d+)\u0002/g,(m,k)=>b.includes(+k)?`⟦${b.indexOf(+k)}⟧`:h.B[+k].acc[0]),steps:b.map(k=>`${h.B[k].acc[0]}：${h.B[k].why}`),ans:b.map(k=>blk(h.B[k].acc))};}});};
+
+const shape=(cn,en,fld,zh,expr)=>[`窗体上有文本框 txtNum、按钮 btnArea、标签 lblArea。输入${zh}，单击按钮显示${cn}的面积；输入负数提示“负数无效”；输入的不是数字时显示异常信息。补全程序。`,`// ${en}.cs
+class ${en}
+{
+    private double ${fld};
+    ⟦public~外面要用的成员写 public。⟧ ${en}(double ${fld})
+    {
+        ⟦this~字段和参数同名时，用 this 指字段。⟧.${fld} = ${fld};
+    }
+    public double GetArea()
+    {
+        ⟦return~有返回类型的方法用 return 交出结果。⟧ ${expr};
+    }
+}
+// Form1.cs
+private void btnArea_Click(object sender, EventArgs e)
+{
+    ⟦try~可能出错的代码放在 try 里。⟧
+    {
+        double x = ⟦double.Parse¦Convert.ToDouble~文本框里是字符串，转成小数用 double.Parse。⟧(txtNum.⟦Text~文本框的内容在 Text 里。⟧);
+        if (x ⟦<~负数就是小于 0。⟧ 0)
+        {
+            ⟦MessageBox~弹出提示用 MessageBox.Show。⟧.Show("负数无效");
+            return;
+        }
+        ${en} s = ⟦new~创建对象用 new。⟧ ${en}(x);
+        lblArea.Text = s.GetArea().⟦ToString~数字放进 Text 前要转成字符串。⟧();
+    }
+    ⟦catch~出错以后跳到 catch。⟧ (Exception ex)
+    {
+        MessageBox.Show(ex.⟦Message~异常的说明文字在 Message 里。⟧);
+    }
+}`];
+cloze('m4','w',W6,'a','补空：求面积的窗体','分两块看：类负责算，按钮负责取数、调用、显示。','取 Text → Parse → new 对象 → 调方法 → ToString','只填空，不要多加语句。填完马上运行，输入 3、-1、abc 各试一次。',6,[
+ shape('正方形','Square','side','边长','side * side'),shape('圆','Circle','r','半径','Math.PI * r * r'),shape('正方体表面','Cube','a','棱长','6 * a * a')]);
+
+const TK=[['每隔 1 秒，窗体背景换一种随机颜色。补全程序。',`Random r = new Random();
+private void Form1_⟦Load~窗体打开时执行的是 Load。⟧(object sender, EventArgs e)
+{
+    timer1.⟦Interval~间隔时间，单位毫秒。⟧ = ⟦1000~1 秒是 1000 毫秒。⟧;
+    timer1.⟦Enabled~True 表示开始计时，也可以写 timer1.Start();。⟧ = true;
+}
+private void timer1_⟦Tick~到时间触发的事件叫 Tick。⟧(object sender, EventArgs e)
+{
+    int a = r.⟦Next~取随机整数用 Next，Next(256) 得到 0 到 255。⟧(256);
+    int b = r.Next(256);
+    int c = r.Next(256);
+    this.⟦BackColor~背景颜色是 BackColor。⟧ = Color.⟦FromArgb~用红绿蓝三个数配颜色。⟧(a, b, c);
+}`],
+['单击“开始”，从 10 开始每秒减 1，减到 0 停止并弹出“时间到”。补全程序。',`int left = 10;
+private void btnStart_⟦Click~按钮单击事件。⟧(object sender, EventArgs e)
+{
+    timer1.⟦Interval~间隔时间，单位毫秒。⟧ = ⟦1000~1 秒是 1000 毫秒。⟧;
+    timer1.⟦Start~开始计时，和 Enabled = true 一样。⟧();
+}
+private void timer1_⟦Tick~到时间触发的事件叫 Tick。⟧(object sender, EventArgs e)
+{
+    ⟦left--¦left-=1¦left=left-1¦--left~每次减 1。⟧;
+    lblTime.Text = left.⟦ToString~数字放进 Text 前要转成字符串。⟧();
+    if (left ⟦==¦<=~判断相等用两个等号。⟧ 0)
+    {
+        timer1.⟦Stop~停止计时。⟧();
+        ⟦MessageBox~弹出提示用 MessageBox.Show。⟧.Show("时间到");
+    }
+}`],
+['窗体打开后，标签 lblNow 每秒显示一次当前时间。补全程序。',`private void Form1_⟦Load~窗体打开时执行的是 Load。⟧(object sender, EventArgs e)
+{
+    timer1.⟦Interval~间隔时间，单位毫秒。⟧ = ⟦1000~1 秒是 1000 毫秒。⟧;
+    timer1.⟦Enabled~True 表示开始计时，也可以写 timer1.Start();。⟧ = ⟦true~代码里的 true 是小写。⟧;
+}
+private void timer1_⟦Tick~到时间触发的事件叫 Tick。⟧(object sender, EventArgs e)
+{
+    lblNow.⟦Text~标签显示的字在 Text 里。⟧ = ⟦DateTime~当前时间是 DateTime.Now。⟧.Now.ToString();
+}`]];
+cloze('m5','w',W6,'a','补空：计时器','看到“每隔几秒”就想三样：Interval 设间隔，Enabled 打开，代码写在 Tick。','Interval = 1000，Enabled = true，Tick 里写代码','忘了 Enabled = true 或 Start()，运行起来就没有任何反应。',5,TK);
+
+cloze('m6','w',W6,'b','补空：下拉框联动','先清空，再循环添加。选中的是第几个看 SelectedIndex，从 0 开始。','Items.Clear()，Items.Add(…)，SelectedIndex','忘了 Clear，每改一次选择，选项就越堆越多。',6,[
+['选择月份后，日期下拉框里的天数跟着变（2 月按 28 天）。单击“退出”关闭窗体。补全程序。',`void ChangeDay()
+{
+    int m = cmbMonth.⟦SelectedIndex~选中第几项，从 0 开始，所以加 1 才是月份。⟧ + 1;
+    int days;
+    ⟦switch~后面跟着 case，用 switch。⟧ (m)
+    {
+        case 2: days = 28; ⟦break~每个 case 都要以 break 结束。⟧;
+        case 4: case 6: case 9: case 11: days = 30; break;
+        ⟦default~其余情况用 default。⟧: days = 31; break;
+    }
+    cmbDay.Items.⟦Clear~先清空原来的日期。⟧();
+    for (int i = 1; i ⟦<=~要包含最后一天，用小于等于。⟧ days; i++)
+        cmbDay.Items.⟦Add~添加一项用 Add。⟧(i);
+}
+private void cmbMonth_⟦SelectedIndexChanged~改变选择时触发。⟧(object sender, EventArgs e)
+{
+    ⟦ChangeDay()~调用上面写好的方法，不要漏了括号。⟧;
+}
+private void btnQuit_Click(object sender, EventArgs e)
+{
+    this.⟦Close~关闭当前窗体。⟧();
+}`],
+['选择省份后，城市下拉框换成对应的城市。单击“重置”清空两个下拉框的选择。补全程序。',`private void cmbProv_⟦SelectedIndexChanged~改变选择时触发。⟧(object sender, EventArgs e)
+{
+    cmbCity.Items.⟦Clear~先清空原来的城市。⟧();
+    if (cmbProv.⟦Text~下拉框当前显示的字在 Text 里。⟧ ⟦==~判断相等用两个等号。⟧ "广东")
+    {
+        cmbCity.Items.⟦Add~添加一项用 Add。⟧("广州");
+        cmbCity.Items.Add("珠海");
+    }
+    ⟦else~不是广东的其他情况。⟧ if (cmbProv.Text == "湖南")
+    {
+        cmbCity.Items.Add("长沙");
+        cmbCity.Items.Add("岳阳");
+    }
+}
+private void btnReset_⟦Click~按钮单击事件。⟧(object sender, EventArgs e)
+{
+    cmbProv.SelectedIndex = ⟦-1~-1 表示什么都没选。⟧;
+    cmbCity.SelectedIndex = -1;
+}`]]);
+
+cloze('m7','w',W6,'b','补空：列表框','列表框的内容都在 Items 里：Add 加，RemoveAt 删，Count 数，Items[i] 取。','Items.Add、Items.Count、Items[i]、SelectedIndex','Items[i] 取出来的不是数字，要先转成字符串，再 Parse。',6,[
+['单击“添加”把文本框里的数加进列表框；单击“删除”删掉选中的一项；单击“求和”显示总和。补全程序。',`private void btnAdd_Click(object sender, EventArgs e)
+{
+    listBox1.Items.⟦Add~添加一项用 Add。⟧(txtNum.⟦Text~文本框的内容在 Text 里。⟧);
+    txtNum.⟦Clear~清空文本框。⟧();
+}
+private void btnDel_Click(object sender, EventArgs e)
+{
+    int k = listBox1.⟦SelectedIndex~选中项的下标，没选是 -1。⟧;
+    if (k ⟦>=~从 0 开始，大于等于 0 就是选了。⟧ 0)
+        listBox1.Items.⟦RemoveAt~按下标删用 RemoveAt。⟧(k);
+}
+private void btnSum_Click(object sender, EventArgs e)
+{
+    int sum = ⟦0~求和从 0 开始。⟧;
+    for (int i = 0; i < listBox1.Items.⟦Count~项数用 Count。⟧; i++)
+        sum ⟦+=~累加。⟧ int.⟦Parse~字符串转整数。⟧(listBox1.Items[i].ToString());
+    lblSum.Text = sum.ToString();
+}`]]);
+
+cloze('m9','w',W6,'b','补空：单选和复选计价','单选按钮用 if 和 else 判断 Checked，复选框每个都单独 if。','if (rdb.Checked) … else …；if (chk.Checked) total += …','复选框可以同时选几个，所以不能用 else if 连起来。',6,[
+['买票：成人票 60 元、学生票 30 元（单选），可以加购讲解 20 元、纪念册 15 元（复选），再乘以张数。补全程序。',`private void btnTotal_⟦Click~按钮单击事件。⟧(object sender, EventArgs e)
+{
+    int price;
+    if (rdbAdult.⟦Checked~有没有选中，看 Checked。⟧) price = 60;
+    ⟦else~单选只有两种情况，另一种用 else。⟧ price = 30;
+    ⟦if~复选框每个都单独判断。⟧ (chkGuide.Checked) price ⟦+=~在原来的价格上加。⟧ 20;
+    if (chkBook.Checked) price += 15;
+    int n = ⟦int.Parse¦Convert.ToInt32~字符串转整数。⟧(txtCount.Text);
+    lblTotal.⟦Text~标签显示的字在 Text 里。⟧ = "总价：" + price ⟦*~单价乘以张数。⟧ n;
+}
+private void btnReset_Click(object sender, EventArgs e)
+{
+    rdbAdult.Checked = ⟦true~设为选中。⟧;
+    chkGuide.Checked = ⟦false~取消选中。⟧;
+    chkBook.Checked = false;
+    txtCount.Text = "";
+}`]]);
+
+cloze('m8','w',W6,'b','补空：登录和打开新窗体','比较两个文本框，都对才打开 Form2，否则弹出提示。','new Form2() → Show()；this.Hide()','“并且”是 &&，“或者”是 ||。两个都要对，所以用 &&。',6,[
+['用户名 admin、密码 123 时打开 Form2 并隐藏当前窗体；否则提示“用户名或密码错误”，清空密码框。补全程序。',`private void btnLogin_Click(object sender, EventArgs e)
+{
+    if (txtUser.Text ⟦==~判断相等用两个等号。⟧ "admin" ⟦&&~两个条件都要成立。⟧ txtPwd.⟦Text~密码框的内容也在 Text 里。⟧ == "123")
+    {
+        Form2 f = ⟦new~创建窗体对象用 new。⟧ Form2();
+        f.⟦Show¦ShowDialog~显示窗体用 Show；ShowDialog 也行，但要关掉它才能继续。⟧();
+        this.⟦Hide~隐藏当前窗体。⟧();
+    }
+    ⟦else~不满足条件的情况。⟧
+    {
+        ⟦MessageBox~弹出提示用 MessageBox.Show。⟧.Show("用户名或密码错误");
+        txtPwd.⟦Clear~清空文本框。⟧();
+        txtPwd.⟦Focus~让光标回到密码框。⟧();
+    }
+}`]]);
+
+/* ---------- 改错：⟦对的写法¦也对的写法⇒错的写法~编号和提示（逻辑错误写 -）~为什么⟧ ---------- */
+const bugs=src=>{const B=[];const code=src.replace(/⟦([^⇒⟧]+)⇒([^~⟧]+)~([^~⟧]+)~([^⟧]+)⟧/g,(m,r,w,e,y)=>{B.push({ok:r.split('¦'),bad:w,err:e==='-'?'':e,why:y});return '\u0001'+(B.length-1)+'\u0002';});return{L:code.split('\n'),B};};
+const fixq=(id,ch,t,see,f,trap,n,vars)=>{const H=vars.map(v=>({q:v[0],exp:v[1],...bugs(v[2])}));
+ addc({id,g:'f',ch,pri:'a',t,see,f,trap,fix:true,ex:{i:0,b:H[0].B.map((_,i)=>i).slice(0,3)},rnd:()=>{const i=rint(0,H.length-1);return{i,b:sampleN(H[i].B.map((_,k)=>k),n)};},
+ make:({i,b})=>{const h=H[i],re=/\u0001(\d+)\u0002/;const lines=[],good=[],bug=[];
+  h.L.forEach((l,ln)=>{const m=re.exec(l);if(!m){lines.push(l);good.push([l]);return;}const B=h.B[+m[1]],w=b.includes(+m[1]),all=B.ok.map(x=>l.replace(re,()=>x));good.push(all);lines.push(w?l.replace(re,()=>B.bad):all[0]);if(w)bug.push({ln,err:B.err,why:B.why,right:all[0]});});
+  return{q:`${h.q}程序里有 ${b.length} 处错误。只改错的行，不增加也不删除行。`,steps:bug.map(x=>`第 ${x.ln+1} 行改成 ${x.right.trim()}　${x.why}`),ans:[{k:'fix',lines,good,bug,exp:h.exp}]};}});};
+fixq('f1','1–2 语法基础','改错：循环和数组','先改错误列表里的，再看结果。结果不对，就查三处：初值、循环条件、累加那一行。','编译错误看行号，结果不对查初值、条件、循环体','题目常规定不准增删语句，只能在原来的行上改，改过的行末尾加注释标记。',3,[
+['求 1 到 n 的和与平均值。','和=10，平均=2.5',`static void Main()
+{
+    int n = 4;
+    int s = ⟦0⇒1~-~求和的初值是 0，不是 1。⟧;
+    for (int i = 1; i ⟦<=⇒<~-~要加到 n 为止，用小于等于。⟧ n; i++)
+    {
+        s ⟦+=⇒=~-~累加用 +=，写成 = 只剩最后一个数。⟧ i;
+    }
+    double avg = ⟦(double)s / n¦s / (double)n¦s * 1.0 / n¦1.0 * s / n¦s / 4.0⇒s / n~-~整数除整数会丢掉小数，先转成 double。⟧;
+    Console.WriteLine("和=" + s)⟦;⇒ ~CS1002 应输入 ;~语句末尾要有分号。⟧
+    Console.⟦WriteLine⇒Writeline~CS0117 “Console”未包含“Writeline”的定义~C# 区分大小写，L 要大写。⟧("平均=" + avg);
+}`],
+['求数组的最大值和总和。','最大=9，总和=24',`static void Main()
+{
+    int[] a = { 5, 2, 9, 1, 7 };
+    int max = ⟦a[0]⇒a[5]~运行时：索引超出了数组界限~5 个元素，下标只到 4。先假设第一个最大。⟧;
+    int sum = 0;
+    for (int i = 0; i ⟦<⇒<=~运行时：索引超出了数组界限~下标最大是 Length - 1，用小于号。⟧ a.Length; i++)
+    {
+        sum += ⟦a[i]⇒i~-~要加的是元素 a[i]，不是下标 i。⟧;
+        if (a[i] ⟦>⇒<~-~比当前最大值还大才更新。⟧ max)
+            max = a[i];
+    }
+    Console.WriteLine("最大=" + ⟦max⇒mx~CS0103 当前上下文中不存在名称“mx”~名字要和定义的一样。⟧);
+    Console.WriteLine("总和=" + sum);
+}`]]);
+fixq('f2','3 类和对象','改错：类和继承','对照模板查：构造函数有没有 void，this、new、return、override 有没有漏。','构造函数没有返回类型，对象要 new，重写要 override','一条编译错误可能连带报出好几条，改完一处就重新生成。',3,[
+['定义学生类，创建对象，把年龄改成 21 后输出。','张三，21',`class Student
+{
+    private string name;
+    private int age;
+    public ⟦Student(string name, int age)⇒void Student(string name, int age)~CS0542 “Student”: 成员名称不能与它们的封闭类型相同~构造函数前面不写 void。⟧
+    {
+        ⟦this.name = name⇒name = name~-~字段和参数同名，不写 this 就是自己赋给自己，字段还是空的。⟧;
+        this.age = age;
+    }
+    public int Age
+    {
+        get { return age; }
+        set { age = ⟦value⇒Age~-~set 里的新值固定叫 value。⟧; }
+    }
+    public void Show()
+    {
+        Console.WriteLine(name + "，" + age);
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        Student s = ⟦new Student⇒Student~CS1955 不可调用的成员“Student”不能像方法一样使用~创建对象要写 new。⟧("张三", 20);
+        s.⟦Age⇒age~CS0122 “Student.age”不可访问，因为它具有一定的保护级别~age 是私有的，外面只能用属性 Age。⟧ = 21;
+        ⟦s⇒Student~CS0120 对象引用对于非静态的字段、方法或属性“Student.Show()”是必需的~普通方法用对象名调用，不用类名。⟧.Show();
+    }
+}`],
+['抽象类 Shape 派生圆 Circle，输出半径为 2 的圆的面积。','12.566…',`abstract class Shape
+{
+    public abstract double Area()⟦;⇒ { }~CS0500 “Shape.Area()”无法声明主体，因为它标记为 abstract~抽象方法没有大括号，用分号结束。⟧
+}
+class Circle : Shape
+{
+    private double r;
+    public Circle(double r)
+    {
+        ⟦this.r = r⇒r = this.r~-~方向反了，要把参数交给字段。⟧;
+    }
+    public ⟦override double⇒double~CS0534 “Circle”不实现继承的抽象成员“Shape.Area()”~重写抽象方法要写 override。⟧ Area()
+    {
+        ⟦return Math.PI * r * r⇒double s = Math.PI * r * r~CS0161 “Circle.Area()”: 并非所有的代码路径都返回值~算完要用 return 交出去。⟧;
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        Shape s = new ⟦Circle(2)⇒Shape()~CS0144 无法创建抽象类型或接口“Shape”的实例~抽象类不能 new，要 new 它的子类。⟧;
+        Console.WriteLine(s.Area());
+    }
+}`]]);
+fixq('f3',W6,'改错：窗体程序','先查三处转换：取数有没有 .Text，有没有 Parse，显示有没有 ToString。','控件.Text 是字符串，进去要 Parse，出来要 ToString','控件本身和控件的 Text 不是一回事，漏了 .Text 是最常见的错。',3,[
+['输入 n，单击“求和”显示 1 + 1/2 + … + 1/n；单击“清空”清除内容。','n 填 2，显示 1.5',`private void btnSum_Click(object sender, EventArgs e)
+{
+    int n = int.Parse(⟦txtN.Text⇒txtN~CS1503 参数 1: 无法从“System.Windows.Forms.TextBox”转换为“string”~要取文本框里的字，写 .Text。⟧);
+    double sum = 0;
+    for (int i = 1; i ⟦<=⇒<~-~要加到第 n 项，用小于等于。⟧ n; i++)
+    {
+        sum += ⟦1.0 / i¦1 / (double)i¦(double)1 / i⇒1 / i~-~整数除整数会变成 0，写成 1.0。⟧;
+    }
+    lblSum.Text = ⟦sum.ToString()¦sum + ""¦"" + sum⇒sum~CS0029 无法将类型“double”隐式转换为“string”~数字放进 Text 前要转成字符串。⟧;
+}
+private void btnClear_Click(object sender, EventArgs e)
+{
+    txtN.Clear();
+    ⟦lblSum.Text⇒lblSum~CS0029 无法将类型“string”隐式转换为“System.Windows.Forms.Label”~要改的是标签上的字，写 .Text。⟧ = "";
+}`],
+['单击“开始”，从 10 开始每秒减 1，到 0 停止并弹出“时间到”。','10 秒后弹出“时间到”',`int left = 10;
+private void btnStart_Click(object sender, EventArgs e)
+{
+    timer1.Interval = ⟦1000⇒1~-~单位是毫秒，1 秒是 1000。⟧;
+    timer1.Enabled = ⟦true⇒false~-~不打开计时器，点了没有反应。⟧;
+}
+private void timer1_Tick(object sender, EventArgs e)
+{
+    ⟦left--¦left -= 1¦left = left - 1¦--left⇒left++~-~倒计时是减，不是加。⟧;
+    lblTime.Text = ⟦left.ToString()¦left + ""¦"" + left⇒"left"~-~加了引号就只是一个单词，不是变量的值。⟧;
+    if (left ⟦==¦<=⇒=~CS0029 无法将类型“int”隐式转换为“bool”~判断相等用两个等号。⟧ 0)
+    {
+        timer1.⟦Stop()⇒Start()~-~到 0 要停下来。⟧;
+        MessageBox.Show("时间到");
+    }
+}`]]);
+
+/* ---------- 写程序 ---------- */
+const ZZ='[\\w\\u4e00-\\u9fff]+';
+dict('w1',W6,'写程序：窗体加法按钮','窗体上有文本框 txtA、txtB，按钮 btnAdd，标签 lblResult。单击按钮显示两数之和；输入的不是数字时弹出“请输入数字”。写出按钮的单击事件。',`private void btnAdd_Click(object sender, EventArgs e)
+{
+    try
+    {
+        double a = double.Parse(txtA.Text);
+        double b = double.Parse(txtB.Text);
+        lblResult.Text = (a + b).ToString();
+    }
+    catch (FormatException)
+    {
+        MessageBox.Show("请输入数字");
+    }
+}`,[['事件方法 btnAdd_Click(object sender, EventArgs e)','voidbtnAdd_Click\\(objectsender,EventArgse\\)'],['从 txtA.Text 取数并转换','(Parse|ToDouble|ToInt32|TryParse)\\(txtA\\.Text'],['从 txtB.Text 取数并转换','(Parse|ToDouble|ToInt32|TryParse)\\(txtB\\.Text'],['两个数相加','\\+'],['结果放进 lblResult.Text','lblResult\\.Text='],['数字转成字符串','(ToString\\(|""\\+|\\+"")'],['处理输入错误（try 和 catch，或 TryParse）','(try\\{.*catch|TryParse)'],['用 MessageBox.Show 提示','MessageBox\\.Show\\(']]);
+dict('w2','4 继承和多态','写程序：人和学生','定义 Person 类，有姓名和虚方法 Show。派生 Student 类，增加成绩，用 base 调用父类构造函数，重写 Show。在 Main 中用父类变量指向学生对象并调用 Show。',`using System;
+class Person
+{
+    protected string name;
+    public Person(string name)
+    {
+        this.name = name;
+    }
+    public virtual void Show()
+    {
+        Console.WriteLine("姓名：" + name);
+    }
+}
+class Student : Person
+{
+    private int score;
+    public Student(string name, int score) : base(name)
+    {
+        this.score = score;
+    }
+    public override void Show()
+    {
+        Console.WriteLine("姓名：" + name + "，成绩：" + score);
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        Person p = new Student("张三", 90);
+        p.Show();
+    }
+}`,[['父类 class Person','classPerson\\{'],['姓名字段或属性','string'+ZZ+'[;{]'],['父类构造函数 public Person(string …)','publicPerson\\(string'+ZZ+'\\)'],['虚方法 public virtual void Show()','publicvirtualvoidShow\\(\\)'],['继承 class Student : Person','classStudent:Person'],['子类构造函数用 base(…) 调父类','publicStudent\\(.+?\\):base\\('+ZZ+'\\)'],['重写 public override void Show()','publicoverridevoidShow\\(\\)'],['入口 static void Main','staticvoidMain\\('],['父类变量指向子类对象','Person'+ZZ+'=newStudent\\(.+?\\);'],['调用 Show()',ZZ+'\\.Show\\(\\);']]);
+dict('w3','5 异常和集合','写程序：录入学生求平均分','定义 Student 类，有姓名和成绩。从键盘录入 3 名学生，存进 List，输出平均分和最高分学生的姓名。',`using System;
+using System.Collections.Generic;
+class Student
+{
+    public string Name { get; set; }
+    public double Score { get; set; }
+    public Student(string name, double score)
+    {
+        Name = name;
+        Score = score;
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        List<Student> list = new List<Student>();
+        for (int i = 1; i <= 3; i++)
+        {
+            Console.Write("姓名：");
+            string name = Console.ReadLine();
+            Console.Write("成绩：");
+            double score = double.Parse(Console.ReadLine());
+            list.Add(new Student(name, score));
+        }
+        double sum = 0;
+        Student best = list[0];
+        foreach (Student s in list)
+        {
+            sum += s.Score;
+            if (s.Score > best.Score) best = s;
+        }
+        Console.WriteLine("平均分：" + sum / list.Count);
+        Console.WriteLine("最高分：" + best.Name);
+    }
+}`,[['using System.Collections.Generic;','usingSystem\\.Collections\\.Generic;'],['定义类 class Student','classStudent\\{'],['姓名（string）和成绩（数字）','string'+ZZ+'[;{].*(double|int|float|decimal)'+ZZ+'[;{]'],['入口 static void Main','staticvoidMain\\('],['创建 List<Student>','List<Student>'+ZZ+'=newList<Student>\\('],['用循环录入','(for|while)\\('],['用 Console.ReadLine 读键盘','Console\\.ReadLine\\(\\)'],['成绩转成数字','(double|int)\\.Parse\\(|Convert\\.To'],['Add 加进 List',ZZ+'\\.Add\\('],['累加成绩','\\+='],['比较出最高分','if\\(.+[<>].+\\)'],['除以人数求平均','/('+ZZ+'\\.Count|3)'],['输出结果','Console\\.WriteLine\\(']]);
+for(const id of ['w1','w2','w3']){const x=C.find(y=>y.id===id);x.g='d';if(id!=='w1')x.pri='b';}
+for(const id of ['m1','m10'])C.find(y=>y.id===id).g='v';
+C.find(y=>y.id==='m3').g='u';
+for(const x of C)if(x.g==='d'){x.see='先写框架，保证能编译，再一个得分点一个得分点往里填。';x.f=x.id==='w1'?'取 Text → 转数字 → 算 → ToString 放回去':'类 → 字段 → 构造函数 → 方法 → Main';x.trap='这里只检查得分点有没有写到，不能代替编译。有电脑就在 Visual Studio 里写一遍再运行。';}
+/* 选择题里补几道窗体控件题 */
+C.find(x=>x.id==='c21').bank.push(['在窗体上做下拉菜单，用的控件是：',['MenuStrip','ListBox','ToolTip','Panel'],'主菜单是 MenuStrip，右键弹出的菜单是 ContextMenuStrip。'],['让下拉框只能选、不能输入，DropDownStyle 设为：',['DropDownList','DropDown','Simple','ReadOnly'],'DropDownList 只能从列表里选。'],['一组单选按钮要分成两组互不影响，应该：',['分别放进两个 GroupBox','改成不同颜色','改 Name','分别放进两个 Label'],'同一个容器里的单选按钮只能选一个，用 GroupBox 或 Panel 分组。'],['在代码中标识控件、每个控件都不能重复的属性是：',['Name','Text','Tag','Size'],'Name 是代码里用的名字，Text 可以重复。']);
+C.find(x=>x.id==='c18').bank.push(['定义 3 行 4 列的整型二维数组，正确的是：',['int[,] a = new int[3, 4];','int[] a = new int[3, 4];','int[3, 4] a = new int;','int a[3][4];'],'二维数组的类型写 int[,]，行和列用逗号隔开。'],['把字符串 "12" 转成整数，用：',['int.Parse("12")','(int)"12"','"12".ToString()','int("12")'],'字符串不能强制转换，用 int.Parse 或 Convert.ToInt32。']);
+
+
 /* 示意图：黑线是装置，蓝色是要取的面或路径，红色是方向 */
 const AR='<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" class="rf"/></marker></defs>';
 const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
@@ -897,6 +1381,8 @@ function grade(a,raw){
   if(a.k==='opt'){const v=raw===undefined||raw===''?-1:+raw;return{ok:v===a.idx,empty:v<0};}
   const s=raw===undefined?'':String(raw);
   if(a.k==='dict')return gradeDict(a,s);
+  if(a.k==='fix')return gradeFix(a,s);
+  if(a.k==='ui')return gradeUi(a,s);
   if(!s.trim())return{ok:false,empty:true};
   if(a.k==='num'){
     let x=parseNum(s);if(!isFinite(x))return{ok:false,hint:'没看懂这个数，填 0.25、1/4、-3 或 2π 这样的形式'};
@@ -932,22 +1418,61 @@ function gradeDict(a,s){
   const h=squash(ns);
   const list=a.checks.map(([t,r])=>({t,ok:new RegExp(r).test(z)}));
   list.push({t:'大括号和小括号都成对',ok:h.split('{').length===h.split('}').length&&h.split('(').length===h.split(')').length});
-  return{ok:list.every(x=>x.ok),list,zh};
+  return{ok:list.every(x=>x.ok),list,zh,frac:list.filter(x=>x.ok).length/list.length};
 }
+/* 改错题：逐行比，忽略空格和行尾注释。改了本来对的行要扣 */
+const bare=l=>squash(String(l).replace(/\/\/.*$/,''));
+function gradeFix(a,s){
+  let L;try{L=JSON.parse(s);}catch(e){L=null;}
+  if(!L||L.every((l,i)=>bare(l)===bare(a.lines[i])))return{ok:false,empty:true,list:[],frac:0,left:a.bug.map(b=>b.ln)};
+  const hit=a.good.map((g,i)=>g.some(x=>bare(x)===bare(L[i]))),left=a.bug.filter(b=>!hit[b.ln]).map(b=>b.ln);
+  const spoilt=L.map((l,i)=>i).filter(i=>!hit[i]&&!a.bug.some(b=>b.ln===i));
+  return{ok:!left.length&&!spoilt.length,left,spoilt,frac:Math.max(0,a.bug.length-left.length-spoilt.length)/a.bug.length};
+}
+/* 操作题：每个要求的控件去找最像的一个，再逐条属性比 */
+const uiVal=v=>squash(v).replace(/[×xX*]/g,m=>m==='*'?'*':',').replace(/pt$|磅$/,'').toLowerCase();
+const uiSame=(k,a,b)=>k==='Items'?squash(a).split(/[,;，；]+/).filter(Boolean).join()===squash(b).split(/[,;，；]+/).filter(Boolean).join():k==='Name'||k==='Text'?half(a).trim()===half(b).trim():k==='PasswordChar'?squash(a)===b:uiVal(a)===uiVal(b);
+function gradeUi(a,s){
+  let D;try{D=JSON.parse(s);}catch(e){D=null;}
+  if(!D)return{ok:false,empty:true,list:[],frac:0};
+  const used=new Set(),list=[],kinds={};
+  for(const [t] of a.req)kinds[t]=(kinds[t]||0)+1;
+  // 先把名字对得上的配好，再配剩下的，避免顺序不同时错配
+  const pickOne=(t,o,strict)=>{let best=-1,sc=-1;D.c.forEach((c,i)=>{if(c.t!==t||used.has(i))return;const m=Object.keys(o).filter(k=>uiSame(k,c.p[k],o[k])).length;if(strict&&!(o.Name&&c.p.Name===o.Name||!o.Name&&m===Object.keys(o).length))return;if(m>sc){sc=m;best=i;}});return best;};
+  const got=a.req.map(([t,o])=>{if(t==='Form')return D.f;const i=pickOne(t,o,true);if(i>=0){used.add(i);return D.c[i].p;}return null;});
+  a.req.forEach(([t,o],j)=>{if(!got[j]){const i=pickOne(t,o,false);if(i>=0){used.add(i);got[j]=D.c[i].p;}}});
+  a.req.forEach(([t,o],j)=>{const nm=t==='Form'?'窗体':UIP[t].n+(o.Name?` ${o.Name}`:o.Text?`“${o.Text}”`:'');
+    if(!got[j]){list.push({t:`少了一个${nm}`,ok:false,w:Object.keys(o).length+1});return;}
+    if(t!=='Form')list.push({t:`有${nm}`,ok:true,w:1});
+    for(const k in o){const ok=uiSame(k,got[j][k],o[k]);list.push({t:ok?`${nm}：${k} 对`:`${nm}：${k} 不对，现在是“${got[j][k]}”`,ok,w:1,fix:`${nm}：${k} 应为 ${o[k]}`});}});
+  const extra=D.c.length-used.size;if(extra>0)list.push({t:`多了 ${extra} 个题目没要求的控件`,ok:false,w:1});
+  const tot=list.reduce((x,l)=>x+l.w,0),g=list.reduce((x,l)=>x+(l.ok?l.w:0),0),start=!D.c.length&&a.req.every(([t,o])=>t!=='Form'||Object.keys(o).every(k=>D.f[k]===UIP.Form.p.find(p=>p[0]===k)[1]));
+  return start?{ok:false,empty:true,list:[],frac:0}:{ok:list.every(l=>l.ok),list,frac:g/tot};
+}
+const frac=r=>r.frac!==undefined?r.frac:r.ok?1:0;
 
 /* ---------- 页面 ---------- */
 const KEY='exam-drill-v1',GOAL=2;
 const SUB={p:{name:'大学物理C',items:P},c:{name:'C#',items:C}};
 const PRI={a:'必拿：先练这些',b:'常考：接着练',c:'有空再看'};
 const BY={};for(const x of P.concat(C))BY[x.id]=x;
-for(const k in SUB)SUB[k].items.sort((x,y)=>x.pri<y.pri?-1:x.pri>y.pri?1:0);
-let S={sub:'p',tab:'learn',cur:{p:'p1',c:'c1'},ok:{},bad:{},off:{},todo:{},cover:false,exam:null,grade:{p:{w1:40,w2:10,w3:50},c:{}}};
+let S={sub:'p',tab:'learn',mode:'all',cur:{p:'p1',c:'m1'},ok:{},bad:{},off:{},todo:{},cover:false,exam:null,grade:{p:{w1:40,w2:10,w3:50},c:{}}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object')S=Object.assign(S,o);}catch(e){}
-if(!SUB[S.sub])S.sub='p';for(const k in SUB)if(!S.cur||!BY[S.cur[k]])S.cur=Object.assign({p:'p1',c:'c1'},{});
+if(!SUB[S.sub])S.sub='p';for(const k in SUB)if(!S.cur||!BY[S.cur[k]])S.cur=Object.assign({p:'p1',c:'m1'},{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const app=document.getElementById('app'),$=s=>document.querySelector(s);
 const chKey=x=>x.sub+':'+x.ch;
-const live=sub=>SUB[sub].items.filter(x=>!S.off[chKey(x)]);
+/* C# 机考形式：决定题型先后，网页判题时去掉窗体题 */
+const MODE={all:['还不知道','vuowfdkr'],vs:['Visual Studio 里给现成工程，补空、改错、改属性','vuwofkdr'],new:['Visual Studio 里自己新建项目，写完整程序','vduwofkr'],oj:['在网页里写代码，自动判分','dofrkv']};
+const MPRI={vs:{c24:'b',m6:'a',m9:'a'},new:{c25:'a',w2:'a',w3:'a',m7:'a'},oj:{c25:'a',w2:'a',w3:'a',c22:'a',c1:'a',c2:'a',c3:'a'}};
+P.concat(C).forEach((x,i)=>{x.p0=x.pri;x.n0=i;});
+function arrange(){if(!MODE[S.mode])S.mode='all';const o=MODE[S.mode][1],m=MPRI[S.mode]||{};
+  for(const x of C)x.pri=m[x.id]||x.p0;
+  const w=x=>x.sub==='c'?o.indexOf(x.g):0;
+  for(const k in SUB)SUB[k].items.sort((x,y)=>x.pri<y.pri?-1:x.pri>y.pri?1:w(x)-w(y)||x.n0-y.n0);}
+arrange();
+const shown=x=>x.sub!=='c'||MODE[S.mode][1].includes(x.g)&&!(S.mode==='oj'&&x.id==='w1'||S.mode==='oj'&&x.id==='f3'||S.mode==='oj'&&x.id==='m1');
+const live=sub=>SUB[sub].items.filter(x=>shown(x)&&!S.off[chKey(x)]);
 const done=x=>(S.ok[x.id]||0)>=GOAL;
 let V=null,Q={},tick=0;
 function fresh(it,last){let p;for(let i=0;i<30;i++){p=it.rnd();const j=JSON.stringify(p);if(it.dict||(j!==JSON.stringify(it.ex)&&(!last||(it.bank?p.i!==last.i:j!==JSON.stringify(last)))))break;}return{it,p,m:it.make(p),v:[],g:null,seen:false,n:0};}
@@ -956,25 +1481,62 @@ const say=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTim
 
 /* 题目区：st = {it,m,v,g,seen} ，ns 用来区分练习和小测里的输入框 */
 const showNum=a=>a.pct?`${n(a.val*100)}%`:`${txt('$'+n(a.val)+'$')}${/^(m|k|r|V|J|N|A|H|T|K|s|W|μ|n|×|e|倍|级)/.test(a.unit)?' '+esc(a.unit.split('，')[0]):''}`;
+const stOf=ns=>ns==='L'?V:Q[S.sub].qs[+ns.slice(1)];
 const right=a=>a.k==='num'?showNum(a):a.k==='opt'?esc(a.choices[a.idx]):esc(a.k==='blk'?a.acc[0]:a.val);
 function body(st,ns,o){
   o=o||{};const m=st.m,g=st.g,reveal=o.reveal;let h='';
-  h+=`<p>${txt(m.q)}</p>`;
+  h+=`<p>${txt(m.q)}</p>`+(m.list?`<ol class="steps">${m.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'');
   if(m.code)h+=code(m.code,i=>{const a=m.ans[i],r=g&&g[i],c=r&&!r.empty?(r.ok?'good':'no'):'';
     return `<input class="${c}" data-ns="${ns}" data-i="${i}" id="${ns}-${i}" value="${esc(st.v[i]||'')}" aria-label="第 ${i+1} 个空" placeholder="${i+1}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${reveal&&!(r&&r.ok)?`<span class="fix"> ${esc(a.acc[0])}</span>`:''}`;});
   m.ans.forEach((a,i)=>{const r=g&&g[i],c=r&&(!r.empty||reveal)?(r.ok?'good':'no'):'';
     const note=r?(r.ok?'<p class="say good">✓ 对</p>':reveal?`<p class="say no">✗ 正确答案：${right(a)}</p>`:r.empty?'<p class="say no">还没填</p>':`<p class="say no">✗ ${esc(r.hint||'不对，再想一次')}</p>`):'';
     if(a.k==='num'||a.k==='txt')h+=`<div class="fld ${a.k==='txt'?'code':''}"><label for="${ns}-${i}"><b>${esc(a.label)}</b></label><div class="in1"><input class="${c}" id="${ns}-${i}" data-ns="${ns}" data-i="${i}" value="${esc(st.v[i]||'')}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">${a.unit?`<em>${esc(a.unit)}</em>`:''}</div>${note}</div>`;
     else if(a.k==='opt')h+=`<fieldset><legend>${esc(a.label)}</legend>${a.choices.map((t,j)=>`<label class="opt ${g&&String(st.v[i])===String(j)?c:''} ${reveal&&j===a.idx?'good':''}"><input type="radio" name="${ns}-${i}" data-ns="${ns}" data-i="${i}" value="${j}" ${String(st.v[i])===String(j)?'checked':''}><span>${esc(t)}</span></label>`).join('')}${note}</fieldset>`;
-    else if(a.k==='dict')h+=`<label for="${ns}-${i}"><b>在这里默写，或者写在纸上再对照</b></label><textarea id="${ns}-${i}" data-ns="${ns}" data-i="${i}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${esc(st.v[i]||'')}</textarea>${r&&!r.empty?`<ul class="chk">${r.list.map(x=>`<li class="${x.ok?'':'no'}">${esc(x.t)}</li>`).join('')}</ul>${r.zh?'<p class="say no">代码里有中文标点，上机会报错，换成英文标点。</p>':''}`:''}`;
+    else if(a.k==='dict')h+=`<label for="${ns}-${i}"><b>${o.quiz?'写在这里':'在这里写。有电脑就在 Visual Studio 里写，运行通过再来对照'}</b></label><textarea id="${ns}-${i}" data-ns="${ns}" data-i="${i}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${esc(st.v[i]||'')}</textarea>${r&&!r.empty?`<p class="say">得分点 ${r.list.filter(x=>x.ok).length} / ${r.list.length}</p><ul class="chk">${r.list.map(x=>`<li class="${x.ok?'':'no'}">${esc(x.t)}</li>`).join('')}</ul>${r.zh?'<p class="say no">代码里有中文标点，上机会报错，换成英文标点。</p>':''}`:''}`;
+    else if(a.k==='fix')h+=fixHtml(a,st,ns,i,r,reveal);
+    else if(a.k==='ui')h+=uiHtml(a,st,ns,i,r,reveal);
     else if(a.k==='blk'&&r&&!r.ok&&!reveal)h+=`<p class="say no">第 ${i+1} 个空：${esc(r.empty?'还没填':r.hint||'不对，再想一次')}</p>`;
   });
   return h;
 }
+/* 改错：点一行，就在原地改 */
+const fixL=(a,v)=>{try{const L=JSON.parse(v);if(Array.isArray(L)&&L.length===a.lines.length)return L;}catch(e){}return a.lines.slice();};
+function fixHtml(a,st,ns,i,r,reveal){
+  const L=fixL(a,st.v[i]),err=a.bug.filter(b=>b.err),lg=a.bug.length-err.length;
+  return `<div class="errs"><b>错误列表</b>${err.map(b=>`<p>${/^运行时/.test(b.err)?'':`第 ${b.ln+1} 行　`}${esc(b.err)}</p>`).join('')}${lg?`<p>${err.length?'另外还':'没有编译错误，但'}有 ${lg} 处让结果不对。正确结果：${esc(a.exp)}</p>`:''}</div>
+  <p class="mut">点一行就能改。</p><div class="fx">${L.map((l,k)=>{const ch=bare(l)!==bare(a.lines[k]),g=r&&!r.empty,no=g&&(r.spoilt.includes(k)||ch&&r.left.includes(k)),ok=g&&ch&&!no,bg=reveal&&a.bug.find(b=>b.ln===k);
+    return st.ed===k&&!reveal?`<div class="ln on"><i>${k+1}</i><input data-ns="${ns}" data-i="${i}" data-fx="${k}" id="${ns}-fx" value="${esc(l.trim())}" aria-label="第 ${k+1} 行" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>`
+    :`<button type="button" class="ln ${ch?'ch':''} ${no?'no':''} ${ok?'ok':''}" data-ln="${k}" data-ns="${ns}" ${reveal?'disabled':''}><i>${k+1}</i><span>${code(l||' ').replace(/^<pre[^>]*><code>|<\/code><\/pre>$/g,'')}</span></button>${bg&&bare(l)!==bare(bg.right)?`<div class="ln rt"><i>→</i><span>${esc(bg.right)}</span></div>`:''}`;}).join('')}</div>
+  ${r&&!r.empty&&!r.ok&&!reveal?`<p class="say no">${r.left.length?`还有 ${r.left.length} 处没改对。`:''}${r.spoilt.length?`第 ${r.spoilt.map(x=>x+1).join('、')} 行本来是对的，改回去。`:''}</p>`:r&&r.empty?'<p class="say no">还没有改</p>':''}`;
+}
+/* 操作题：工具箱 + 窗体预览 + 属性窗口 */
+const uiD=(st,i)=>{try{const D=JSON.parse(st.v[i]);if(D&&D.f&&D.c)return D;}catch(e){}return{f:uiNew('Form').p,c:[]};};
+function uiPrev(D,sel){
+  const vis=c=>c.p.Visible!=='False';let row='';const rows=[];
+  const one=(c,k)=>{const p=c.p,s=`data-sel="${k}" class="u ${c.t} ${sel===k?'on':''}"`,col=p.ForeColor&&p.ForeColor!=='ControlText'?`color:${p.ForeColor.toLowerCase()};`:'';
+    if(c.t==='Label')return `<button type="button" ${s} style="${col}font-size:${Math.max(9,Math.min(24,parseFloat(p['Font.Size'])||9))*1.5}px">${esc(p.Text)||'（空）'}</button>`;
+    if(c.t==='TextBox')return `<button type="button" ${s} style="${col}${p.ReadOnly==='True'?'background:#eee;':''}">${esc(p.PasswordChar?p.PasswordChar.repeat(p.Text.length||4):p.Text)||'&nbsp;'}</button>`;
+    if(c.t==='Button')return `<button type="button" ${s} ${p.Enabled==='False'?'data-dim="1"':''}>${esc(p.Text)||'&nbsp;'}</button>`;
+    if(c.t==='ComboBox')return `<button type="button" ${s}>${esc(p.Text||(p.Items||'').split(/[,，]/)[0])||'&nbsp;'}<i>▾</i></button>`;
+    return `<button type="button" ${s}><i>${c.t==='RadioButton'?(p.Checked==='True'?'◉':'○'):(p.Checked==='True'?'☑':'☐')}</i> ${esc(p.Text)}</button>`;};
+  D.c.forEach((c,k)=>{if(c.t==='Timer')return;const q=D.c.slice(0,k).filter(z=>z.t!=='Timer').pop();if(row&&(c.t==='Label'||c.t==='Button'&&q&&q.t!=='Button')){rows.push(row);row='';}row+=one(c,k);});if(row)rows.push(row);
+  const tray=D.c.map((c,k)=>c.t==='Timer'?`<button type="button" data-sel="${k}" class="u Timer ${sel===k?'on':''}">⏱ ${esc(c.p.Name)}</button>`:'').join('');
+  const bg=D.f.BackColor&&D.f.BackColor!=='Control'?D.f.BackColor.toLowerCase():'#f0f0f0';
+  return `<div class="win ${sel===-1?'on':''}"><button type="button" class="tb" data-sel="-1"><span>${esc(D.f.Text)||'&nbsp;'}</span><i>— ${D.f.MaximizeBox==='False'?'<s>□</s>':'□'} ✕</i></button><div class="bd" data-sel="-1" style="background:${bg}">${rows.map(r=>`<div>${r}</div>`).join('')||'<p>窗体空白处</p>'}</div></div>${tray?`<div class="tray">${tray}</div>`:''}`;
+}
+function uiHtml(a,st,ns,i,r,reveal){
+  const D=uiD(st,i),sel=st.sel===undefined||st.sel>=D.c.length?-1:st.sel,t=sel<0?'Form':D.c[sel].t,p=sel<0?D.f:D.c[sel].p;
+  return `<div class="ui" data-ns="${ns}" data-i="${i}">${reveal?'':`<p class="cap">工具箱：点一下，加到窗体上</p><div class="tool">${Object.keys(UIP).filter(k=>k!=='Form').map(k=>`<button type="button" data-add="${k}">${k}<small>${UIP[k].n}</small></button>`).join('')}</div>`}
+  <p class="cap">窗体：点标题栏或控件，选中它</p><div class="pv">${uiPrev(D,sel)}</div>
+  ${reveal?'':`<p class="cap">属性窗口：<b>${esc(p.Name)}</b>（${t} ${UIP[t].n}）</p><div class="pg">${UIP[t].p.map(([k,,o])=>`<label><span>${k==='Font.Size'?'Font → Size':k}</span>${o?`<select data-up="${k}">${o.map(x=>`<option ${x===p[k]?'selected':''}>${x}</option>`).join('')}</select>`:`<input data-up="${k}" value="${esc(p[k])}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" ${k==='Items'?'placeholder="几项之间用逗号隔开"':''}>`}</label>`).join('')}</div>${sel<0?'':'<div class="row"><button type="button" class="btn" data-del="1">删掉这个控件</button></div>'}`}
+  ${r&&!r.empty?`<p class="say">得分点 ${r.list.filter(x=>x.ok).length} / ${r.list.length}</p><ul class="chk">${r.list.filter(x=>!x.ok).map(x=>`<li class="no">${esc(reveal&&x.fix||x.t)}</li>`).join('')||'<li>全部符合要求</li>'}</ul>`:r?'<p class="say no">还没有开始做</p>':''}</div>`;
+}
 function example(it){
   const m=it.make(it.ex),big=m.ans[0];
-  if(it.dict)return `<h2>先照着抄一遍</h2><p>${txt(m.q)}</p>${code(it.ref)}`;
-  let h=`<h2>跟着算一遍</h2><p>${txt(m.q)}</p>${FIG[it.id]||''}`;
+  if(it.dict)return `<h2>先照着抄一遍</h2><p>${txt(m.q)}</p>${code(it.ref)}<div class="row"><button type="button" class="btn" data-act="ref">复制代码</button></div>`;
+  if(it.ui)return `<h2>跟着做一遍</h2><p>${txt(m.q)}</p><ol class="steps">${m.list.map((x,i)=>`<li>${esc(x)}<br><span class="mut">${esc(m.steps[i])}</span></li>`).join('')}</ol>`;
+  if(it.fix){const a=m.ans[0];return `<h2>跟着改一遍</h2><p>${txt(m.q)}</p><div class="errs"><b>错误列表</b>${a.bug.filter(b=>b.err).map(b=>`<p>${esc(b.err)}</p>`).join('')||'<p>没有编译错误，但结果不对。</p>'}<p>正确结果：${esc(a.exp)}</p></div><div class="fx">${a.lines.map((l,k)=>{const b=a.bug.find(z=>z.ln===k);return `<div class="ln ${b?'no':''}"><i>${k+1}</i><span>${esc(l)||' '}</span></div>${b?`<div class="ln rt"><i>→</i><span>${esc(b.right)}</span></div>`:''}`;}).join('')}</div><ol class="steps">${a.bug.map(b=>`<li>第 ${b.ln+1} 行：${esc(b.why)}</li>`).join('')}</ol>`;}
+  let h=`<h2>${m.code||it.bank?'先看一遍':'跟着算一遍'}</h2><p>${txt(m.q)}</p>${FIG[it.id]||''}`;
   if(m.code)h+=code(m.code,i=>`<mark>${esc(m.ans[i].acc[0])}</mark>`);
   if(big.k==='opt'&&it.bank)h+=`<p>${big.choices.map((c,j)=>`${'ABCD'[j]}. ${esc(c)}`).join('<br>')}</p><p><b>选 ${'ABCD'[big.idx]}。</b>${txt(m.steps[0])}</p>`;
   else h+=`<ol class="steps">${m.steps.map(s=>`<li>${txt(s)}</li>`).join('')}</ol>`;
@@ -994,11 +1556,11 @@ function learn(){
   <h1>${esc(it.t)}</h1><p class="see">${txt(it.see)}</p><p class="formula">${txt(it.f)}</p>
   <div class="row"><button type="button" class="btn" data-act="cover" aria-pressed="${S.cover}">${S.cover?'显示例题':'遮住例题'}</button></div>
   ${S.cover?'':example(it)+`<p class="trap"><b>易错点</b>　${txt(it.trap)}</p>`}
-  <section class="try"><h2>${it.dict?'盖住，自己默写':it.bank?'换一题，自己选':m0(st)?'换一段代码，自己做':'换一组数字，自己算'}</h2>
+  <section class="try"><h2>${it.dict?'盖住，自己写':it.ui?'换一个窗体，自己做':it.fix?'换几处错误，自己改':it.bank?'换一题，自己选':m0(st)?'换一段代码，自己做':'换一组数字，自己算'}</h2>
   ${body(st,'L',{reveal:st.seen})}
   ${res}
-  <div class="row">${all||st.seen?`<button type="button" class="btn main" data-act="again">${it.dict?'清空再默写':'换一组再做'}</button>`:`<button type="button" class="btn main" data-act="check">检查答案</button><button type="button" class="btn" data-act="solve">看解法</button><button type="button" class="btn" data-act="again">${it.dict?'清空':'换一组'}</button>`}</div></section>
-  <div class="nav2">${idx>0?`<button type="button" class="btn" data-go="${l[idx-1].id}">上一个</button>`:'<span></span>'}${next?`<button type="button" class="btn ${done(it)?'main':''}" data-go="${next.id}">下一个：${esc(next.t)}</button>`:'<button type="button" class="btn main" data-tab="quiz">去做小测</button>'}</div></article></div>`;
+  <div class="row">${all||st.seen?`<button type="button" class="btn main" data-act="again">${it.dict?'清空再写':'换一组再做'}</button>`:`<button type="button" class="btn main" data-act="check">检查答案</button><button type="button" class="btn" data-act="solve">看解法</button><button type="button" class="btn" data-act="again">${it.dict?'清空':'换一组'}</button>`}</div></section>
+  <div class="nav2">${idx>0?`<button type="button" class="btn" data-go="${l[idx-1].id}">上一个</button>`:'<span></span>'}${next?`<button type="button" class="btn ${done(it)?'main':''}" data-go="${next.id}">下一个：${esc(next.t)}</button>`:`<button type="button" class="btn main" data-tab="quiz">${S.sub==='c'?'去做模拟卷':'去做小测'}</button>`}</div></article></div>`;
 }
 const m0=st=>!!st.m.code;
 function mark(it,ok,seen){
@@ -1007,23 +1569,53 @@ function mark(it,ok,seen){
   save();
 }
 function check(){
-  const st=V;st.v=read('L',st);st.g=st.m.ans.map((a,i)=>grade(a,st.v[i]));
+  const st=V;st.v=read('L',st);st.ed=undefined;st.g=st.m.ans.map((a,i)=>grade(a,st.v[i]));
   if(st.g.every(r=>r.empty)){st.g=null;say('先填答案，再检查');return;}
   const all=st.g.every(r=>r.ok);
   if(all)mark(st.it,true,false);else if(!st.g.some(r=>r.empty))mark(st.it,false);
   render(true);const r=$('#res');if(r)r.scrollIntoView({block:'nearest'});
 }
-const read=(ns,st)=>st.m.ans.map((a,i)=>{if(a.k==='opt'){const r=document.querySelector(`input[name="${ns}-${i}"]:checked`);return r?r.value:'';}const e=document.getElementById(ns+'-'+i);return e?e.value:st.v[i];});
+const read=(ns,st)=>st.m.ans.map((a,i)=>{if(a.k==='fix'||a.k==='ui')return st.v[i];if(a.k==='opt'){const r=document.querySelector(`input[name="${ns}-${i}"]:checked`);return r?r.value:'';}const e=document.getElementById(ns+'-'+i);return e?e.value:st.v[i];});
+
+/* C# 机考模拟卷：题型和占比按广东、上海两套官方机考大纲拼的 */
+const MOCK={all:[['选择题',2,10,'k'],['基本操作题：拖控件、改属性',15,1,'u'],['程序填空：窗体',15,1,'w'],['程序填空：类',15,1,'o'],['改错题',15,1,'f'],['编程题',20,1,'d']],
+ vs:[['选择题',2,10,'k'],['基本操作题：拖控件、改属性',15,1,'u'],['程序填空：窗体',15,2,'w'],['改错题',15,1,'f'],['编程题',20,1,'d']],
+ new:[['选择题',2,10,'k'],['基本操作题：拖控件、改属性',15,1,'u'],['程序填空：窗体',15,1,'w'],['编程题',25,2,'d']],
+ oj:[['选择题',2,10,'k'],['程序填空',15,2,'o'],['改错题',10,1,'f'],['编程题',20,2,'d']]};
+function newMock(){
+  const l=live('c'),qs=[];
+  for(const [t,pts,k,g] of MOCK[S.mode]){
+    let c=l.filter(x=>x.g===g&&(g!=='u'||x.ui));
+    if(g==='k'){const all=[];for(const x of c)for(let i=1;i<x.bank.length;i++)all.push([x,i]);
+      shuf(all).slice(0,k).forEach(([x,i])=>{const p={i,o:shuf([0,1,2,3])};qs.push({it:x,p,m:x.make(p),v:[],g:null,seen:false,sec:t,pts});});continue;}
+    c=shuf(c);for(let j=0;j<k&&c.length;j++){const it=c[j%c.length];if(j>=c.length&&it.dict)break;qs.push(Object.assign(fresh(it),{sec:t,pts}));}
+  }
+  Q.c={qs,t0:Date.now(),end:0,mock:true};
+}
+const got=q=>q.pts*q.g.reduce((x,r)=>x+frac(r),0)/q.g.length;
+function mockQuiz(){
+  const q=Q.c;
+  if(!q){app.innerHTML=`<div class="rd"><h1>C# 机考模拟卷，100 分</h1><p>限时 60 分钟，在手机上就能做。题型和占比是按广东、上海两套官方 C# 机考大纲拼的，不是你们老师的卷子。</p><ul>${MOCK[S.mode].map(([t,p,k])=>`<li>${t}：${k} 题，每题 ${p} 分</li>`).join('')}</ul><p>每次抽的题都不一样。答错的会进错题本。知道了机考形式，就到“安排”里选一下，卷子会跟着变。</p><div class="row"><button type="button" class="btn main" data-act="qstart">开始</button><button type="button" class="btn" data-tab="plan">去选机考形式</button></div></div>`;return;}
+  const tot=q.qs.reduce((x,s)=>x+s.pts,0),sum=q.end?q.qs.reduce((x,s)=>x+got(s),0):0,sc=tot?Math.round(sum/tot*100):0;let last='';
+  const secs=[...new Set(q.qs.map(s=>s.sec))];
+  app.innerHTML=`<div class="rd">${q.end?`<p class="score">${sc} 分</p><p>用时 ${mmss(q.end-q.t0)}。${sc>=75?'比及格线高出一截。把扣分的地方重做一遍，就去睡觉。':sc>=60?'刚过及格线。先练扣分最多的那一类，再考一次。':'还不到 60。先看下面哪一类丢分最多，回去把那一类的“必拿”练到过关。'}</p>`:`<h1>C# 机考模拟卷</h1><p class="mut">已用 <span id="clock">${mmss(Date.now()-q.t0)}</span>，60 分钟内交卷。先做选择和操作题，这些最好拿分。</p>`}
+  ${q.end?`<table class="tb2">${secs.map(t=>{const z=q.qs.filter(s=>s.sec===t),a=z.reduce((x,s)=>x+got(s),0),b=z.reduce((x,s)=>x+s.pts,0);return `<tr><td>${t}</td><td>${Math.round(a)} / ${b}</td></tr>`;}).join('')}</table><div class="row"><button type="button" class="btn main" data-tab="bad">去练错题</button><button type="button" class="btn" data-act="qstart">再考一次</button></div>`:''}
+  ${q.qs.map((s,i)=>{const h=s.sec!==last?`<h2>${s.sec}</h2>`:'';last=s.sec;const ok=q.end&&s.g.every(r=>r.ok);
+    return `${h}<section class="q"><h3>第 ${i+1} 题（${s.pts} 分）${q.end?`　得 ${Math.round(got(s)*10)/10} 分`:''}</h3>${body(s,'Q'+i,{reveal:!!q.end,quiz:true})}${q.end&&!ok?`<details><summary>看解法</summary><div>${s.it.dict?code(s.it.ref):`<ol class="steps">${s.m.steps.map(x=>`<li>${txt(x)}</li>`).join('')}</ol>`}<button type="button" class="btn" data-go="${s.it.id}">练这个题型</button></div></details>`:''}</section>`;}).join('')}
+  ${q.end?'':'<div class="row"><button type="button" class="btn main" data-act="qend">交卷</button></div>'}</div>`;
+}
 
 /* 小测 */
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rint(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
 function newQuiz(sub){
+  if(sub==='c')return newMock();
   const l=shuf(live(sub).filter(x=>!x.dict)),A=l.filter(x=>x.pri==='a'),B=l.filter(x=>x.pri!=='a');
   const k=Math.min(7,A.length),pickd=A.slice(0,k).concat(B.slice(0,10-k));for(const x of A.slice(k))if(pickd.length<10)pickd.push(x);
   Q[sub]={qs:shuf(pickd).map(x=>fresh(x)),t0:Date.now(),end:0};
 }
 const mmss=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 function quiz(){
+  if(S.sub==='c')return mockQuiz();
   const q=Q[S.sub],name=SUB[S.sub].name;
   if(!q){app.innerHTML=`<div class="rd"><h1>${name}小测，10 题</h1><p>合上资料，拿一张白纸，限时 25 分钟。题目从你勾选的考试范围里抽，必拿的题型占大头，每次都不一样。</p><p>答错的会自动进错题本。</p><div class="row"><button type="button" class="btn main" data-act="qstart">开始</button></div></div>`;return;}
   const ok=q.end?q.qs.filter(s=>s.g.every(r=>r.ok)).length:0;
@@ -1032,27 +1624,31 @@ function quiz(){
   ${q.end?'':'<div class="row"><button type="button" class="btn main" data-act="qend">交卷</button></div>'}</div>`;
 }
 function endQuiz(){
-  const q=Q[S.sub];q.qs.forEach((s,i)=>{s.v=read('Q'+i,s);s.g=s.m.ans.map((a,j)=>grade(a,s.v[j]));});
+  const q=Q[S.sub];q.qs.forEach((s,i)=>{s.ed=undefined;s.v=read('Q'+i,s);s.g=s.m.ans.map((a,j)=>grade(a,s.v[j]));});
   const empty=q.qs.filter(s=>s.g.every(r=>r.empty)).length;
   if(empty&&!confirm(`还有 ${empty} 题没做，确定交卷吗？`)){q.qs.forEach(s=>s.g=null);return;}
   q.end=Date.now();q.qs.forEach(s=>mark(s.it,s.g.every(r=>r.ok),false));render();
 }
-const badList=sub=>SUB[sub].items.filter(x=>S.bad[x.id]);
+const badList=sub=>SUB[sub].items.filter(x=>S.bad[x.id]&&shown(x));
 function bad(){
   const l=badList(S.sub);
-  app.innerHTML=`<div class="rd"><h1>${SUB[S.sub].name}错题</h1>${l.length?`<p>重做时题目会换数字。每个题型再做对 2 次，就自动移出。</p>${l.map(x=>`<div class="item"><div class="hd"><h3>${esc(x.t)}</h3><button type="button" class="btn" data-go="${x.id}" data-cover="1">重练</button></div><p>${txt(x.see)}</p><p class="mut">还要做对 ${S.bad[x.id]} 次</p></div>`).join('')}`:`<p>现在没有错题。练习和小测里答错的题型会出现在这里。</p><div class="row"><button type="button" class="btn main" data-tab="quiz">做一次小测</button></div>`}</div>`;
+  app.innerHTML=`<div class="rd"><h1>${SUB[S.sub].name}错题</h1>${l.length?`<p>重做时题目会换数字。每个题型再做对 2 次，就自动移出。</p>${l.map(x=>`<div class="item"><div class="hd"><h3>${esc(x.t)}</h3><button type="button" class="btn" data-go="${x.id}" data-cover="1">重练</button></div><p>${txt(x.see)}</p><p class="mut">还要做对 ${S.bad[x.id]} 次</p></div>`).join('')}`:`<p>现在没有错题。练习和小测里答错的题型会出现在这里。</p><div class="row"><button type="button" class="btn main" data-tab="quiz">${S.sub==='c'?'做一次模拟卷':'做一次小测'}</button></div>`}</div>`;
 }
+const CSH=`<h2>Visual Studio 按键</h2><table class="tb2"><tr><td>Ctrl+F5</td><td>运行，黑窗口不会一闪就关</td></tr><tr><td>Shift+F5</td><td>停止用 F5 启动的运行。代码改不动时先按它</td></tr><tr><td>F4</td><td>打开属性窗口</td></tr><tr><td>Ctrl+Alt+X</td><td>打开工具箱</td></tr><tr><td>F7，Shift+F7</td><td>看代码，看设计界面</td></tr><tr><td>Ctrl+Shift+S</td><td>全部保存，交卷前必按</td></tr><tr><td>Ctrl+K 再按 Ctrl+D</td><td>自动排好缩进</td></tr></table>
+<h2>控件常用属性和事件</h2><table class="tb2"><tr><td>所有控件</td><td>Name 代码里的名字，Text 界面上的字，Enabled 能不能用，Visible 看不看得见</td></tr><tr><td>TextBox</td><td>Text，PasswordChar，ReadOnly，MaxLength，Multiline；事件 TextChanged</td></tr><tr><td>Button</td><td>事件 Click</td></tr><tr><td>RadioButton、CheckBox</td><td>Checked；事件 CheckedChanged</td></tr><tr><td>ComboBox、ListBox</td><td>Items.Add，Items.Clear，Items.Count，SelectedIndex，SelectedItem；事件 SelectedIndexChanged</td></tr><tr><td>Timer</td><td>Interval 毫秒，Enabled，Start，Stop；事件 Tick</td></tr><tr><td>窗体</td><td>Text 标题，BackColor，this.Close()，new Form2().Show()；事件 Load</td></tr></table>
+<h2>报错编号</h2><table class="tb2"><tr><td>CS1002</td><td>少分号，看这一行和上一行</td></tr><tr><td>CS1513</td><td>少右大括号</td></tr><tr><td>CS0103</td><td>名字拼错或没定义</td></tr><tr><td>CS0029</td><td>类型不对，用 Parse 或 ToString</td></tr><tr><td>CS0161</td><td>少写 return</td></tr><tr><td>CS0122</td><td>外面用了 private 成员</td></tr><tr><td>CS0120</td><td>没用对象名调用普通方法</td></tr><tr><td>CS0246</td><td>少 using，或者类名写错</td></tr><tr><td>CS0534</td><td>抽象方法没有 override</td></tr><tr><td>CS1056</td><td>用了中文标点</td></tr><tr><td>CS1061</td><td>点后面的名字写错；如果跳到 Designer.cs，删掉那一行</td></tr></table>`;
 function sheet(){
   const l=live(S.sub),chs=[...new Set(l.map(x=>x.ch))].sort((a,b)=>parseInt(a)-parseInt(b));
-  app.innerHTML=`<div class="rd"><h1>${SUB[S.sub].name}速查</h1><p>盖住蓝字，看着标题说出第一步。说不出来就点“练”。</p><div class="row"><button type="button" class="btn" data-act="print">打印</button></div>
-  ${chs.map(c=>`<h2>${esc(c)}</h2>${l.filter(x=>x.ch===c).map(x=>`<div class="item"><div class="hd"><h3>${esc(x.t)}</h3><button type="button" class="btn" data-go="${x.id}">练</button></div><p style="color:var(--pen)">${txt(x.f)}</p><p>${txt(x.see)}</p>${x.dict?`<details><summary>看完整代码</summary><div>${code(x.ref)}</div></details>`:''}</div>`).join('')}`).join('')}</div>`;
+  app.innerHTML=`<div class="rd"><h1>${SUB[S.sub].name}速查</h1><p>盖住蓝字，看着标题说出第一步。说不出来就点“练”。</p><div class="row"><button type="button" class="btn" data-act="print">打印</button></div>${S.sub==='c'&&S.mode!=='oj'?CSH:''}
+  ${chs.map(c=>`<h2>${esc(c.replace(/^0 /,''))}</h2>${l.filter(x=>x.ch===c).map(x=>`<div class="item"><div class="hd"><h3>${esc(x.t)}</h3><button type="button" class="btn" data-go="${x.id}">练</button></div><p style="color:var(--pen)">${txt(x.f)}</p><p>${txt(x.see)}</p>${x.dict?`<details><summary>看完整代码</summary><div>${code(x.ref)}</div></details>`:''}</div>`).join('')}`).join('')}</div>`;
 }
 
 /* 安排 */
-const MSG=[['发给同学或学委','在吗，想请教一下 C# 和大学物理C 的期末：1. 考哪几章？老师有没有划重点或发提纲？2. 题型是什么，每种多少分？3. C# 是笔试还是上机？4. 物理能带计算器吗？5. 方便的话，把作业题和单元测试题拍给我看看，谢谢！'],
+const MSG=[['发给同学或学委','在吗，想请教一下 C# 和大学物理C 的期末：1. 考哪几章？老师有没有划重点或发提纲？2. 题型是什么，每种多少分？3. C# 机考是在 Visual Studio 里做，还是在网页里写代码？是给现成的工程补空、改错，还是自己新建项目写？要不要拖窗体？4. C# 做完怎么交，能不能看自己以前的代码？5. 物理能带计算器吗？6. 方便的话，把 C# 实验题、作业题和单元测试题拍给我看看，谢谢！'],
 ['发给任课老师','老师您好，我是××班的×××，学号××。这学期您的课我落下很多，是我自己的问题。我正在抓紧复习，想请问：之前没交的作业和实验现在还能补交吗？我今天就可以完成。另外想确认一下期末的考试范围和题型。谢谢老师。'],
-['发给豆包、DeepSeek 等 AI，配上题目照片','我是零基础，明天就考这门课。请讲这道题：1. 先告诉我考的是哪个知识点；2. 用最少的步骤写出卷面上能得分的解答；3. 告诉我下次看到什么字眼就用这个方法；4. 出一道只改数字的同类题让我做，等我答完再批改。']];
-const TODO=[['ok','确认自己能参加考试','登录教务系统看两门课的考试安排和资格状态，看不出来就问辅导员。缺课或缺作业太多可能被取消资格。'],['hw','补交作业和实验','打开平时交作业的平台，看还有哪些没交，能补的今天就补。平时分低的话，这一步比刷题更急。'],['scope','要到考试范围','老师的重点、提纲、作业题、单元测试题。拿到以后，作业原题优先，再到下面去掉不考的章。'],['room','确认考场信息','时间、地点、证件、能不能带计算器、C# 是笔试还是上机。']];
+['发给豆包、DeepSeek 等 AI，配上题目照片','我是零基础，明天就考这门课。请讲这道题：1. 先告诉我考的是哪个知识点；2. 用最少的步骤写出卷面上能得分的解答；3. 告诉我下次看到什么字眼就用这个方法；4. 出一道只改数字的同类题让我做，等我答完再批改。如果是 C# 题：考试是上机，请给出能直接运行的完整代码，并告诉我每一行写在哪个文件、哪个事件里。']];
+const TODO=[['ok','确认自己能参加考试','登录教务系统看两门课的考试安排和资格状态，看不出来就问辅导员。缺课或缺作业太多可能被取消资格。'],['hw','补交作业和实验','打开平时交作业的平台，看还有哪些没交，能补的今天就补。平时分低的话，这一步比刷题更急。'],['scope','要到考试范围','老师的重点、提纲、作业题、单元测试题。拿到以后，作业原题优先，再到下面去掉不考的章。'],['room','确认考场信息','时间、地点、证件、物理能不能带计算器。问清 C# 机考用什么软件、怎么交，再到下面选“机考形式”。'],['pc','找一台能练 C# 的电脑','C# 是机考，只看手机不够。去学校机房或借同学的 Windows 电脑，装有 Visual Studio 就行。至少练 2 小时：打开工程、拖控件、写按钮、运行、保存。']];
+const tip=(n,a,b)=>n==='C#'?b:a;
 const HR=36e5,pad=x=>String(x).padStart(2,'0');
 const loc=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 function defExam(){const a=new Date();a.setDate(a.getDate()+1);a.setHours(9,0,0,0);const b=new Date(a);b.setHours(14,30);return{t1:loc(a),t2:loc(b),first:'p',guess:true};}
@@ -1071,7 +1667,7 @@ function schedule(now,x){
   if(t2<t1+HR)return{err:'第二门要晚于第一门，检查一下时间。'};
   const now5=Math.ceil(now/3e5)*3e5;
   if(t1>now5){const end=t1-HR,h=(end-now5)/HR;
-    if(h>=6)lay(now5,end,[{w:Math.min(.5,h*.05),t:'办完上面四件事',d:'消息发出去就开始学，不用等回复。'},{w:h*.2,t:B+'：必拿题型第一轮',d:'看例题，每个题型至少做对 1 次。'},{w:h*.27,t:A+'：必拿题型第一轮',d:'看例题，每个题型至少做对 1 次。'},{w:h*.15,t:B+'：必拿题型练到过关',d:'遮住例题，再做对 1 次。'},{w:h*.2,t:A+'：必拿过关，再练常考',d:'遮住例题做。时间不够就不碰“有空再看”。'},{w:h*.16,t:A+'：小测、错题、速查',d:'做 1 次小测，只补错的题型。'}],out);
+    if(h>=6)lay(now5,end,[{w:Math.min(.5,h*.05),t:'办完上面五件事',d:'消息发出去就开始学，不用等回复。'},{w:h*.2,t:B+'：必拿题型第一轮',d:tip(B,'看例题，每个题型至少做对 1 次。','看例题，每个题型做对 1 次。一半时间坐到电脑前，在 Visual Studio 里跟着做。')},{w:h*.27,t:A+'：必拿题型第一轮',d:tip(A,'看例题，每个题型至少做对 1 次。','看例题，每个题型做对 1 次。一半时间坐到电脑前，在 Visual Studio 里跟着做。')},{w:h*.15,t:B+'：必拿题型练到过关',d:tip(B,'遮住例题，再做对 1 次。','遮住例题再做对 1 次。在电脑上从新建工程开始，独立写完一个加法窗体。')},{w:h*.2,t:A+'：必拿过关，再练常考',d:'遮住例题做。时间不够就不碰“有空再看”。'},{w:h*.16,t:A+tip(A,'：小测、错题、速查','：模拟卷、错题、速查'),d:tip(A,'做 1 次小测，只补错的题型。','做 1 次 60 分钟的模拟卷，只补扣分最多的那一类。')}],out);
     else if(h>=.5)lay(now5,end,[...(t2-t1<4*HR?[{w:3,t:B+'：只练必拿题型',d:'两门挨得近，第二门也要提前看。'}]:[]),{w:3,t:A+'：只练必拿题型',d:'每个题型做对 1 次就往下走。'},{w:1,t:A+'：速查从头看一遍',d:'看着标题说出第一步。'}],out);
     if(end>now5)out.push({s:end,e:t1,t:'吃饭、赶路、入场',d:'带证件、笔和允许带的计算器。'});}
   if(t1+2*HR>now)out.push({s:t1,e:Math.min(t1+2*HR,t2),t:'考试：'+A,ex:1});
@@ -1097,20 +1693,22 @@ function needHtml(){const g=S.grade[S.sub]||{},v=k=>g[k]===''||g[k]===undefined?
 function plan(){
   const x=S.exam||defExam(),g=S.grade[S.sub]||{},name=SUB[S.sub].name,chs=[...new Set(SUB[S.sub].items.map(chKey))].sort((a,b)=>parseInt(a.slice(2))-parseInt(b.slice(2)));
   const f=(k,l)=>`<label>${l}<input id="g-${k}" data-g="${k}" type="number" inputmode="decimal" min="0" max="100" value="${esc(g[k]===undefined?'':g[k])}"></label>`;
-  app.innerHTML=`<div class="rd"><h1>先办四件事，再开始学</h1><p>前 30 分钟先做这些，可能比多练十道题更值分。</p>
+  app.innerHTML=`<div class="rd"><h1>先办五件事，再开始学</h1><p>前 30 分钟先做这些，可能比多练十道题更值分。</p>
   ${TODO.map(([k,t,d])=>`<label class="tick"><input type="checkbox" id="todo-${k}" data-todo="${k}" ${S.todo[k]?'checked':''}><span><b>${t}</b><br><span class="mut">${d}</span></span></label>`).join('')}
   <h2>可以直接复制的消息</h2>${MSG.map(([t,m],i)=>`<details><summary>${t}</summary><div><div class="msg">${esc(m)}</div><button type="button" class="btn" data-copy="${i}">复制</button></div></details>`).join('')}
   <h2>时间表</h2><div class="two wide"><label>第一门考什么<select id="ex-first" data-ex="first"><option value="p" ${x.first==='p'?'selected':''}>大学物理C</option><option value="c" ${x.first==='c'?'selected':''}>C#</option></select></label><label>第一门开考时间<input id="ex-t1" data-ex="t1" type="datetime-local" value="${esc(x.t1)}"></label><label>第二门开考时间<input id="ex-t2" data-ex="t2" type="datetime-local" value="${esc(x.t2)}"></label></div><div id="tt">${ttHtml()}</div><p class="mut">每学 50 分钟停 10 分钟，吃饭时间算在学习段里。</p>
-  <h2>${name}的考试范围</h2><p>拿到老师的范围后，去掉不考的章，练习、小测和速查都会跟着变。</p>${chs.map(k=>`<label class="tick"><input type="checkbox" data-ch="${esc(k)}" ${S.off[k]?'':'checked'}><span>${esc(k.slice(2))}</span></label>`).join('')}
+  ${S.sub==='c'?`<h2>C# 机考形式</h2><p>问清楚以后在这里选，练习的先后和模拟卷会跟着变。</p>${Object.keys(MODE).map(k=>`<label class="opt"><input type="radio" name="mode" value="${k}" data-mode="1" ${S.mode===k?'checked':''}><span>${MODE[k][0]}</span></label>`).join('')}`:''}
+  <h2>${name}的考试范围</h2><p>拿到老师的范围后，去掉不考的章，练习、${S.sub==='c'?'模拟卷':'小测'}和速查都会跟着变。</p>${chs.map(k=>`<label class="tick"><input type="checkbox" data-ch="${esc(k)}" ${S.off[k]?'':'checked'}><span>${esc(k.slice(2).replace(/^0 /,''))}</span></label>`).join('')}
   <h2>${name}期末要考多少分</h2><p class="mut">${S.sub==='p'?'默认的 40%、10%、50% 来自学校物理教学中心 2016 年的公开简介，可能已经变了，以老师说的为准。':'没有查到 C# 的公开比例，问老师后填进来。没有期中就空着。'}有的课还规定卷面最低分，一起问清楚。</p><div class="two">${f('w1','平时占 %')}${f('w2','期中占 %')}${f('w3','期末占 %')}${f('a','平时得分')}${f('b','期中得分')}</div><div id="need" class="res">${needHtml()}</div>
-  <h2>考场上怎么保分</h2><ul><li>先用 2 分钟翻完整张卷子，先做会的。</li><li>一个空都不留。选择和判断凭印象也要选。</li><li>物理计算题：写“解”、写公式、代入数字、写单位。算不出结果，公式也常常有分。</li><li>C# 编程题：先把类、字段、构造函数、Main 的框架写上，再填中间。</li><li>最后 10 分钟只查漏题、单位和分号。</li></ul>
+  <h2>考场上怎么保分</h2><ul><li>先用 2 分钟翻完整张卷子，先做会的。</li><li>一个空都不留。选择和判断凭印象也要选。</li><li>物理计算题：写“解”、写公式、代入数字、写单位。算不出结果，公式也常常有分。</li><li>C# 机考：先做选择题和改属性的题，再补空，最后写程序。每做完一小步就运行一次。</li><li>C# 编程题：先写框架，保证能编译，再往里填。实在写不完，把报错的行注释掉，让程序能运行。</li><li>C# 交卷：Ctrl+Shift+S 全部保存，到指定的文件夹看一眼，再交。</li><li>最后 10 分钟只查漏题、单位和分号。</li></ul>
   <h2>万一没过</h2><p>一般还有补考，所以一定要去考，也不要作弊或找人替考，那样连补考机会都可能没有。具体规定以教务系统和辅导员的答复为准。</p>
-  <h2>关于这个页面</h2><p>题型轻重是按课程大纲和常见考法估计的，不是老师划的重点。进度只存在这台设备的浏览器里，换手机或清理缓存就没有了。</p><div class="row"><button type="button" class="btn" data-act="reset">清空进度</button></div></div>`;
+  <h2>关于这个页面</h2><p>题型轻重是按课程大纲和常见考法估计的，不是老师划的重点。C# 机考题型参考了广东省高校计算机水平考试二级 C#、上海市高校信息技术水平考试二三级 C# 的公开大纲，和两所高校的 C# 课程大纲。进度只存在这台设备的浏览器里，换手机或清理缓存就没有了。</p><div class="row"><button type="button" class="btn" data-act="reset">清空进度</button></div></div>`;
 }
 function render(keep){
   clearInterval(tick);const y=window.pageYOffset;
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===S.sub));
   document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('nav [data-tab=quiz]').textContent=S.sub==='c'?'模拟卷':'小测';
   const k=badList(S.sub).length;$('#badn').textContent=k||'';
   if((S.tab==='learn'||S.tab==='sheet')&&!live(S.sub).length)app.innerHTML='<div class="rd"><h1>没有选中任何一章</h1><p>去“安排”里勾上要考的章。</p><div class="row"><button type="button" class="btn main" data-tab="plan">去选范围</button></div></div>';
   else ({learn,quiz,bad,sheet,plan}[S.tab]||learn)();
@@ -1120,12 +1718,20 @@ function render(keep){
 function keepInputs(){if(S.tab==='learn'&&V&&$('.try'))V.v=read('L',V);const q=Q[S.sub];if(S.tab==='quiz'&&q&&!q.end)q.qs.forEach((s,i)=>s.v=read('Q'+i,s));}
 function copy(t){const old=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;min-height:0;height:1px';document.body.appendChild(a);a.select();let k=false;try{k=document.execCommand('copy');}catch(e){}a.remove();say(k?'已复制':'复制不了，长按文字手动复制');};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>say('已复制'),old);else old();}
+function uiAct(u,d){keepInputs();const st=stOf(u.dataset.ns),i=+u.dataset.i,D=uiD(st,i);if(st.seen||S.tab==='quiz'&&Q[S.sub].end)return;
+  if(d.add){const k=D.c.reduce((x,c)=>c.t===d.add?Math.max(x,c.k||1):x,0)+1,c=uiNew(d.add,k);c.k=k;D.c.push(c);st.sel=D.c.length-1;}
+  else if(d.del){D.c.splice(st.sel,1);st.sel=-1;}
+  else st.sel=+d.sel;
+  st.v[i]=JSON.stringify(D);render(true);}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  const bd=e.target.closest('.bd'),b=e.target.closest('button');if(!b){if(bd)uiAct(bd.closest('.ui'),{sel:'-1'});return;}const d=b.dataset;
   if(d.sub){keepInputs();S.sub=d.sub;V=null;render();}
   else if(d.tab){keepInputs();S.tab=d.tab;render();}
   else if(d.go){keepInputs();S.cur[S.sub]=d.go;S.off[chKey(BY[d.go])]&&delete S.off[chKey(BY[d.go])];if(d.cover)S.cover=true;V=null;S.tab='learn';render();}
   else if(d.copy)copy(MSG[+d.copy][1]);
+  else if(d.ln!==undefined){keepInputs();const st=stOf(d.ns);st.ed=+d.ln;render(true);const i=document.getElementById(d.ns+'-fx');if(i){i.focus({preventScroll:true});i.scrollIntoView({block:'nearest'});}}
+  else if(d.add||d.sel!==undefined||d.del){const u=b.closest('.ui');if(!u)return;uiAct(u,d);}
+  else if(d.act==='ref')copy(BY[S.cur[S.sub]].ref);
   else if(d.act==='check')check();
   else if(d.act==='solve'){V.v=read('L',V);V.g=V.m.ans.map((a,i)=>grade(a,V.v[i]));V.seen=true;if(!V.g.every(r=>r.ok))mark(V.it,false);render(true);}
   else if(d.act==='again'){V=fresh(V.it,V.p);render(true);const t=$('.try');if(t)t.scrollIntoView();}
@@ -1139,11 +1745,15 @@ document.addEventListener('change',e=>{
   const t=e.target,d=t.dataset;
   if(t.id==='pick'){S.cur[S.sub]=t.value;V=null;render();}
   else if(d.todo){S.todo[d.todo]=t.checked;save();}
+  else if(d.mode){S.mode=t.value;arrange();V=null;delete Q.c;save();render(true);}
   else if(d.ch){if(t.checked)delete S.off[d.ch];else S.off[d.ch]=1;delete Q[S.sub];save();}
   else if(d.ex){S.exam=Object.assign({},S.exam||defExam(),{[d.ex]:t.value,guess:false});save();$('#tt').innerHTML=ttHtml();}
 });
-document.addEventListener('input',e=>{const d=e.target.dataset;if(d.g){(S.grade[S.sub]=S.grade[S.sub]||{})[d.g]=e.target.value;save();$('#need').innerHTML=needHtml();}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.ns==='L'&&e.target.tagName==='INPUT'){e.preventDefault();if($('[data-act=check]'))check();}});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(d.up){const u=t.closest('.ui'),st=stOf(u.dataset.ns),i=+u.dataset.i,D=uiD(st,i),s=st.sel===undefined?-1:st.sel;(s<0?D.f:D.c[s].p)[d.up]=t.value;st.v[i]=JSON.stringify(D);u.querySelector('.pv').innerHTML=uiPrev(D,s);return;}
+  if(d.fx!==undefined){const st=stOf(d.ns),a=st.m.ans[+d.i],L=fixL(a,st.v[+d.i]);L[+d.fx]=/^\s*/.exec(a.lines[+d.fx])[0]+t.value;st.v[+d.i]=JSON.stringify(L);return;}
+  if(d.g){(S.grade[S.sub]=S.grade[S.sub]||{})[d.g]=e.target.value;save();$('#need').innerHTML=needHtml();}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.ns==='L'&&e.target.tagName==='INPUT'){e.preventDefault();if(e.target.dataset.fx!==undefined){V.ed=undefined;render(true);}else if($('[data-act=check]'))check();}});
 render();
 if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
