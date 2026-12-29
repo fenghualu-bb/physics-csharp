@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>大学物理C 和 C# 考前练习</title>
+<meta name="description" content="大学物理C和C#面向对象的零基础考前练习：看例题，换数字自己做，马上判对错。">
+<style>:root{color-scheme:light;--bg:#fff;--ink:#15171d;--mut:#5a5f6b;--line:#d5d8de;--pen:#1a45c4;--penbg:#1a45c4;--on:#fff;--red:#c8102e;--soft:#f5f4f1;--sel:#e6ebfb;--hl:#fff3b8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14151a;--ink:#eceef3;--mut:#a5aab6;--line:#3a3e49;--pen:#9db4ff;--penbg:#2447b0;--on:#fff;--red:#ff8291;--soft:#1f2128;--sel:#263055;--hl:#514614}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,"PingFang SC","HarmonyOS Sans SC",MiSans,"Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+main:focus{outline:none}
+.band,nav,main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{background:var(--penbg);color:var(--on)}
+.top{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.brand{margin:0;font-weight:700;font-size:19px}
+.seg{display:flex;border:1px solid rgba(255,255,255,.6);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--on);min-height:44px;padding:0 14px;font-size:16px}
+.seg button[aria-pressed=true]{background:#fff;color:#1a45c4;font-weight:700}
+.seg button:focus-visible{outline-color:#fff;outline-offset:-4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:center}
+nav button{flex:1;max-width:150px;border:0;background:none;min-height:50px;padding:0 2px;font-size:16px;border-bottom:3px solid transparent;color:var(--mut)}
+nav button[aria-current=page]{color:var(--pen);border-color:var(--pen);font-weight:700}
+#badn{display:inline-block;margin-left:3px;color:var(--red);font-weight:700}
+main{max-width:1152px;margin:auto;padding-top:20px;padding-bottom:72px}
+h1{font-size:28px;line-height:1.25;margin:0 0 10px;text-wrap:balance}
+h2{font-size:20px;line-height:1.4;margin:32px 0 8px}
+h3{font-size:17px;margin:22px 0 4px}
+p{margin:0 0 12px}
+.mut{color:var(--mut);font-size:15px}
+.see{font-size:20px;line-height:1.6;color:var(--pen);font-weight:600;margin-bottom:12px}
+.formula{background:var(--soft);border-radius:8px;padding:14px 16px;font-size:18px;line-height:2;overflow-x:auto}
+.trap{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.trap b{color:var(--red)}
+ol.steps{margin:0 0 12px;padding-left:1.6em}ol.steps li{margin:8px 0;padding-left:4px}ol.steps li::marker{color:var(--pen);font-weight:700}
+.btn{min-height:46px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.btn.main{background:var(--penbg);border-color:var(--penbg);color:var(--on);font-weight:700}
+.btn:active{opacity:.75}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 18px}.bar i{display:block;height:100%;background:var(--pen)}
+.pick{width:100%;min-height:50px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px;margin-bottom:6px}
+.side{display:none}
+.try{border-top:3px solid var(--ink);margin-top:28px;padding-top:4px}
+.fld{display:block;margin:14px 0}.fld>span{display:block;font-weight:600}
+.fld .in1{display:flex;align-items:center;gap:10px}
+.fld input{flex:1 1 auto;max-width:300px;min-height:48px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);padding:0 12px;font-size:18px}
+.fld em{min-width:3.4em;font-style:normal;color:var(--mut);font-size:15px}
+.fld.code input{font-family:ui-monospace,Menlo,Consolas,monospace}
+fieldset{border:0;padding:0;margin:12px 0}legend{padding:0;font-weight:600}
+.opt{display:flex;gap:12px;align-items:center;min-height:50px;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0;cursor:pointer}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--pen);margin:0}
+.opt:has(input:checked){border-color:var(--pen);background:var(--sel)}
+.opt.good{border:2px solid var(--pen)}.opt.no{border:2px solid var(--red)}
+input.good{border:2px solid var(--pen)!important}input.no{border:2px solid var(--red)!important}
+.say{font-size:16px;margin:4px 0 0}.say.good{color:var(--pen)}.say.no{color:var(--red)}
+.res{border-radius:8px;padding:12px 16px;margin:16px 0;background:var(--soft)}.res b{font-size:19px}.res.good b{color:var(--pen)}.res.no b{color:var(--red)}
+pre{margin:12px 0;padding:14px;background:var(--soft);border-radius:8px;overflow-x:auto;font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;-webkit-overflow-scrolling:touch}
+pre b{color:var(--pen);font-weight:600}pre .cs{color:var(--red)}pre .cc{color:var(--mut)}
+pre input{width:7.2em;height:34px;margin:2px 0;border:1px solid var(--mut);border-radius:6px;background:var(--bg);padding:0 6px;font:16px ui-monospace,Menlo,Consolas,monospace;vertical-align:middle}
+pre mark{background:var(--hl);color:inherit;border-radius:3px;padding:1px 4px;font-weight:700}
+pre .fix{color:var(--red);font-weight:700}
+textarea{width:100%;min-height:300px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);padding:12px;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;resize:vertical;white-space:pre;overflow-x:auto}
+.chk{list-style:none;padding:0;margin:8px 0}.chk li{padding:6px 0 6px 30px;position:relative}.chk li::before{content:"✓";position:absolute;left:4px;color:var(--pen);font-weight:700}.chk li.no{color:var(--red)}.chk li.no::before{content:"✗";color:var(--red)}
+.fig{display:block;width:100%;max-width:440px;height:auto;margin:12px 0;fill:none;stroke:var(--ink);stroke-width:1.6}
+.fig text{stroke:none;fill:var(--ink);font-size:13px}.fig .bt{fill:var(--pen)}.fig .b{stroke:var(--pen)}.fig .r{stroke:var(--red);stroke-width:2}.fig .rf{fill:var(--red);stroke:none}.fig .d{stroke-dasharray:4 4}.fig .k{fill:var(--ink)}.fig .k2{stroke-width:5}.fig .g{fill:var(--line)}.fig .w{fill:var(--bg)}
+.m{font-family:"STIX Two Math","Cambria Math","Times New Roman",Georgia,serif;font-size:1.08em}.m i{font-style:italic;padding-right:.04em}.nb{white-space:nowrap}
+.m .op{margin:0 .24em}.m .fn{margin-right:.14em}.m .tx{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:.86em}
+.m sub,.m sup{font-size:.7em;line-height:0}.m .in{font-size:1.35em;line-height:1;vertical-align:-.1em}
+.m .ss{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.68em;line-height:1.25;margin:0 .2em 0 .05em;gap:.35em}
+.m .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.35;margin:0 .14em}
+.m .fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .25em .08em}.m .fr>span:last-child{padding:.08em .25em 0}
+.m .fr .fr{font-size:.8em}
+.m .sq{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em}.m .sq svg{width:.62em;flex:none;fill:none;stroke:currentColor;stroke-width:1.3}.m .sq>span{border-top:1.3px solid currentColor;padding:.08em .15em 0;line-height:1.5}
+.m .vc{position:relative;display:inline-block}.m .vc::before{content:"→";position:absolute;left:.08em;right:0;top:-.5em;font:normal .72em/1 "Times New Roman",serif;text-align:center}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{min-height:50px;padding:12px 0;cursor:pointer;font-weight:600}details>div{padding-bottom:14px}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}.tick input{width:22px;height:22px;flex:none;margin:3px 0 0;accent-color:var(--pen)}
+.item{border-top:1px solid var(--line);padding:16px 0}.item h3{margin:0 0 4px;font-size:18px}.item p{margin:0 0 6px}
+.item .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.item .btn{min-height:44px;padding:4px 14px;flex:none}
+.q{border-top:1px solid var(--line);padding:20px 0 8px}.q h3{margin:0 0 6px}
+.score{font-size:52px;line-height:1.1;font-weight:800;color:var(--pen);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px 14px;margin:12px 0}
+.two label{display:block;font-size:15px}.two input,.two select{display:block;width:100%;min-height:48px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);padding:0 10px;font-size:17px;margin-top:2px}
+.two.wide{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tt{list-style:none;margin:12px 0;padding:0}.tt li{display:grid;grid-template-columns:8.4em 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.tt li>span:first-child{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px;padding-top:1px}.tt li.ex{background:var(--sel);padding-left:10px;font-weight:700}.tt b{display:block}
+.msg{background:var(--soft);border-radius:8px;padding:14px 16px;white-space:pre-wrap;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}#toast.on{opacity:1}
+.rd{max-width:760px}
+@media(min-width:900px){
+ .learn{display:grid;grid-template-columns:290px minmax(0,1fr);gap:48px}.side{display:block;position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow-y:auto}.pick,.pick-l{display:none}
+ .side h2{font-size:15px;margin:16px 0 4px;color:var(--mut)}.side button{display:flex;width:100%;gap:8px;text-align:left;border:0;background:none;padding:7px 10px;border-radius:6px;font-size:15.5px;line-height:1.5}.side button:hover{background:var(--soft)}.side button[aria-current=true]{background:var(--sel);color:var(--pen);font-weight:700}.side i{font-style:normal;margin-left:auto;color:var(--pen);flex:none}
+ h1{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,nav,.btn,.noprint{display:none!important}body{font-size:12px;line-height:1.5}main{padding:0;max-width:none}h1{font-size:20px}h2{font-size:15px;margin:12px 0 4px}.item{padding:6px 0;break-inside:avoid}.item h3{font-size:13px}pre{font-size:10.5px;white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top"><p class="brand">考前练习</p>
+    <div class="seg" role="group" aria-label="选科目"><button type="button" data-sub="p">大学物理C</button><button type="button" data-sub="c">C#</button></div></div>
+</header>
+<nav aria-label="功能"><button type="button" data-tab="learn">练习</button><button type="button" data-tab="quiz">小测</button><button type="button" data-tab="bad">错题<span id="badn"></span></button><button type="button" data-tab="sheet">速查</button><button type="button" data-tab="plan">安排</button></nav>
+<main id="app" tabindex="-1"><noscript>这个页面需要在浏览器里打开。请把文件用手机浏览器打开，不要在聊天窗口里直接预览。</noscript></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>/* 物理题库：ex 是例题参数，rnd 随机出参数，make 同时生成题目、步骤、答案 */
+const R=String.raw;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function n(x,d=4){ // 数字转排版文本
+  if(Math.abs(x)<1e-12) return '0';
+  const a=Math.abs(x);
+  if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)+1e-12);const m=Number((x/10**e).toPrecision(d));return (m===1?'':m===-1?'-':m+R`\times `)+`10^{${e}}`;}
+  return String(Number(x.toPrecision(d)));
+}
+const co=x=>x===1?'':String(x); // 系数 1 不写
+const g=9.8,RG=8.31;
+const GAS=[['单原子',3],['双原子',5]];
+const P=[];
+const add=(o)=>P.push(Object.assign({sub:'p'},o));
+const num=(label,unit,val)=>({k:'num',label,unit,val});
+const opt=(label,choices,idx)=>({k:'opt',label,choices,idx});
+
+add({id:'p1',ch:'1 质点运动学',pri:'a',t:'位置求速度和加速度',see:'看到 x 随 t 变化的式子，求导一次得速度，再求导一次得加速度。',
+ f:R`$v=\frac{dx}{dt}$，$a=\frac{dv}{dt}$`,trap:'常数项求导是 0。结果为负不是算错，表示方向沿 x 轴负方向。',
+ ex:{a:2,b:5,c:1,t:2},rnd:()=>({a:rint(1,6),b:rint(2,9),c:rint(1,3),t:rint(1,3)}),
+ make:({a,b,c,t})=>{const v=2*b*t-3*c*t*t,A=2*b-6*c*t;return{q:R`质点沿 x 轴运动，$x=${a}+${b}t^2-${co(c)}t^3$（SI）。求 t = ${t} s 时的速度和加速度。`,
+ steps:[R`对 x 求导：$v=\frac{dx}{dt}=${2*b}t-${3*c}t^2$。`,R`代入 t = ${t}：$v=${2*b*t}-${3*c*t*t}=${v}$ m/s。`,R`再求导：$a=\frac{dv}{dt}=${2*b}-${6*c}t$。`,R`代入 t = ${t}：$a=${2*b}-${6*c*t}=${A}$ m/s²。`],
+ ans:[num('速度 v','m/s',v),num('加速度 a','m/s²',A)]}}});
+
+add({id:'p2',ch:'1 质点运动学',pri:'a',t:'加速度积分求速度和位置',see:'给了加速度，要倒着求速度和位置，就积分，再加上初始值。',
+ f:R`$v=v_0+\int_0^t a dt$，$x=x_0+\int_0^t v dt$`,trap:'最常漏的是初速度 v₀。积分口诀：指数加 1，再除以新指数。',
+ ex:{k:4,v0:3,t:2},rnd:()=>({k:pick([2,4,6,8,12]),v0:rint(1,8),t:rint(1,3)}),
+ make:({k,v0,t})=>{const v=v0+k*t*t/2,x=v0*t+k*t**3/6;return{q:R`质点加速度 $a=${k}t$（SI）。t = 0 时速度为 ${v0} m/s，位置为 0。求 t = ${t} s 时的速度和位置。`,
+ steps:[R`对加速度积分，加初速度：$v=${v0}+\int_0^t ${k}t dt=${v0}+${co(k/2)}t^2$。`,R`代入 t = ${t}：$v=${n(v)}$ m/s。`,R`对速度积分：$x=\int_0^t(${v0}+${co(k/2)}t^2)dt=${co(v0)}t+\frac{${k/2}}{3}t^3$。`,R`代入 t = ${t}：$x\approx ${n(x)}$ m。`],
+ ans:[num('速度 v','m/s',v),num('位置 x','m',x)]}}});
+
+add({id:'p3',ch:'1 质点运动学',pri:'a',t:'圆周运动的两个加速度',see:'圆周运动给了角度 θ，先求导得 ω 和 α，再分别乘 R。',
+ f:R`$a_t=R\alpha$，$a_n=R\omega^2$`,trap:'切向用 α，法向用 ω 的平方，别忘了平方。',
+ ex:{R0:0.1,a:2,b:4,t:2},rnd:()=>({R0:pick([0.1,0.2,0.5,1]),a:rint(1,5),b:rint(1,4),t:rint(1,2)}),
+ make:({R0,a,b,t})=>{const w=3*b*t*t,al=6*b*t;return{q:R`质点做半径 ${R0} m 的圆周运动，$\theta=${a}+${co(b)}t^3$（SI）。求 t = ${t} s 时的切向加速度和法向加速度。`,
+ steps:[R`求导得角速度：$\omega=${3*b}t^2=${w}$ rad/s。`,R`再求导得角加速度：$\alpha=${6*b}t=${al}$ rad/s²。`,R`切向：$a_t=R\alpha=${R0}\times ${al}=${n(R0*al)}$ m/s²。`,R`法向：$a_n=R\omega^2=${R0}\times ${w}^2=${n(R0*w*w)}$ m/s²。`],
+ ans:[num('切向加速度','m/s²',R0*al),num('法向加速度','m/s²',R0*w*w)]}}});
+
+add({id:'p4',ch:'2 质点动力学',pri:'a',t:'变力做功求速度',see:'题里给了力和位移，用动能定理：先积分求功，再求速度。',
+ f:R`$W=\int F dx=\frac{1}{2}mv^2-\frac{1}{2}mv_0^2$`,trap:'力在变，不能直接用 F 乘位移，必须积分。最后别忘了开平方。',
+ ex:{a:3,b:4,L:2,m:7},rnd:()=>({a:rint(1,8),b:pick([2,4,6]),L:rint(1,4),m:pick([1,2,4,5,8])}),
+ make:({a,b,L,m})=>{const W=a*L+b*L*L/2,v=Math.sqrt(2*W/m);return{q:R`${m} kg 的物体从静止开始，受力 $F=${a}+${b}x$（SI），沿 x 轴从 0 移到 ${L} m。求力做的功和末速度。`,
+ steps:[R`积分求功：$W=\int_0^{${L}}(${a}+${b}x)dx=${a}\times ${L}+${b/2}\times ${L}^2=${n(W)}$ J。`,R`从静止开始，动能定理：$W=\frac{1}{2}mv^2$。`,R`$v=\sqrt{\frac{2W}{m}}=\sqrt{\frac{${n(2*W)}}{${m}}}\approx ${n(v)}$ m/s。`],
+ ans:[num('功 W','J',W),num('末速度 v','m/s',v)]}}});
+
+add({id:'p5',ch:'2 质点动力学',pri:'a',t:'冲量和动量定理',see:'题里给了力和时间，用动量定理：先积分求冲量，再除以质量。',
+ f:R`$I=\int F dt=mv_2-mv_1$`,trap:'给时间用动量定理，给位移用动能定理。先看题目给的是哪一个。',
+ ex:{a:30,b:4,t:2,m:10},rnd:()=>({a:pick([10,20,30,40]),b:pick([2,4,6,8]),t:rint(1,4),m:pick([2,4,5,10])}),
+ make:({a,b,t,m})=>{const I=a*t+b*t*t/2;return{q:R`${m} kg 的物体从静止开始，受力 $F=${a}+${b}t$（SI）。求前 ${t} s 内的冲量和 ${t} s 末的速度。`,
+ steps:[R`积分求冲量：$I=\int_0^{${t}}(${a}+${b}t)dt=${a*t}+${b*t*t/2}=${n(I)}$ N·s。`,R`从静止开始，动量定理：$I=mv$。`,R`$v=\frac{I}{m}=\frac{${n(I)}}{${m}}=${n(I/m)}$ m/s。`],
+ ans:[num('冲量 I','N·s',I),num('末速度 v','m/s',I/m)]}}});
+
+add({id:'p6',ch:'2 质点动力学',pri:'a',t:'子弹打木块再上升',see:'看到“射入并留在其中”，先用动量守恒求共同速度，上升再用机械能守恒。',
+ f:R`$mv=(m+M)V$，$h=\frac{V^2}{2g}$`,trap:'射入的过程机械能不守恒，不能一步从子弹动能算到高度。',
+ ex:{m:0.02,v:400,s:2},rnd:()=>({m:pick([0.01,0.02,0.05]),v:pick([200,300,400,500]),s:pick([1,2,4,5])}),
+ make:({m,v,s})=>{const V=m*v/s,h=V*V/2/g,M=Number((s-m).toFixed(3));return{q:R`${m} kg 的子弹以 ${v} m/s 水平射入悬挂的 ${M} kg 木块并留在其中（g = 9.8 m/s²）。求射入后的共同速度和木块上升的高度。`,
+ steps:[R`射入瞬间动量守恒：$mv=(m+M)V$。`,R`$V=\frac{${m}\times ${v}}{${s}}=${n(V)}$ m/s。`,R`上升过程机械能守恒：$\frac{1}{2}(m+M)V^2=(m+M)gh$。`,R`$h=\frac{V^2}{2g}=\frac{${n(V*V)}}{2\times 9.8}\approx ${n(h)}$ m。`],
+ ans:[num('共同速度 V','m/s',V),num('上升高度 h','m',h)]}}});
+
+add({id:'p7',ch:'7 静电场',pri:'a',t:'高斯定理：带电球面',see:'球形带电体求场强，取同心球面当高斯面，只数球面里面有多少电荷。',
+ f:R`$\oint\vec{E}\cdot d\vec{S}=\frac{q_{\text{内}}}{\varepsilon_0}$，得 $E=\frac{q_{\text{内}}}{4\pi\varepsilon_0r^2}$`,trap:'外面的电荷不算。球面里面没有电荷，场强就是 0。',
+ ex:{q1:1,q2:2,r2:0.15,r3:0.3},rnd:()=>({q1:rint(1,4),q2:rint(1,6),r2:pick([0.12,0.15,0.18]),r3:pick([0.3,0.4,0.5,0.6])}),
+ make:({q1,q2,r2,r3})=>{const E2=90*q1/r2**2,E3=90*(q1+q2)/r3**2;return{q:R`两个同心均匀带电球面，半径 0.1 m 和 0.2 m，带电 $${co(q1)==''?'':q1+R`\times `}10^{-8}$ C 和 $${co(q2)==''?'':q2+R`\times `}10^{-8}$ C。求离球心 0.05 m、${r2} m、${r3} m 处的场强大小。`,
+ steps:[R`取半径 r 的同心球面，由高斯定理 $E\cdot 4\pi r^2=\frac{q_{\text{内}}}{\varepsilon_0}$，即 $E=9\times 10^9\times\frac{q_{\text{内}}}{r^2}$。`,R`0.05 m 在两个球面里面，$q_{\text{内}}=0$，E = 0。`,R`${r2} m 处只包住内球面：$E=\frac{9\times 10^9\times ${q1}\times 10^{-8}}{${r2}^2}\approx ${n(E2)}$ V/m。`,R`${r3} m 处两个都包住，共 $${q1+q2}\times 10^{-8}$ C：$E=\frac{9\times 10^9\times ${q1+q2}\times 10^{-8}}{${r3}^2}\approx ${n(E3)}$ V/m。`],
+ ans:[num('0.05 m 处 E','V/m',0),num(`${r2} m 处 E`,'V/m',E2),num(`${r3} m 处 E`,'V/m',E3)]}}});
+
+add({id:'p8',ch:'7 静电场',pri:'a',t:'高斯定理：无限长带电圆柱面',see:'“无限长”带电直线或圆柱面，取同轴圆柱面当高斯面。',
+ f:R`$E=\frac{\lambda}{2\pi\varepsilon_0r}$，柱面内 E = 0`,trap:'这里分母是 r，不是 r 的平方。λ 是每米带多少电荷。',
+ ex:{l:2,R0:0.05,r:0.1},rnd:()=>({l:rint(1,9),R0:pick([0.04,0.05]),r:pick([0.1,0.2,0.3,0.5])}),
+ make:({l,R0,r})=>{const E=180*l/r;return{q:R`半径 ${R0} m 的无限长圆柱面均匀带电，每米电荷 $\lambda=${l===1?'':l+R`\times `}10^{-8}$ C/m。求离轴线 0.02 m 和 ${r} m 处的场强大小。`,
+ steps:[R`取半径 r、高 h 的同轴圆柱面，上下底没有电通量，侧面 $E\cdot 2\pi rh=\frac{q_{\text{内}}}{\varepsilon_0}$。`,R`0.02 m 在柱面内，$q_{\text{内}}=0$，E = 0。`,R`${r} m 在柱面外，$q_{\text{内}}=\lambda h$，$E=\frac{\lambda}{2\pi\varepsilon_0r}=\frac{18\times 10^9\times\lambda}{r}$。`,R`代入：$E=\frac{18\times 10^9\times ${l}\times 10^{-8}}{${r}}=${n(E)}$ V/m。`],
+ ans:[num('0.02 m 处 E','V/m',0),num(`${r} m 处 E`,'V/m',E)]}}});
+
+add({id:'p9',ch:'7 静电场',pri:'b',t:'电容器的电荷和能量',see:'电容器先算 Q = CU 和能量。断开电源后插介质，电荷不变，电压变小。',
+ f:R`$Q=CU$，$W=\frac{1}{2}CU^2$，插入介质后 $C'=\varepsilon_rC$`,trap:'断开电源：Q 不变。一直接着电源：U 不变。1 μF = 10⁻⁶ F。',
+ ex:{C:2,U:100,e:4},rnd:()=>({C:pick([1,2,4,5,10]),U:pick([50,100,200]),e:pick([2,4,5])}),
+ make:({C,U,e})=>({q:R`电容 ${C} μF 的平行板电容器充电到 ${U} V 后断开电源。求电荷量和储存的能量；再插满相对介电常数为 ${e} 的介质，电压变成多少？`,
+ steps:[R`$Q=CU=${C}\times ${U}=${C*U}$ μC。`,R`$W=\frac{1}{2}CU^2=\frac{1}{2}\times ${C}\times 10^{-6}\times ${U}^2=${n(C*U*U/2e6)}$ J。`,R`断开电源，Q 不变；电容变成 ${e} 倍，所以电压变成 $\frac{1}{${e}}$：$U'=${n(U/e)}$ V。`],
+ ans:[num('电荷量 Q','μC',C*U),num('能量 W','J',C*U*U/2e6),num('插介质后电压','V',U/e)]})});
+
+const WIRE={line:['无限长直导线，求离导线',R`\frac{\mu_0I}{2\pi r}`,(I,r)=>2e-7*I/r],ring:['圆环，求圆心处（半径',R`\frac{\mu_0I}{2R}`,(I,r)=>2e-7*Math.PI*I/r],half:['半圆弧，求圆心处（半径',R`\frac{\mu_0I}{4R}`,(I,r)=>1e-7*Math.PI*I/r],quar:['四分之一圆弧，求圆心处（半径',R`\frac{\mu_0I}{8R}`,(I,r)=>0.5e-7*Math.PI*I/r]};
+add({id:'p10',ch:'8 稳恒磁场',pri:'a',t:'直导线和圆弧的磁场',see:'直导线分母是 2πr，圆环圆心分母是 2R；半圆取圆环的一半。',
+ f:R`直线 $B=\frac{\mu_0I}{2\pi r}$，圆心 $B=\frac{\mu_0I}{2R}$，半圆 $\frac{\mu_0I}{4R}$`,trap:'直线公式有 π，圆环公式没有 π。导线的延长线经过这一点时，它的贡献是 0。',
+ ex:{s:'half',I:10,r:0.1},rnd:()=>({s:pick(['line','ring','half','quar']),I:pick([5,10,20]),r:pick([0.05,0.1,0.2])}),
+ make:({s,I,r})=>{const w=WIRE[s],B=w[2](I,r);return{q:s==='line'?R`无限长直导线通 ${I} A 电流，求离导线 ${r} m 处的磁感应强度。`:R`半径 ${r} m 的${{ring:'圆环',half:'半圆弧',quar:'四分之一圆弧'}[s]}导线通 ${I} A 电流，求圆心处的磁感应强度（只算这段${s==='ring'?'圆环':'圆弧'}）。`,
+ steps:[R`常数 $\mu_0=4\pi\times 10^{-7}$。`,R`${{line:'无限长直导线',ring:'整个圆环',half:'半圆是圆环的一半',quar:'四分之一圆是圆环的四分之一'}[s]}：$B=${w[1]}$。`,R`代入：$B\approx ${n(B)}$ T，也就是 ${n(B*1e5)} 个 $10^{-5}$ T。`],
+ ans:[num('磁感应强度 B','×10⁻⁵ T',B*1e5)]}}});
+
+add({id:'p11',ch:'8 稳恒磁场',pri:'a',t:'安培环路定理：圆柱导体',see:'长直圆柱通电求磁场，取同轴圆环路，只数环路里面有多少电流。',
+ f:R`$\oint\vec{B}\cdot d\vec{l}=\mu_0I_{\text{内}}$，外 $\frac{\mu_0I}{2\pi r}$，内 $\frac{\mu_0Ir}{2\pi R^2}$`,trap:'在导体里面时，电流只算一部分，按面积比 r²/R² 算。',
+ ex:{I:10,R0:0.02,a:0.01,b:0.04},rnd:()=>({I:pick([10,20,30,40]),R0:0.02,a:pick([0.005,0.01,0.015]),b:pick([0.04,0.05,0.1])}),
+ make:({I,R0,a,b})=>{const Bi=2e-7*I*a/R0**2,Bo=2e-7*I/b;return{q:R`半径 ${R0} m 的长直圆柱导体，${I} A 电流均匀分布在截面上。求离轴线 ${a} m 和 ${b} m 处的磁感应强度。`,
+ steps:[R`取半径 r 的同轴圆环路：$B\cdot 2\pi r=\mu_0I_{\text{内}}$。`,R`${a} m 在导体内：$I_{\text{内}}=I\frac{r^2}{R^2}$，$B=\frac{\mu_0Ir}{2\pi R^2}\approx ${n(Bi)}$ T。`,R`${b} m 在导体外：$I_{\text{内}}=I$，$B=\frac{\mu_0I}{2\pi r}\approx ${n(Bo)}$ T。`],
+ ans:[num(`${a} m 处 B`,'×10⁻⁵ T',Bi*1e5),num(`${b} m 处 B`,'×10⁻⁵ T',Bo*1e5)]}}});
+
+add({id:'p12',ch:'10 波动光学',pri:'a',t:'双缝干涉条纹间距',see:'看到双缝，先写 Δx = Dλ/d。第 k 级明纹到中央的距离就是 k 个 Δx。',
+ f:R`$\Delta x=\frac{D\lambda}{d}$，$x_k=k\Delta x$`,trap:'单位全换成米：1 nm = 10⁻⁹ m，1 mm = 10⁻³ m。D 是屏的距离，d 是缝的间距。',
+ ex:{d:0.5,D:1,l:600,k:5},rnd:()=>({d:pick([0.2,0.25,0.4,0.5]),D:pick([1,1.5,2]),l:pick([400,500,550,600]),k:rint(2,5)}),
+ make:({d,D,l,k})=>{const x=D*l*1e-3/d;return{q:R`双缝间距 ${d} mm，屏到缝的距离 ${D} m，光的波长 ${l} nm。求相邻明纹间距和第 ${k} 级明纹到中央明纹的距离。`,
+ steps:[R`统一单位：$d=${d}\times 10^{-3}$ m，$\lambda=${l}\times 10^{-9}$ m。`,R`$\Delta x=\frac{D\lambda}{d}=\frac{${D}\times ${l}\times 10^{-9}}{${d}\times 10^{-3}}$ m = ${n(x)} mm。`,R`$x_{${k}}=${k}\Delta x=${n(k*x)}$ mm。`],
+ ans:[num('间距 Δx','mm',x),num(`第 ${k} 级距离`,'mm',k*x)]}}});
+
+add({id:'p13',ch:'10 波动光学',pri:'a',t:'单缝衍射中央明纹宽度',see:'单缝问中央明纹宽度，直接写 2fλ/a。',
+ f:R`中央明纹宽 $\frac{2f\lambda}{a}$，暗纹 $a\sin\theta=k\lambda$`,trap:'中央明纹是其他明纹的 2 倍宽，别漏掉 2。单缝的 a sinθ = kλ 是暗纹。',
+ ex:{a:0.1,f:0.5,l:500},rnd:()=>({a:pick([0.1,0.2,0.25,0.5]),f:pick([0.4,0.5,1]),l:pick([400,500,600,650])}),
+ make:({a,f,l})=>{const w=2*f*l*1e-3/a;return{q:R`单缝宽 ${a} mm，透镜焦距 ${f} m，波长 ${l} nm 的光垂直入射。求中央明纹宽度和其他明纹的宽度。`,
+ steps:[R`中央明纹宽度 $=\frac{2f\lambda}{a}=\frac{2\times ${f}\times ${l}\times 10^{-9}}{${a}\times 10^{-3}}$ m = ${n(w)} mm。`,R`其他明纹宽度是它的一半：$\frac{f\lambda}{a}=${n(w/2)}$ mm。`],
+ ans:[num('中央明纹宽度','mm',w),num('其他明纹宽度','mm',w/2)]}}});
+
+add({id:'p14',ch:'10 波动光学',pri:'a',t:'光栅最多看到第几级',see:'问光栅最高级次，令 sinθ = 1，用 d/λ 取整数部分。',
+ f:R`$d\sin\theta=k\lambda$，$k_m=\lfloor\frac{d}{\lambda}\rfloor$`,trap:'只舍不入：3.9 也只能取 3。每毫米 N 条，d = 1/N 毫米。',
+ ex:{N:500,l:589},rnd:()=>({N:pick([200,250,300,400,500,600]),l:pick([450,480,546,589,633])}),
+ make:({N,l})=>{const d=1e6/N,k=Math.floor(d/l);return{q:R`每毫米 ${N} 条刻线的光栅，用波长 ${l} nm 的光垂直照射。求光栅常数 d（用 nm）和最多能看到第几级明纹。`,
+ steps:[R`$d=\frac{1}{${N}}$ mm ≈ ${n(d)} nm。`,R`$d\sin\theta=k\lambda$，$\sin\theta$ 最大为 1，所以 $k\le\frac{d}{\lambda}=\frac{${n(d)}}{${l}}\approx ${n(d/l,3)}$。`,R`只取整数部分，最高第 ${k} 级。`],
+ ans:[num('光栅常数 d','nm',d),{...num('最高级次','级',k),exact:true}]}}});
+
+add({id:'p15',ch:'10 波动光学',pri:'a',t:'偏振片和马吕斯定律',see:'自然光过第一块偏振片先减半，以后每过一块乘 cos²α。',
+ f:R`$I=I_0\cos^2\alpha$，自然光先乘 $\frac{1}{2}$`,trap:'先看入射的是自然光还是线偏振光，只有自然光才先减半。',
+ ex:{nat:1,A:60},rnd:()=>({nat:pick([0,1,1]),A:pick([30,45,60])}),
+ make:({nat,A})=>{const c={30:0.75,45:0.5,60:0.25}[A],v=nat?c/2:c;return{q:nat?R`光强为 $I_0$ 的自然光依次通过两块偏振片，偏振化方向夹角 ${A}°。出射光强是 $I_0$ 的多少倍？`:R`光强为 $I_0$ 的线偏振光通过一块偏振片，光振动方向与偏振化方向夹角 ${A}°。出射光强是 $I_0$ 的多少倍？`,
+ steps:nat?[R`过第一块，自然光减半：$\frac{I_0}{2}$。`,R`过第二块，马吕斯定律：$\frac{I_0}{2}\cos^2 ${A}°=\frac{I_0}{2}\times ${c}=${v}I_0$。`]:[R`入射的已经是线偏振光，不用减半。`,R`马吕斯定律：$I=I_0\cos^2 ${A}°=${v}I_0$。`],
+ ans:[num('I / I₀','倍',v)]}}});
+
+add({id:'p16',ch:'3 刚体转动',pri:'b',t:'滑轮挂重物',see:'滑轮有质量，就列三个式子：重物 mg−T=ma，滑轮 TR=Jα，联系 a=Rα。',
+ f:R`$a=\frac{mg}{m+M/2}$（圆盘滑轮）`,trap:'滑轮有质量时，绳子拉力不等于重力 mg。',
+ ex:{m:2,M:4},rnd:()=>({m:pick([1,2,3,5]),M:pick([2,4,6,10])}),
+ make:({m,M})=>{const a=m*g/(m+M/2);return{q:R`定滑轮是质量 ${M} kg 的均匀圆盘，绳上挂 ${m} kg 的重物，由静止释放（g = 9.8 m/s²）。求重物的加速度和绳的拉力。`,
+ steps:[R`重物：$mg-T=ma$。`,R`滑轮：$TR=J\alpha=\frac{1}{2}MR^2\alpha$，绳不打滑 $a=R\alpha$，得 $T=\frac{1}{2}Ma$。`,R`相加：$a=\frac{mg}{m+M/2}=\frac{${n(m*g)}}{${m+M/2}}\approx ${n(a)}$ m/s²。`,R`$T=\frac{1}{2}Ma\approx ${n(M*a/2)}$ N。`],
+ ans:[num('加速度 a','m/s²',a),num('拉力 T','N',M*a/2)]}}});
+
+add({id:'p17',ch:'3 刚体转动',pri:'b',t:'角动量守恒',see:'看到“收拢手臂”“合外力矩为 0”，写 J₁ω₁ = J₂ω₂。',
+ f:R`$J_1\omega_1=J_2\omega_2$，$E_k=\frac{1}{2}J\omega^2$`,trap:'角动量不变，但动能会变。收拢手臂时动能变大。',
+ ex:{J1:6,w:2,J2:2},rnd:()=>{const J2=pick([1,2,3,4]);return{J1:J2*pick([2,3,4]),w:rint(1,5),J2}},
+ make:({J1,w,J2})=>({q:R`人站在光滑转台上伸开双臂，总转动惯量 ${J1} kg·m²，角速度 ${w} rad/s。收拢双臂后转动惯量变为 ${J2} kg·m²。求新的角速度，以及转动动能变为原来的几倍。`,
+ steps:[R`合外力矩为 0，角动量守恒：$J_1\omega_1=J_2\omega_2$。`,R`$\omega_2=\frac{${J1}\times ${w}}{${J2}}=${n(J1*w/J2)}$ rad/s。`,R`动能 $\frac{1}{2}J\omega^2$：原来 ${n(J1*w*w/2)} J，后来 ${n(J2*(J1*w/J2)**2/2)} J，变为 ${n(J1/J2)} 倍。`],
+ ans:[num('新角速度','rad/s',J1*w/J2),num('动能倍数','倍',J1/J2)]})});
+
+const PH=[[0.5,-1,'π/3'],[0.5,1,'−π/3'],[0,-1,'π/2'],[0,1,'−π/2'],[-0.5,-1,'2π/3'],[-0.5,1,'−2π/3']];
+add({id:'p18',ch:'4 振动和波',pri:'b',t:'求振动方程和初相',see:'先算 ω = 2π/T。初相看 x₀/A 得两个角，往负方向走取正，往正方向走取负。',
+ f:R`$x=A\cos(\omega t+\varphi)$，$\cos\varphi=\frac{x_0}{A}$`,trap:'口诀是反的：向负方向运动取正号，向正方向运动取负号。',
+ ex:{A:0.1,T:2,i:0},rnd:()=>({A:pick([0.02,0.04,0.1,0.2]),T:pick([0.5,1,2,4]),i:rint(0,5)}),
+ make:({A,T,i})=>{const p=PH[i],w=2*Math.PI/T,x0=Number((p[0]*A).toFixed(3));const mag=p[2].replace('−','');const ch=[mag,'−'+mag,...['π/6','−π/6','0','π'].slice(0,2)];return{q:R`简谐振动振幅 ${A} m，周期 ${T} s。t = 0 时 $x_0=${x0}$ m，且向 x 轴${p[1]<0?'负':'正'}方向运动。求角频率、最大速度和初相。`,
+ steps:[R`$\omega=\frac{2\pi}{T}=${T===2?'':n(2/T)}\pi\approx ${n(w)}$ rad/s。`,R`最大速度 $v_m=A\omega\approx ${n(A*w)}$ m/s。`,R`$\cos\varphi=\frac{x_0}{A}=${p[0]}$，$\varphi=\pm ${mag}$。`,R`向${p[1]<0?'负方向运动取正号':'正方向运动取负号'}：$\varphi=${p[2]}$。`],
+ ans:[num('角频率 ω','rad/s，可填 2π 这样的形式',w),num('最大速度','m/s',A*w),opt('初相 φ',ch,ch.indexOf(p[2]))]}}});
+
+add({id:'p19',ch:'4 振动和波',pri:'b',t:'从波动方程读数',see:'t 前面的数是 ω，x 前面的数是 2π/λ，波速等于两个数相除。',
+ f:R`$\nu=\frac{\omega}{2\pi}$，$\lambda=\frac{2\pi}{k}$，$u=\lambda\nu$`,trap:'x 前面的数不是波长，要用 2π 除以它。减号表示沿 x 轴正方向传播。',
+ ex:{A:0.05,a:10,b:4},rnd:()=>({A:pick([0.02,0.05,0.1]),a:pick([2,4,8,10,20,50]),b:pick([1,2,4,5])}),
+ make:({A,a,b})=>({q:R`平面简谐波 $y=${A}\cos(${a}\pi t-${co(b)}\pi x)$（SI）。求频率、波长和波速。`,
+ steps:[R`t 前面是 $\omega=${a}\pi$，频率 $\nu=\frac{\omega}{2\pi}=${n(a/2)}$ Hz。`,R`x 前面是 $\frac{2\pi}{\lambda}=${co(b)}\pi$，波长 $\lambda=${n(2/b)}$ m。`,R`波速 $u=\lambda\nu=${n(a/b)}$ m/s。`],
+ ans:[num('频率 ν','Hz',a/2),num('波长 λ','m',2/b),num('波速 u','m/s',a/b)]})});
+
+add({id:'p20',ch:'6 热力学',pri:'b',t:'等压过程的热量',see:'先算内能变化 ΔE，再算做功 W，最后 Q = ΔE + W。',
+ f:R`$\Delta E=\nu\frac{i}{2}R\Delta T$，等压 $W=\nu R\Delta T$`,trap:'自由度 i：单原子 3，双原子 5。内能变化只看温度，跟走哪条过程无关。',
+ ex:{k:1,v:1,T1:300,T2:600},rnd:()=>{const T1=300;return{k:rint(0,1),v:rint(1,3),T1,T2:T1+pick([100,200,300])}},
+ make:({k,v,T1,T2})=>{const [nm,i]=GAS[k],d=T2-T1,dE=v*i/2*RG*d,W=v*RG*d;return{q:R`${v} mol ${nm}理想气体从 ${T1} K 等压加热到 ${T2} K（R = 8.31）。求内能变化、对外做功和吸收的热量。`,
+ steps:[R`${nm}，i = ${i}：$\Delta E=${v}\times\frac{${i}}{2}\times 8.31\times ${d}\approx ${n(dE)}$ J。`,R`等压做功：$W=\nu R\Delta T=${v}\times 8.31\times ${d}\approx ${n(W)}$ J。`,R`热力学第一定律：$Q=\Delta E+W\approx ${n(dE+W)}$ J。`],
+ ans:[num('内能变化 ΔE','J',dE),num('做功 W','J',W),num('吸热 Q','J',dE+W)]}}});
+
+add({id:'p21',ch:'6 热力学',pri:'b',t:'卡诺热机效率',see:'看到卡诺热机，η = 1 − T₂/T₁，温度必须先换成开尔文。',
+ f:R`$\eta=1-\frac{T_2}{T_1}$，$W=\eta Q_1$`,trap:'给的是摄氏度就先加 273。T₁ 是高温，T₂ 是低温。',
+ ex:{T1:400,T2:300,Q:4000,c:0},rnd:()=>({T1:pick([400,500,600]),T2:300,Q:pick([1000,2000,4000,6000]),c:rint(0,1)}),
+ make:({T1,T2,Q,c})=>{const e=1-T2/T1;return{q:R`卡诺热机工作在 ${c?T1-273+' ℃':T1+' K'} 和 ${c?T2-273+' ℃':T2+' K'} 两个热源之间，每次循环吸热 ${Q} J。求效率和每次循环做的功。`,
+ steps:[c?R`先换成开尔文：$T_1=${T1}$ K，$T_2=${T2}$ K。`:R`高温 $T_1=${T1}$ K，低温 $T_2=${T2}$ K。`,R`$\eta=1-\frac{${T2}}{${T1}}=${n(e*100)}\%$。`,R`$W=\eta Q_1=${n(e)}\times ${Q}=${n(e*Q)}$ J。`],
+ ans:[{...num('效率 η','填 25% 或 0.25',e),pct:true},num('做功 W','J',e*Q)]}}});
+
+add({id:'p22',ch:'9 电磁感应',pri:'b',t:'磁通量变化求电动势',see:'给了磁通量 Φ 随时间的式子，对 t 求导，再乘匝数 N。',
+ f:R`$|\varepsilon|=N\frac{d\Phi}{dt}$`,trap:'别忘了乘匝数 N，也别忘了式子后面的 10⁻³。',
+ ex:{a:5,b:4,c:1,N:100,t:2},rnd:()=>({a:rint(1,8),b:rint(1,9),c:rint(1,5),N:pick([50,100,200]),t:rint(1,3)}),
+ make:({a,b,c,N,t})=>{const e=N*(2*a*t+b)*1e-3;return{q:R`${N} 匝线圈，每匝磁通量 $\Phi=(${co(a)}t^2+${co(b)}t+${c})\times 10^{-3}$ Wb。求 t = ${t} s 时感应电动势的大小。`,
+ steps:[R`法拉第电磁感应定律：$|\varepsilon|=N\frac{d\Phi}{dt}$。`,R`求导：$\frac{d\Phi}{dt}=(${2*a}t+${b})\times 10^{-3}$，t = ${t} 时为 $${2*a*t+b}\times 10^{-3}$。`,R`乘匝数：$${N}\times ${2*a*t+b}\times 10^{-3}=${n(e)}$ V。`],
+ ans:[num('电动势','V',e)]}}});
+
+add({id:'p23',ch:'9 电磁感应',pri:'b',t:'导体棒切割磁感线',see:'棒垂直切割，三步走：ε = Blv，I = ε/R，F = BIl。',
+ f:R`$\varepsilon=Blv$，$I=\frac{\varepsilon}{R}$，$F=BIl$`,trap:'安培力的方向总是阻碍棒的运动。',
+ ex:{B:0.5,l:0.4,v:3,r:0.3},rnd:()=>({B:pick([0.2,0.5,1]),l:pick([0.2,0.4,0.5]),v:pick([2,4,5,10]),r:pick([0.2,0.4,0.5])}),
+ make:({B,l,v,r})=>{const e=B*l*v,I=e/r;return{q:R`磁感应强度 ${B} T，长 ${l} m 的导体棒以 ${v} m/s 垂直切割磁感线，回路电阻 ${r} Ω。求电动势、电流和安培力。`,
+ steps:[R`$\varepsilon=Blv=${B}\times ${l}\times ${v}=${n(e)}$ V。`,R`$I=\frac{\varepsilon}{R}=\frac{${n(e)}}{${r}}=${n(I)}$ A。`,R`$F=BIl=${B}\times ${n(I)}\times ${l}=${n(B*I*l)}$ N。`],
+ ans:[num('电动势','V',e),num('电流 I','A',I),num('安培力 F','N',B*I*l)]}}});
+
+add({id:'p24',ch:'5 气体动理论',pri:'c',t:'理想气体的内能',see:'问内能，写 E = ν(i/2)RT，温度先换开尔文。',
+ f:R`$E=\nu\frac{i}{2}RT$，$\varepsilon_k=\frac{3}{2}kT$`,trap:'平均平动动能永远是 3/2 kT，跟单原子双原子无关；内能才用 i。',
+ ex:{k:1,v:1,c:27},rnd:()=>({k:rint(0,1),v:rint(1,4),c:pick([27,77,127,227])}),
+ make:({k,v,c})=>{const [nm,i]=GAS[k],T=c+273,E=v*i/2*RG*T;return{q:R`${v} mol ${nm}理想气体，温度 ${c} ℃（R = 8.31）。求热力学温度和内能。`,
+ steps:[R`T = ${c} + 273 = ${T} K。`,R`${nm}，i = ${i}。`,R`$E=${v}\times\frac{${i}}{2}\times 8.31\times ${T}\approx ${n(E)}$ J。`],
+ ans:[num('温度 T','K',T),num('内能 E','J',E)]}}});
+
+add({id:'p25',ch:'11 相对论',pri:'c',t:'尺缩和钟慢',see:'先算 γ：0.6c 是 1.25，0.8c 是 5/3。长度除以 γ，时间乘 γ。',
+ f:R`$\gamma=\frac{1}{\sqrt{1-v^2/c^2}}$，$l=\frac{l_0}{\gamma}$，$\Delta t=\gamma\Delta t_0$`,trap:'静止长度最长，固有时间最短。算完看看长度是不是变短、时间是不是变长。',
+ ex:{b:0.6,l:1,t:4},rnd:()=>({b:pick([0.6,0.8]),l:pick([1,2,5,10]),t:pick([2,3,4,6])}),
+ make:({b,l,t})=>{const G=1/Math.sqrt(1-b*b);return{q:R`飞船以 ${b}c 飞行。船上一把沿飞行方向放置的尺，静止长度 ${l} m；船上的钟走了 ${t} s。地面上测得尺长和时间各是多少？`,
+ steps:[R`$\gamma=\frac{1}{\sqrt{1-${b}^2}}\approx ${n(G)}$。`,R`尺缩：$l=\frac{l_0}{\gamma}=${n(l/G)}$ m。`,R`钟慢：$\Delta t=\gamma\Delta t_0\approx ${n(G*t)}$ s。`],
+ ans:[num('地面测得尺长','m',l/G),num('地面测得时间','s',G*t)]}}});
+
+add({id:'p26',ch:'12 量子物理',pri:'c',t:'光电效应',see:'光子能量用 1240 除以波长（nm），减去逸出功就是最大动能。',
+ f:R`$h\nu=A+E_k$，$E_k=eU_a$，E(eV) ≈ 1240/λ(nm)`,trap:'光变强只会让光电子变多，最大动能不变。动能是几 eV，遏止电压就是几 V。',
+ ex:{l:400,A:2.3},rnd:()=>({l:pick([200,248,310,400]),A:pick([1.9,2.1,2.3,2.5])}),
+ make:({l,A})=>{const E=1240/l;return{q:R`逸出功 ${A} eV 的金属，用波长 ${l} nm 的光照射（hc 取 1240 eV·nm）。求光子能量、光电子最大动能和遏止电压。`,
+ steps:[R`光子能量：$E=\frac{1240}{${l}}=${n(E)}$ eV。`,R`爱因斯坦方程：$E_k=h\nu-A=${n(E)}-${A}=${n(E-A)}$ eV。`,R`$E_k=eU_a$，遏止电压 ${n(E-A)} V。`],
+ ans:[num('光子能量','eV',E),num('最大动能','eV',E-A),num('遏止电压','V',E-A)]}}});
+
+/* 概念题：题干、选项（第一个是正确答案，显示时打乱）、理由 */
+const bank=(id,ch,pri,t,see,f,trap,B)=>add({id,ch,pri,t,see,f,trap,bank:B,ex:{i:0,o:[1,0,2,3]},rnd:()=>({i:rint(1,B.length-1),o:[0,1,2,3].sort(()=>Math.random()-.5)}),make:({i,o})=>{const b=B[i];return{q:b[0],steps:[b[2]],ans:[opt('选一个',o.map(j=>b[1][j]),o.indexOf(0))]}}});
+bank('p27','1–6 概念题','b','力学和热学概念','选择题先找条件：合外力为 0 想动量，合外力矩为 0 想角动量，只有保守力做功想机械能。',
+ '动量守恒看合外力，角动量守恒看合外力矩，机械能守恒看是否只有保守力做功。','三个守恒的条件不同，别混着用。',[
+ ['子弹射入光滑水平面上的木块并留在其中，系统：',['动量守恒，机械能不守恒','动量、机械能都守恒','机械能守恒，动量不守恒','都不守恒'],'水平方向合外力为 0，动量守恒；射入时摩擦生热，机械能减少。'],
+ ['质点做匀速率圆周运动，它的加速度：',['切向为 0，法向不为 0','切向不为 0，法向为 0','都为 0','都不为 0'],'快慢不变，切向为 0；方向一直在变，法向不为 0。'],
+ ['均匀细杆绕一端转动的转动惯量是：',['ml²/3','ml²/12','ml²/2','ml²'],'绕端点是 1/3，绕中点是 1/12。'],
+ ['弹簧振子振幅变为原来的 2 倍，总能量变为：',['4 倍','2 倍','不变','8 倍'],'E = kA²/2，与振幅的平方成正比。'],
+ ['同一温度下，氢气和氧气分子的平均平动动能：',['相等','氢气大','氧气大','无法比较'],'平均平动动能是 3kT/2，只由温度决定。'],
+ ['理想气体等温膨胀时：',['吸的热全部用来对外做功','内能增加','不吸热','内能减少'],'温度不变，内能不变，所以 Q = W。'],
+ ['理想气体绝热膨胀时：',['温度降低','温度升高','温度不变','吸收热量'],'Q = 0，对外做功靠内能减少，温度降低。'],
+ ['关于热力学第二定律，正确的是：',['热量不能自动从低温物体传到高温物体','热量不能从低温物体传到高温物体','功可以变热，热不能变功','热机效率可以达到 100%'],'“自动”两个字是关键。冰箱耗电就能把热量从低温搬到高温。'],
+ ['同相波源发出的两列波，波程差为波长的整数倍处：',['振动加强','振动减弱','不振动','无法判断'],'波程差是 kλ 加强，是半波长的奇数倍减弱。'],
+ ['驻波中相邻两个波节的距离是：',['λ/2','λ','λ/4','2λ'],'相邻波节相距半个波长。']]);
+bank('p28','7–9 概念题','a','电磁学概念','电场题先问“里面有多少电荷”，磁场题先问“穿过多少电流”，感应题先问“磁通量变不变”。',
+ '导体静电平衡：内部场强为 0，整体等势，电荷在表面。','场强为 0 不代表电势为 0；总电通量为 0 不代表处处场强为 0。',[
+ ['高斯面内的净电荷为 0，则：',['通过该面的总电通量为 0','面上场强处处为 0','面内一定没有电荷','面外没有电荷'],'高斯定理只管总电通量。面外的电荷仍会在面上产生电场。'],
+ ['均匀带电球面的内部：',['场强为 0，电势处处相等','场强、电势都为 0','场强不为 0','电势为 0'],'里面场强为 0，所以电势不变，等于球面上的电势。'],
+ ['导体处于静电平衡时：',['内部场强为 0，整个导体等势','内部场强不为 0','表面电势各处不同','电荷均匀分布在内部'],'电荷只在表面，内部场强为 0，整体是等势体。'],
+ ['电容器一直接着电源，插入介质后：',['电压不变，电荷变多','电荷不变，电压变小','电容变小','电压变大'],'接着电源电压不变，电容变大，Q = CU 变大。'],
+ ['带电粒子垂直进入匀强磁场，速度加倍，则：',['半径加倍，周期不变','半径不变，周期加倍','半径和周期都加倍','都不变'],'R = mv/qB 与速度成正比，T = 2πm/qB 与速度无关。'],
+ ['磁场的高斯定理说明：',['磁感线是闭合曲线','磁场是保守场','磁单极子存在','磁场由电荷产生'],'通过任意闭合面的磁通量为 0，磁感线没有起点和终点。'],
+ ['静电场的环路定理说明静电场是：',['保守场','涡旋场','无源场','变化的场'],'电场力做功与路径无关，是保守场，可以引入电势。'],
+ ['感应电流的方向总是：',['阻碍磁通量的变化','与原磁场方向相反','与原磁场方向相同','使磁通量增加'],'楞次定律：阻碍的是“变化”，不一定与原磁场相反。'],
+ ['洛伦兹力对运动电荷：',['不做功','做正功','做负功','改变速度大小'],'力总与速度垂直，只改变方向，不改变快慢。'],
+ ['产生感生电动势的非静电力来自：',['变化磁场激发的涡旋电场','洛伦兹力','库仑力','重力'],'动生对应洛伦兹力，感生对应涡旋电场。']]);
+bank('p29','10–12 概念题','a','光学和近代物理概念','条纹变化题先写 Δx = Dλ/d，看哪个量变了。光电效应先分清“光强”和“频率”。',
+ '双缝间距变小、屏变远、波长变长，条纹都变宽。','光强管数量，频率管动能。',[
+ ['双缝实验中，把两缝间距变小，条纹间距：',['变大','变小','不变','条纹消失'],'Δx = Dλ/d，d 在分母，变小则条纹变宽。'],
+ ['把双缝装置整个放进水里，条纹间距：',['变小','变大','不变','条纹消失'],'水中波长变短为 λ/n，条纹变窄。'],
+ ['自然光通过一块偏振片，光强变为原来的：',['1/2','1/4','不变','0'],'自然光过第一块偏振片，光强减半。'],
+ ['光以布儒斯特角入射时，反射光是：',['线偏振光','自然光','部分偏振光','没有反射光'],'此时反射光完全偏振，并且与折射光垂直。'],
+ ['单缝衍射中，中央明纹的宽度是其他明纹的：',['2 倍','1 倍','一半','4 倍'],'中央宽 2fλ/a，其他宽 fλ/a。'],
+ ['光电效应中，只增大入射光的强度：',['单位时间的光电子变多','最大动能变大','遏止电压变大','红限频率改变'],'光强只影响光子的数量，动能由频率决定。'],
+ ['狭义相对论的两条基本假设是相对性原理和：',['光速不变原理','能量守恒','质量不变','时间绝对'],'真空中的光速在所有惯性系中都相同。'],
+ ['波函数模的平方表示：',['粒子出现的概率密度','粒子的能量','粒子的动量','粒子的轨道'],'波函数的统计解释。'],
+ ['薄膜两侧折射率都比膜小，反射光干涉要：',['考虑半波损失，加 λ/2','不考虑半波损失','加 λ','减 λ'],'两个反射面中只有一个有半波损失，所以加 λ/2。'],
+ ['德布罗意波说明：',['实物粒子也有波动性','只有光有波动性','电子没有波动性','波没有能量'],'λ = h/p，任何运动的粒子都对应一个波长。']]);
+
+
+/* C# 题库。out=写输出；cloze=代码填空，code 里 ⟦i⟧ 是空；dict=整段默写 */
+
+const C=[];
+const addc=o=>C.push(Object.assign({sub:'c'},o));
+const out=(label,val)=>({k:'txt',label,val:String(val)});
+const blk=(acc,label)=>({k:'blk',acc:[].concat(acc),label});
+const d1=x=>Number.isInteger(x)?String(x):String(Number(x.toPrecision(15)));
+
+addc({id:'c1',ch:'1–2 语法基础',pri:'a',t:'整除、取余、自增',see:'两个整数相除只留整数；a++ 先用后加，++a 先加后用。',f:'7/2 得 3，7%2 得 1，7/2.0 得 3.5',trap:'只有出现小数（2.0）时，除法才会得到小数。',
+ ex:{a:7,b:2},rnd:()=>({a:pick([9,11,13,15,17,19]),b:pick([2,3,4,5])}),
+ make:({a,b})=>({q:'写出每一行的输出。',code:`int a = ${a}, b = ${b};
+Console.WriteLine(a / b);
+Console.WriteLine(a % b);
+Console.WriteLine(a / 2.0);
+Console.WriteLine(a++ + ++b);
+Console.WriteLine(a);`,
+ steps:[`${a} / ${b}：整数除整数，只留整数部分，得 ${Math.trunc(a/b)}。`,`${a} % ${b}：余数是 ${a%b}。`,`${a} / 2.0：有小数参与，得 ${d1(a/2)}。`,`a++ 先用旧值 ${a}，++b 先变成 ${b+1}，相加得 ${a+b+1}。`,`上一行用完以后 a 才加 1，所以是 ${a+1}。`],
+ ans:[out('第 1 行',Math.trunc(a/b)),out('第 2 行',a%b),out('第 3 行',d1(a/2)),out('第 4 行',a+b+1),out('第 5 行',a+1)]})});
+
+addc({id:'c2',ch:'1–2 语法基础',pri:'a',t:'循环里的 continue 和 break',see:'画一行表：i 是几、加不加、停不停。continue 跳过这一次，break 整个结束。',f:'continue 跳过本次，break 跳出循环',trap:'break 那一次的 i 不会被加进去。',
+ ex:{k:2,m:7,n:10,e:1},rnd:()=>({k:pick([2,3]),m:rint(5,9),n:pick([10,12]),e:pick([0,1])}),
+ make:({k,m,n,e})=>{let s=0,i,add=[],stop=null;for(i=1;i<=n;i++){if((i%k===0)===!!e)continue;if(i>m){stop=i;break;}s+=i;add.push(i);}return{q:'写出输出。',code:`int s = 0;
+for (int i = 1; i <= ${n}; i++)
+{
+    if (i % ${k} ${e?'==':'!='} 0) continue;
+    if (i > ${m}) break;
+    s += i;
+}
+Console.WriteLine(s);`,steps:[`${e?`${k} 的倍数被跳过`:`只有 ${k} 的倍数能往下走`}。`,`依次加进去的是 ${add.join('、')}。`,stop?`i = ${stop} 时大于 ${m}，循环结束，${stop} 没有加。`:'循环正常走完。',`合计 ${add.join(' + ')} = ${s}。`],ans:[out('输出',s)]}}});
+
+addc({id:'c3',ch:'1–2 语法基础',pri:'a',t:'数组下标、求和、最大值',see:'下标从 0 开始，长度 5 的数组最后一个是 a[4]。',f:'a.Length 是长度，最后一个是 a[a.Length - 1]',trap:'a[1] 是第 2 个元素，不是第 1 个。',
+ ex:{a:[5,2,9,1,7]},rnd:()=>({a:Array.from({length:5},()=>rint(1,20))}),
+ make:({a})=>{const s=a.reduce((x,y)=>x+y),m=Math.max(...a);return{q:'写出每一行的输出。',code:`int[] a = { ${a.join(', ')} };
+int sum = 0, max = a[0];
+foreach (int x in a)
+{
+    sum += x;
+    if (x > max) max = x;
+}
+Console.WriteLine(a[1]);
+Console.WriteLine(a[a.Length - 1]);
+Console.WriteLine(sum);
+Console.WriteLine(max);`,steps:[`下标从 0 开始，a[1] 是第 2 个元素 ${a[1]}。`,`a.Length 是 5，a[4] 是最后一个元素 ${a[4]}。`,`求和：${a.join(' + ')} = ${s}。`,`最大的是 ${m}。`],ans:[out('第 1 行',a[1]),out('第 2 行',a[4]),out('第 3 行',s),out('第 4 行',m)]}}});
+
+addc({id:'c4',ch:'1–2 语法基础',pri:'a',t:'字符串方法',see:'下标从 0 数。Substring(起点, 个数)。string 不可变，不接住结果就等于没改。',f:'Length、ToUpper、Substring、IndexOf、Replace',trap:'s.ToUpper(); 单独写一行，s 不会变。Substring 第二个数是个数，不是终点。',
+ ex:{s:'Hello',i:1,k:3,c:'l'},rnd:()=>{const s=pick(['Program','Student','Computer','Windows','Object']),i=rint(1,2),k=rint(2,3);return{s,i,k,c:s[rint(1,s.length-1)]}},
+ make:({s,i,k,c})=>({q:'写出每一行的输出。',code:`string s = "${s}";
+s.ToUpper();
+Console.WriteLine(s);
+Console.WriteLine(s.Length);
+Console.WriteLine(s.Substring(${i}, ${k}));
+Console.WriteLine(s.IndexOf("${c}"));`,steps:[`ToUpper 返回新字符串，没有接住，s 还是 ${s}。`,`一共 ${s.length} 个字符。`,`从下标 ${i} 开始取 ${k} 个：${s.substr(i,k)}。`,`从 0 开始数，第一个 ${c} 在下标 ${s.indexOf(c)}。`],ans:[out('第 1 行',s),out('第 2 行',s.length),out('第 3 行',s.substr(i,k)),out('第 4 行',s.indexOf(c))]})});
+
+addc({id:'c5',ch:'1–2 语法基础',pri:'b',t:'双层循环打印星号',see:'外层管第几行，内层管这一行打几个。',f:'外层是行，内层是个数',trap:'Console.Write 不换行，内层结束后的 WriteLine 才换行。',
+ ex:{n:3,m:0},rnd:()=>({n:rint(4,6),m:rint(0,1)}),
+ make:({n,m})=>{const f=i=>m?2*i-1:i;let t=0;for(let i=1;i<=n;i++)t+=f(i);return{q:'一共打印几行？最后一行有几个星号？总共几个？',code:`for (int i = 1; i <= ${n}; i++)
+{
+    for (int j = 1; j <= ${m?'2 * i - 1':'i'}; j++)
+        Console.Write("*");
+    Console.WriteLine();
+}`,steps:[`外层 i 从 1 到 ${n}，共 ${n} 行。`,`每行 ${m?'2i − 1':'i'} 个，最后一行 i = ${n}，有 ${f(n)} 个。`,`总数：${Array.from({length:n},(_,k)=>f(k+1)).join(' + ')} = ${t}。`],ans:[out('行数',n),out('最后一行',f(n)),out('总数',t)]}}});
+
+addc({id:'c6',ch:'3 类和对象',pri:'a',t:'值传递、ref、数组参数',see:'普通参数改了，外面不变；ref 改了，外面跟着变；数组改元素，外面会变。',f:'普通不变，ref 变，数组元素变',trap:'ref 在定义和调用时都要写，而且传入前必须先赋值。',
+ ex:{x:1,y:100},rnd:()=>({x:rint(2,9),y:pick([10,20,50,88])}),
+ make:({x,y})=>({q:'写出每一行的输出。',code:`class Program
+{
+    static void F(int x) { x = ${y}; }
+    static void G(ref int x) { x = ${y}; }
+    static void H(int[] a) { a[0] = ${y}; }
+    static void Main()
+    {
+        int n = ${x};
+        F(n);
+        Console.WriteLine(n);
+        G(ref n);
+        Console.WriteLine(n);
+        int[] arr = { ${x}, 2, 3 };
+        H(arr);
+        Console.WriteLine(arr[0]);
+    }
+}`,steps:[`F 是值传递，改的是复印件，n 还是 ${x}。`,`G 用了 ref，改的是原件，n 变成 ${y}。`,`数组传的是地址，改元素外面看得到，得 ${y}。`],ans:[out('第 1 行',x),out('第 2 行',y),out('第 3 行',y)]})});
+
+const CL=[['Student','name','age','学生','姓名','年龄','int','"张三"','20'],['Book','title','price','图书','书名','价格','double','"C#入门"','45.5'],['Car','brand','speed','汽车','品牌','速度','int','"比亚迪"','120'],['Employee','name','salary','员工','姓名','工资','double','"李四"','5000']];
+addc({id:'c7',ch:'3 类和对象',pri:'a',t:'写一个类：字段、构造函数、方法',see:'题目说“定义××类”，按顺序写四样：私有字段、构造函数、方法、Main 里 new。',f:'private 字段 → public 构造函数 → public 方法 → new',trap:'构造函数与类同名，前面不写 void。this.name 是字段，name 是参数。',
+ ex:{i:0},rnd:()=>({i:rint(0,3)}),
+ make:({i})=>{const [N,a,b,cn,ca,cb,T,va,vb]=CL[i];return{q:`补全${cn}类。`,code:`using System;
+class ${N}
+{
+    ⟦0⟧ string ${a};
+    private ${T} ${b};
+    public ⟦1⟧(string ${a}, ${T} ${b})
+    {
+        ⟦2⟧.${a} = ${a};
+        this.${b} = ${b};
+    }
+    public ⟦3⟧ Show()
+    {
+        Console.WriteLine("${ca}：" + ${a} + "，${cb}：" + ${b});
+    }
+}
+class Program
+{
+    static void ⟦4⟧()
+    {
+        ${N} s = ⟦5⟧ ${N}(${va}, ${vb});
+        s.⟦6⟧();
+    }
+}`,steps:['字段一般私有，填 private。',`构造函数与类同名，填 ${N}。`,'this 代表当前对象，用来区分字段和参数。','Show 没有返回值，填 void。','程序入口是 Main。','创建对象用 new。','调用方法：s.Show()。'],
+ ans:[blk('private'),blk(N),blk('this'),blk('void'),blk('Main'),blk('new'),blk('Show')]}}});
+
+addc({id:'c8',ch:'3 类和对象',pri:'a',t:'属性 get 和 set',see:'get 用 return 交出字段，set 用 value 接收新值，可以先检查再赋值。',f:'get { return 字段; }  set { 字段 = value; }',trap:'不合法的值会被 set 拦下，字段保持原来的值。',
+ ex:{hi:150,a:20,b:200,c:21},rnd:()=>{const hi=pick([100,120,150]);return{hi,a:rint(10,60),b:hi+rint(1,80),c:rint(1,99)}},
+ make:({hi,a,b,c})=>({q:'先补全属性，再写出两行输出。',code:`class Person
+{
+    private int age;
+    public int Age
+    {
+        get { ⟦0⟧ age; }
+        set
+        {
+            if (value >= 0 && value <= ${hi})
+                age = ⟦1⟧;
+        }
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        Person p = new Person();
+        p.Age = ${a};
+        p.Age = ${b};
+        Console.WriteLine(p.Age);
+        p.Age = ${c};
+        Console.WriteLine(p.Age);
+    }
+}`,steps:['get 交出字段的值，填 return。','set 里新值的名字固定是 value。',`${b} 超过 ${hi}，被拦下，age 仍是 ${a}。`,`${c} 合法，age 变成 ${c}。`],ans:[blk('return'),blk('value'),out('第 1 行',a),out('第 2 行',c)]})});
+
+addc({id:'c9',ch:'3 类和对象',pri:'a',t:'static 计数',see:'static 只有一份，全体对象共用；普通字段每个对象各有一份。',f:'static 属于类，用 类名.成员 访问',trap:'每 new 一次，构造函数就执行一次，Total 就变一次。',
+ ex:{s:0,k:3,j:2,st:1},rnd:()=>{const k=rint(3,5);return{s:pick([0,10,100]),k,j:rint(1,k),st:pick([1,2])}},
+ make:({s,k,j,st})=>({q:'写出两行输出。',code:`class Counter
+{
+    public static int Total = ${s};
+    public int Id;
+    public Counter() { Total += ${st}; Id = Total; }
+}
+class Program
+{
+    static void Main()
+    {
+${Array.from({length:k},(_,i)=>`        Counter c${i+1} = new Counter();`).join('\n')}
+        Console.WriteLine(Counter.Total);
+        Console.WriteLine(c${j}.Id);
+    }
+}`,steps:[`new 了 ${k} 次，Total 从 ${s} 每次加 ${st}，得 ${s+k*st}。`,`c${j} 是第 ${j} 个创建的，当时 Total 是 ${s+j*st}，存进它自己的 Id。`],ans:[out('第 1 行',s+k*st),out('第 2 行',s+j*st)]})});
+
+addc({id:'c10',ch:'4 继承和多态',pri:'a',t:'构造函数的执行顺序',see:'创建子类对象，从最上面的父类开始，一层一层往下执行。',f:'先父类构造，再子类构造',trap:'看的是继承关系，不是代码写的先后。',
+ ex:{o:['A','B','C'],n:2},rnd:()=>({o:pick([['X','Y','Z'],['P','Q','R'],['One','Two','Three']]),n:rint(1,2)}),
+ make:({o,n})=>({q:'写出输出（用空格隔开）。',code:`class ${o[0]} { public ${o[0]}() { Console.Write("${o[0]} "); } }
+class ${o[1]} : ${o[0]} { public ${o[1]}() { Console.Write("${o[1]} "); } }
+class ${o[2]} : ${o[1]} { public ${o[2]}() { Console.Write("${o[2]} "); } }
+class Program
+{
+    static void Main() { ${o[n]} t = new ${o[n]}(); }
+}`,steps:[`new 的是 ${o[n]}，往上找父类：${o.slice(0,n+1).reverse().join(' → ')}。`,`从最上面的 ${o[0]} 开始执行，输出 ${o.slice(0,n+1).join(' ')}。`],ans:[out('输出',o.slice(0,n+1).join(' '))]})});
+
+addc({id:'c11',ch:'4 继承和多态',pri:'a',t:'override 和 new 的输出',see:'父类变量指向子类对象：override 看 new 的是谁，new 隐藏看变量是什么类型。',f:'override 执行子类的，new 隐藏执行变量类型的',trap:'强制转换成子类类型以后，变量类型变了，就执行子类的。',
+ ex:{x:1,y:0,z:'Dog'},rnd:()=>({x:rint(0,1),y:rint(0,1),z:pick(['Cat','Bird','Pig'])}),
+ make:({x,y,z})=>{const w=k=>k?'override':'new',b=k=>k?'virtual ':'';const o1=x?z+' speak':'Animal speak',o2=y?z+' eat':'Animal eat',o3=z+' eat';return{q:'写出三行输出。',code:`class Animal
+{
+    public ${b(x)}void Speak() { Console.WriteLine("Animal speak"); }
+    public ${b(y)}void Eat() { Console.WriteLine("Animal eat"); }
+}
+class ${z} : Animal
+{
+    public ${w(x)} void Speak() { Console.WriteLine("${z} speak"); }
+    public ${w(y)} void Eat() { Console.WriteLine("${z} eat"); }
+}
+class Program
+{
+    static void Main()
+    {
+        Animal a = new ${z}();
+        a.Speak();
+        a.Eat();
+        ${z} t = (${z})a;
+        t.Eat();
+    }
+}`,steps:[`Speak 用的是 ${w(x)}，${x?'看 new 的是谁，执行 '+z+' 的':'看变量类型，执行 Animal 的'}。`,`Eat 用的是 ${w(y)}，${y?'看 new 的是谁，执行 '+z+' 的':'看变量类型，执行 Animal 的'}。`,`t 是 ${z} 类型，执行 ${z} 的 Eat。`],ans:[out('第 1 行',o1),out('第 2 行',o2),out('第 3 行',o3)]}}});
+
+const AB=[['Shape','Area','Circle','r','Math.PI * r * r','2','图形','圆的面积'],['Employee','Salary','Manager','bonus','8000 + bonus','2000','员工','经理的工资'],['Ticket','Price','Student','full','full * 0.5','60','门票','学生票价']];
+addc({id:'c12',ch:'4 继承和多态',pri:'a',t:'抽象类加多态',see:'题目说“抽象类”“抽象方法”，父类写 abstract，子类写 override。',f:'abstract 方法没有大括号，子类必须 override',trap:'抽象方法以分号结尾，没有方法体；抽象类不能 new。',
+ ex:{i:0},rnd:()=>({i:rint(0,2)}),
+ make:({i})=>{const [A,m,B,f,e,v,ca,cb]=AB[i];return{q:`补全抽象类“${ca}”和它的子类，计算${cb}。`,code:`using System;
+⟦0⟧ class ${A}
+{
+    public abstract double ${m}()⟦1⟧
+}
+class ${B} ⟦2⟧ ${A}
+{
+    private double ${f};
+    public ${B}(double ${f}) { this.${f} = ${f}; }
+    public ⟦3⟧ double ${m}()
+    {
+        ⟦4⟧ ${e};
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        ${A} s = new ⟦5⟧(${v});
+        Console.WriteLine(s.${m}().ToString("F2"));
+    }
+}`,steps:['有抽象方法的类必须声明为 abstract。','抽象方法没有方法体，直接用分号结束。','继承用冒号。','改写父类的抽象方法用 override。','有返回值的方法用 return 交出结果。',`抽象类不能 new，这里 new 的是子类 ${B}。`],ans:[blk('abstract'),blk([';','；']),blk([':','：']),blk('override'),blk('return'),blk(B)]}}});
+
+const IF=[['IFly','Fly','Bird','在飞'],['IRun','Run','Dog','在跑'],['IPrint','Print','Printer','在打印']];
+addc({id:'c13',ch:'4 继承和多态',pri:'a',t:'接口和 base',see:'接口用 interface 定义，只写声明；类先写父类再写接口；用 base 调父类构造函数。',f:'class 子类 : 父类, 接口',trap:'实现接口方法要写 public，不写 override。',
+ ex:{i:0},rnd:()=>({i:rint(0,2)}),
+ make:({i})=>{const [I,m,B,w]=IF[i];return{q:'补全接口和实现它的类。',code:`using System;
+⟦0⟧ ${I}
+{
+    void ${m}();
+}
+class Thing
+{
+    protected string name;
+    public Thing(string name) { this.name = name; }
+}
+class ${B} : Thing, ⟦1⟧
+{
+    public ${B}(string name) : ⟦2⟧(name) { }
+    ⟦3⟧ void ${m}()
+    {
+        Console.WriteLine(name + "${w}");
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        ${I} f = new ${B}("小明");
+        f.⟦4⟧();
+    }
+}`,steps:['定义接口的关键字是 interface。',`父类后面用逗号接上接口名 ${I}。`,'调用父类构造函数用 base。','实现接口的方法必须是 public。',`通过接口变量调用 ${m}。`],ans:[blk('interface'),blk(I),blk('base'),blk('public'),blk(m)]}}});
+
+const ER=[['int[] a = new int[3]; a[3] = 1;','IndexOutOfRangeException','数组下标越界'],['int z = 0; int r = 5 / z;','DivideByZeroException','除数为 0'],['int r = int.Parse("abc");','FormatException','格式不对'],['int r = int.Parse("12");',null,'没有出错']];
+addc({id:'c14',ch:'5 异常和集合',pri:'b',t:'异常处理的执行顺序',see:'try 里一出错就跳走，后面的不执行；finally 一定执行；然后继续往下走。',f:'出错：try 前半 → catch → finally → 后面',trap:'没有出错时 catch 不执行，但 finally 照样执行。',
+ ex:{e:0,c:1},rnd:()=>({e:rint(0,3),c:rint(1,5)}),
+ make:({e,c})=>{const E=ER[e],r=[c];if(E[1])r.push(c+2);else r.push(c+1);r.push(c+3,c+4);const cat=E[1]||'FormatException';return{q:'写出输出（用空格隔开）。',code:`try
+{
+    Console.Write("${c} ");
+    ${E[0]}
+    Console.Write("${c+1} ");
+}
+catch (${cat}) { Console.Write("${c+2} "); }
+finally { Console.Write("${c+3} "); }
+Console.Write("${c+4} ");`,steps:[`先输出 ${c}。`,E[1]?`${E[2]}，跳过 ${c+1}，进入 catch 输出 ${c+2}。`:`没有出错，继续输出 ${c+1}，跳过 catch。`,`finally 一定执行，输出 ${c+3}，然后输出 ${c+4}。`],ans:[out('输出',r.join(' '))]}}});
+
+addc({id:'c15',ch:'5 异常和集合',pri:'b',t:'List 的增删和排序',see:'List 长度可变，个数用 Count。Remove 按值删，RemoveAt 按下标删。',f:'Add、Remove(值)、RemoveAt(下标)、Sort、Count',trap:'Remove(10) 删的是数值 10，RemoveAt(0) 删的是第一个元素。',
+ ex:{a:[30,10,20],at:0,d:1},rnd:()=>{const s=new Set();while(s.size<4)s.add(rint(1,9)*10);return{a:[...s],at:rint(0,1),d:rint(0,3)}},
+ make:({a,at,d})=>{const l=a.slice();if(at)l.splice(d,1);else l.splice(l.indexOf(a[d]),1);const u=l.slice();l.sort((x,y)=>x-y);return{q:'写出两行输出。',code:`List<int> list = new List<int>();
+${a.map(x=>`list.Add(${x});`).join('\n')}
+list.${at?`RemoveAt(${d})`:`Remove(${a[d]})`};
+list.Sort();
+Console.WriteLine(list.Count);
+foreach (int x in list) Console.Write(x + " ");`,steps:[at?`RemoveAt(${d}) 删掉下标 ${d} 的元素 ${a[d]}。`:`Remove(${a[d]}) 删掉数值 ${a[d]}。`,`剩下 ${u.join('、')}，个数是 ${l.length}。`,`Sort 从小到大：${l.join(' ')}。`],ans:[out('第 1 行',l.length),out('第 2 行（空格隔开）',l.join(' '))]}}});
+
+addc({id:'c16',ch:'6 委托和窗体',pri:'b',t:'委托的加和减',see:'委托像一张方法清单：+= 加进去，-= 划掉，调用时按顺序全部执行。',f:'+= 添加，-= 去掉，按添加顺序执行',trap:'调用一次，清单里的每个方法都会执行一次。',
+ ex:{x:3,y:4,r:0},rnd:()=>({x:rint(3,6),y:rint(3,9),r:rint(0,1)}),
+ make:({x,y,r})=>({q:'写出三行输出。',code:`delegate void Calc(int x);
+class Program
+{
+    static void Add(int x) { Console.WriteLine(x + x); }
+    static void Mul(int x) { Console.WriteLine(x * x); }
+    static void Main()
+    {
+        Calc c = Add;
+        c += Mul;
+        c(${x});
+        c -= ${r?'Mul':'Add'};
+        c(${y});
+    }
+}`,steps:[`清单里有 Add、Mul。c(${x}) 先算 ${x} + ${x} = ${2*x}。`,`再算 ${x} × ${x} = ${x*x}。`,`去掉 ${r?'Mul':'Add'} 后只剩 ${r?'Add':'Mul'}，c(${y}) 得 ${r?2*y:y*y}。`],ans:[out('第 1 行',2*x),out('第 2 行',x*x),out('第 3 行',r?2*y:y*y)]})});
+
+const OPS=[['加','+','btnAdd'],['减','-','btnSub'],['乘','*','btnMul']];
+addc({id:'c17',ch:'6 委托和窗体',pri:'b',t:'窗体按钮事件',see:'三步：从 Text 取字符串，转成数字算，再转回字符串放进 Text。',f:'double.Parse(txt.Text) → 计算 → .ToString()',trap:'Text 是字符串，不转换直接用 + 会变成拼接。',
+ ex:{i:0},rnd:()=>({i:rint(0,2)}),
+ make:({i})=>{const [c,o,b]=OPS[i];return{q:`补全“${c}”按钮的单击事件，结果显示在标签 lblResult 上。`,code:`private void ${b}_⟦0⟧(object sender, EventArgs e)
+{
+    try
+    {
+        double a = double.⟦1⟧(txtA.Text);
+        double b = double.Parse(txtB.⟦2⟧);
+        lblResult.Text = (a ${o} b).⟦3⟧();
+    }
+    catch (FormatException)
+    {
+        ⟦4⟧.Show("请输入数字");
+    }
+}`,steps:['单击事件叫 Click。','字符串转数字用 double.Parse。','文本框的内容在 Text 属性里。','数字转字符串用 ToString。','弹出提示用 MessageBox.Show。'],ans:[blk('Click'),blk('Parse'),blk('Text'),blk('ToString'),blk('MessageBox')]}}});
+
+const bankc=(id,ch,pri,t,see,f,trap,B)=>addc({id,ch,pri,t,see,f,trap,bank:B,ex:{i:0,o:[1,0,2,3]},rnd:()=>({i:rint(1,B.length-1),o:[0,1,2,3].sort(()=>Math.random()-.5)}),make:({i,o})=>{const b=B[i];return{q:b[0],steps:[b[2]],ans:[opt('选一个',o.map(j=>b[1][j]),o.indexOf(0))]}}});
+bankc('c18','1–2 语法基础','a','类型和基础概念','引用类型记五个：string、类、数组、接口、委托。其余常见的都是值类型。','值类型：int、double、char、bool、struct、enum','string 是引用类型，struct 是值类型，这两个最爱考。',[
+ ['下列属于引用类型的是：',['string','int','struct','bool'],'string、类、数组、接口、委托是引用类型。'],
+ ['下列属于值类型的是：',['struct','string','数组','接口'],'结构 struct 和枚举 enum 都是值类型。'],
+ ['把 int 转换成 object 叫做：',['装箱','拆箱','重载','继承'],'值类型转 object 是装箱，转回来是拆箱。'],
+ ['表达式 (int)3.9 的值是：',['3','4','3.9','编译出错'],'强制转换直接舍去小数，不四舍五入。'],
+ ['int[] a = new int[6]; 最后一个元素是：',['a[5]','a[6]','a[7]','a[0]'],'下标从 0 开始，6 个元素到 5 为止。'],
+ ['至少会执行一次的循环是：',['do-while','while','for','foreach'],'do-while 先执行再判断。'],
+ ['C# 程序的入口方法是：',['Main','main','Start','Program'],'Main 的 M 大写，C# 区分大小写。'],
+ ['Console.ReadLine() 返回的类型是：',['string','int','char','double'],'读到的都是字符串，要数字得用 int.Parse 转换。'],
+ ['引用命名空间用的关键字是：',['using','namespace','import','include'],'using 是引用，namespace 是定义。'],
+ ['使用 List<int> 需要引用的命名空间是：',['System.Collections.Generic','System.Text','System.IO','System.Drawing'],'泛型集合都在 System.Collections.Generic 里。']]);
+bankc('c19','3 类和对象','a','类和方法的概念','先找关键字：同名不同参数是重载，子类改父类是重写。','默认访问级别：类成员 private，类本身 internal','重载看参数，只有返回类型不同不算重载。',[
+ ['类的成员不写访问修饰符时，默认是：',['private','public','protected','internal'],'类成员默认私有；类本身默认 internal。'],
+ ['关于构造函数，正确的是：',['与类同名，没有返回类型','返回类型是 void','不能重载','必须有参数'],'构造函数可以重载，也可以没有参数。'],
+ ['能与 void F(int a) 构成重载的是：',['void F(double a)','int F(int b)','void F(int c)','void f(int a)'],'参数类型不同才算重载；只改返回类型或参数名不算。'],
+ ['传入前不用赋值，方法里必须赋值的参数是：',['out','ref','params','const'],'ref 要先赋值，out 在方法里赋值。'],
+ ['面向对象的三大特征是：',['封装、继承、多态','封装、继承、重载','抽象、继承、接口','类、对象、方法'],'重载是多态的一种表现，但不是三大特征之一。'],
+ ['只有 get 没有 set 的属性是：',['只读属性','只写属性','静态属性','抽象属性'],'能读不能写，就是只读。'],
+ ['静态方法中不能使用：',['this','return','局部变量','参数'],'静态方法属于类，没有当前对象。'],
+ ['只允许本类和子类访问的修饰符是：',['protected','private','public','internal'],'protected 是给子类留的。'],
+ ['属性的 set 中代表新值的关键字是：',['value','this','new','get'],'固定叫 value。'],
+ ['自己写了一个有参构造函数后：',['系统不再提供无参构造函数','系统仍提供无参构造函数','编译出错','只能创建一个对象'],'想用 new 类名() 就得自己再写一个无参的。']]);
+bankc('c20','4 继承和多态','a','抽象类和接口的概念','比较题抓三点：能不能 new、能继承几个、能不能有普通方法。','类只能继承一个父类，接口可以实现多个','抽象类可以有普通方法，接口不能有实例字段。',[
+ ['关于抽象类，错误的是：',['可以用 new 创建对象','可以有普通方法','可以被继承','可以有字段'],'抽象类不能实例化。'],
+ ['C# 中一个类可以：',['继承一个类并实现多个接口','继承多个类','只能实现一个接口','不能同时继承类和实现接口'],'单继承，多接口。'],
+ ['不能被继承的类用什么修饰：',['sealed','abstract','static','private'],'sealed 是密封类。'],
+ ['子类改写父类的虚方法，使用关键字：',['override','virtual','new','abstract'],'父类写 virtual，子类写 override。'],
+ ['含有抽象方法的类：',['必须声明为抽象类','可以是普通类','必须是密封类','必须是静态类'],'有抽象方法就必须是抽象类，反过来不一定。'],
+ ['所有类的最终父类是：',['object','string','Main','System'],'没写父类时默认继承 object。'],
+ ['创建子类对象时：',['先执行父类构造函数','先执行子类构造函数','只执行子类构造函数','只执行父类构造函数'],'先父后子。'],
+ ['子类构造函数调用父类构造函数用：',['base','this','super','parent'],'C# 用 base，super 是 Java 的写法。'],
+ ['表达式 a is Dog 的结果类型是：',['bool','Dog','object','string'],'is 判断是不是，得到 true 或 false。'],
+ ['接口中的方法：',['只有声明，由类来实现','必须写 private','必须写 override','必须是静态方法'],'实现时写 public，不写 override。']]);
+bankc('c21','6 委托和窗体','b','窗体控件和集合概念','控件题先分清 Name 和 Text：Name 是代码里的名字，Text 是界面上的字。','窗体标题 Text，密码 PasswordChar，定时器 Interval 毫秒','Interval 的单位是毫秒，1 秒写 1000。',[
+ ['修改窗体标题栏的文字，应设置：',['Text','Name','Title','Caption'],'窗体、按钮、标签显示的字都是 Text。'],
+ ['让文本框输入时显示 *，应设置：',['PasswordChar','ReadOnly','MaxLength','Multiline'],'PasswordChar 设成 * 就是密码框。'],
+ ['Timer 控件每隔 2 秒触发一次，Interval 设为：',['2000','2','200','20'],'单位是毫秒。'],
+ ['Timer 控件到时间时触发的事件是：',['Tick','Click','Load','Elapse'],'窗体 Timer 的事件叫 Tick。'],
+ ['判断单选按钮是否选中，看属性：',['Checked','Selected','Enabled','Visible'],'RadioButton 和 CheckBox 都用 Checked。'],
+ ['ListBox 没有选中任何项时，SelectedIndex 是：',['-1','0','1','null'],'下标从 0 开始，没选就是 -1。'],
+ ['窗体第一次显示前触发的事件是：',['Load','Click','Close','Tick'],'初始化代码常写在 Form1_Load 里。'],
+ ['以模式对话框方式显示窗体，用：',['ShowDialog()','Show()','Open()','Display()'],'不关掉它就不能操作别的窗口。'],
+ ['获取 List<int> 的元素个数用：',['Count','Length','Size','Max'],'数组用 Length，List 用 Count。'],
+ ['无论是否出错都会执行的是：',['finally','catch','try','throw'],'常用来关闭文件、释放资源。']]);
+
+/* 整段默写：按关键语句逐条检查。reg 对去掉空白后的代码做匹配 */
+addc({id:'c22',ch:'1–2 语法基础',pri:'a',t:'冒泡排序填空',see:'两层循环加一次交换。外层 Length − 1 次，内层 Length − 1 − i 次。',f:'if (a[j] > a[j+1]) 交换',trap:'从小到大用 >，从大到小用 <。交换要借一个临时变量 t。',
+ ex:{a:[5,2,9,1,7],d:0},rnd:()=>({a:Array.from({length:5},()=>rint(1,30)),d:rint(0,1)}),
+ make:({a,d})=>{const s=a.slice().sort((x,y)=>d?y-x:x-y);return{q:`补全冒泡排序，要求从${d?'大到小':'小到大'}，再写出输出。`,code:`int[] a = { ${a.join(', ')} };
+for (int i = 0; i < a.⟦0⟧ - 1; i++)
+    for (int j = 0; j < a.Length - 1 - i; j++)
+        if (a[j] ⟦1⟧ a[j + 1])
+        {
+            int t = a[j];
+            a[j] = ⟦2⟧;
+            a[j + 1] = ⟦3⟧;
+        }
+foreach (int x in a) Console.Write(x + " ");`,steps:['数组长度是 Length。',`从${d?'大到小':'小到大'}：前面比后面${d?'小':'大'}就交换，填 ${d?'<':'>'}。`,'把后一个放到前面：a[j] = a[j + 1]。','把存好的 t 放到后面：a[j + 1] = t。',`输出 ${s.join(' ')}。`],ans:[blk('Length'),blk(d?['<','＜','<=']:['>','＞','>=']),blk('a[j+1]'),blk('t'),out('输出（空格隔开）',s.join(' '))]}}});
+
+const W='[\\w\\u4e00-\\u9fff]+';
+const dict=(id,ch,t,task,ref,checks)=>addc({id,ch,pri:'a',t,see:'先照着抄一遍，再盖住默写。写完点检查，看漏了哪几条。',f:'默写框架：类 → 字段 → 构造函数 → 方法 → Main',trap:'这里只检查关键语句有没有写到，不能代替编译。变量名可以自己取。',dict:true,ref,ex:{},rnd:()=>({}),make:()=>({q:task,steps:[],ans:[{k:'dict',checks}]})});
+dict('c23','3 类和对象','默写：学生类','定义学生类 Student，有私有字段姓名和年龄、姓名和年龄的属性、构造函数、显示信息的方法 Show。在 Main 中创建对象并调用。',`using System;
+class Student
+{
+    private string name;
+    private int age;
+    public string Name
+    {
+        get { return name; }
+        set { name = value; }
+    }
+    public int Age
+    {
+        get { return age; }
+        set { age = value; }
+    }
+    public Student(string name, int age)
+    {
+        this.name = name;
+        this.age = age;
+    }
+    public void Show()
+    {
+        Console.WriteLine("姓名：" + name + "，年龄：" + age);
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        Student s = new Student("张三", 20);
+        s.Show();
+    }
+}`,[['using System;','usingSystem;'],['定义类 class Student','classStudent[{:]'],['私有字段：姓名（string）','(private)?string'+W+';'],['私有字段：年龄（int）','(private)?int'+W+';'],['属性的 get { return …; }','get\\{return'+W+';\\}'],['属性的 set，用 value 赋值','set\\{.*?=value;'],['构造函数 public Student(string …, int …)','publicStudent\\(string'+W+',int'+W+'\\)'],['方法 public void Show()','publicvoidShow\\(\\)'],['用 Console.WriteLine 输出','Console\\.WriteLine\\('],['入口 static void Main','staticvoidMain\\('],['创建对象 new Student(…)','=newStudent\\(.+?\\);'],['调用 Show()',W+'\\.Show\\(\\);']]);
+dict('c24','4 继承和多态','默写：图形抽象类','定义抽象类 Shape，有求面积的抽象方法 Area。派生出圆 Circle 和矩形 Rectangle。在 Main 中输出它们的面积。',`using System;
+abstract class Shape
+{
+    public abstract double Area();
+}
+class Circle : Shape
+{
+    private double r;
+    public Circle(double r) { this.r = r; }
+    public override double Area() { return Math.PI * r * r; }
+}
+class Rectangle : Shape
+{
+    private double w, h;
+    public Rectangle(double w, double h)
+    {
+        this.w = w;
+        this.h = h;
+    }
+    public override double Area() { return w * h; }
+}
+class Program
+{
+    static void Main()
+    {
+        Shape c = new Circle(2);
+        Shape r = new Rectangle(3, 4);
+        Console.WriteLine(c.Area());
+        Console.WriteLine(r.Area());
+    }
+}`,[['using System;','usingSystem;'],['抽象类 abstract class Shape','abstractclassShape\\{'],['抽象方法，以分号结束','publicabstractdoubleArea\\(\\);'],['圆继承图形 class Circle : Shape','classCircle:Shape\\{'],['圆的构造函数','publicCircle\\(double'+W+'\\)'],['矩形继承图形 class Rectangle : Shape','classRectangle:Shape\\{'],['矩形的构造函数（两个参数）','publicRectangle\\(double'+W+',double'+W+'\\)'],['两个子类都写了 override Area','publicoverridedoubleArea\\(\\).*publicoverridedoubleArea\\(\\)'],['圆的面积用 Math.PI 或 3.14','return.*(Math\\.PI|3\\.14)'],['入口 static void Main','staticvoidMain\\('],['创建了圆和矩形对象','(?=.*newCircle\\()(?=.*newRectangle\\()'],['调用 Area() 并输出','Console\\.WriteLine\\(.*\\.Area\\(\\)']]);
+dict('c25','1–2 语法基础','默写：数组求和与最大值','定义整型数组，用循环求和、最大值和平均值，并输出。',`using System;
+class Program
+{
+    static void Main()
+    {
+        int[] a = { 5, 2, 9, 1, 7 };
+        int sum = 0, max = a[0];
+        for (int i = 0; i < a.Length; i++)
+        {
+            sum += a[i];
+            if (a[i] > max) max = a[i];
+        }
+        double avg = (double)sum / a.Length;
+        Console.WriteLine("和=" + sum);
+        Console.WriteLine("最大=" + max);
+        Console.WriteLine("平均=" + avg);
+    }
+}`,[['using System;','usingSystem;'],['class 和 static void Main','class'+W+'\\{.*staticvoidMain\\('],['定义数组 int[] a = …','int\\[\\]'+W+'='],['和从 0 开始',W+'=0[,;]'],['最大值先等于第一个元素','='+W+'\\[0\\]'],['循环到 Length','(for\\(.*<'+W+'\\.Length|foreach\\(int'+W+'in)'],['累加 +=','('+W+'\\+=|('+W+')=\\2\\+)'],['比较并更新最大值','if\\(.*[<>].*\\)'],['平均值先转 double','(\\(double\\)|\\*1\\.0|1\\.0\\*|/\\(double\\))'],['输出结果','Console\\.WriteLine\\(']]);
+
+
+/* 示意图：黑线是装置，蓝色是要取的面或路径，红色是方向 */
+const AR='<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 8 4 0 8z" class="rf"/></marker></defs>';
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const arr=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="r" marker-end="url(#ah)"/>`;
+const fig=(h,alt,b)=>`<svg class="fig" viewBox="0 0 320 ${h}" role="img" aria-label="${alt}">${AR}${b}</svg>`;
+const FIG={
+p3:fig(150,'圆周运动的切向和法向加速度',`<circle cx="82" cy="78" r="60"/><circle cx="142" cy="78" r="5" class="k"/><line x1="82" y1="78" x2="138" y2="78" class="d"/>${arr(142,78,142,22)}${arr(136,88,98,88)}${T(158,32,'切向：沿着圆，管快慢')}${T(158,82,'法向：指向圆心，管拐弯')}${T(72,72,'O')}${T(104,72,'R')}`),
+p6:fig(150,'子弹射入木块后一起上升',`<line x1="60" y1="8" x2="260" y2="8"/><line x1="150" y1="8" x2="150" y2="92"/><rect x="132" y="92" width="36" height="28"/><line x1="150" y1="8" x2="212" y2="62" class="d"/><rect x="196" y="62" width="36" height="28" class="d"/><rect x="62" y="103" width="16" height="6" class="k"/>${arr(82,106,126,106)}${T(60,96,'m，速度 v')}${T(144,111,'M')}<line x1="172" y1="120" x2="244" y2="120" class="b d"/><line x1="214" y1="92" x2="214" y2="119" class="b"/>${T(221,110,'上升高度 h','bt')}`),
+p7:fig(150,'两个同心带电球面和高斯面',`<circle cx="110" cy="75" r="28"/><circle cx="110" cy="75" r="54"/><circle cx="110" cy="75" r="41" class="b d"/><circle cx="110" cy="75" r="68" class="b d"/>${T(104,80,'O')}${T(196,40,'蓝色虚线：高斯面','bt')}${T(196,62,'只数虚线里面')}${T(196,82,'有多少电荷')}`),
+p8:fig(140,'圆柱面和同轴高斯面',`<ellipse cx="100" cy="20" rx="20" ry="7"/><ellipse cx="100" cy="122" rx="20" ry="7"/><line x1="80" y1="20" x2="80" y2="122"/><line x1="120" y1="20" x2="120" y2="122"/><ellipse cx="100" cy="40" rx="52" ry="15" class="b d"/><ellipse cx="100" cy="102" rx="52" ry="15" class="b d"/><line x1="48" y1="40" x2="48" y2="102" class="b d"/><line x1="152" y1="40" x2="152" y2="102" class="b d"/>${arr(154,72,188,72)}${T(194,77,'E 向外')}${T(26,76,'h','bt')}${T(180,30,'蓝色虚线：高斯面，','bt')}${T(180,48,'半径 r，高 h','bt')}`),
+p10:fig(140,'直导线和半圆弧的磁场',`<line x1="50" y1="6" x2="50" y2="118"/>${arr(50,100,50,30)}${T(24,68,'I')}<line x1="54" y1="68" x2="112" y2="68" class="b d"/><circle cx="116" cy="68" r="3" class="k"/>${T(76,62,'r','bt')}${T(28,138,'直导线：分母 2πr')}<path d="M190 92A50 50 0 0 1 290 92"/><circle cx="240" cy="92" r="3" class="k"/><line x1="240" y1="92" x2="277" y2="58" class="b d"/>${T(262,86,'R','bt')}${T(226,108,'O')}${T(196,138,'半圆：分母 4R')}`),
+p11:fig(150,'圆柱导体截面和环路',`<circle cx="110" cy="75" r="42" class="g"/><circle cx="110" cy="75" r="22" class="b d"/><circle cx="110" cy="75" r="64" class="b d"/>${T(104,80,'O')}${T(190,36,'灰色：导体截面')}${T(190,60,'里面的环路：','bt')}${T(190,78,'只圈住一部分电流')}${T(190,102,'外面的环路：','bt')}${T(190,120,'圈住全部电流')}`),
+p12:fig(150,'双缝干涉装置',`<line x1="70" y1="12" x2="70" y2="58"/><line x1="70" y1="66" x2="70" y2="84"/><line x1="70" y1="92" x2="70" y2="138"/><line x1="250" y1="12" x2="250" y2="138"/>${arr(4,75,44,75)}${T(4,64,'光 λ')}<path d="M70 62 250 45M70 88 250 45" class="b d"/><path d="M50 62h12M50 88h12M56 62v26" class="b"/>${T(38,104,'d','bt')}<line x1="72" y1="130" x2="248" y2="130" class="d"/>${T(152,124,'D')}<path d="M250 75h12M250 45h12M250 105h12" class="r"/>${T(266,50,'第 1 级')}${T(266,80,'中央')}${T(266,110,'第 1 级')}`),
+p13:fig(150,'单缝衍射装置',`<line x1="60" y1="12" x2="60" y2="66"/><line x1="60" y1="84" x2="60" y2="138"/>${arr(4,75,40,75)}<path d="M46 66h10M46 84h10M51 66v18" class="b"/>${T(4,64,'光 λ')}<ellipse cx="86" cy="75" rx="7" ry="50"/>${T(70,20,'透镜')}<line x1="240" y1="12" x2="240" y2="138"/><path d="M86 75 240 50M86 75 240 100" class="b d"/><line x1="90" y1="130" x2="238" y2="130" class="d"/>${T(160,124,'f')}${T(42,102,'a','bt')}<path d="M248 50v50M244 50h8M244 100h8" class="r"/>${T(258,72,'中央明纹')}${T(258,90,'2fλ/a')}`),
+p15:fig(120,'光依次通过两块偏振片',`${arr(6,60,60,60)}${T(6,48,'自然光')}<ellipse cx="90" cy="60" rx="16" ry="42"/><line x1="90" y1="26" x2="90" y2="94" class="b"/>${arr(112,60,176,60)}${T(120,48,'剩一半')}<ellipse cx="204" cy="60" rx="16" ry="42"/><line x1="195" y1="28" x2="213" y2="92" class="b"/>${arr(226,60,262,60)}${T(230,36,'再乘 cos²α')}${T(60,117,'第一块')}${T(180,117,'第二块')}`),
+p16:fig(150,'定滑轮挂重物的受力',`<circle cx="100" cy="44" r="30"/><circle cx="100" cy="44" r="3" class="k"/><line x1="130" y1="44" x2="130" y2="92"/><rect x="116" y="92" width="28" height="24"/>${arr(130,92,130,62)}${arr(130,116,130,146)}${T(138,74,'T')}${T(138,140,'mg')}<line x1="100" y1="44" x2="79" y2="23" class="b d"/>${T(74,44,'R','bt')}${T(180,40,'滑轮：TR = Jα')}${T(180,80,'重物：mg − T = ma')}${T(180,120,'联系：a = Rα')}`),
+p23:fig(130,'导体棒切割磁感线',`<path d="M40 24H270M40 104H270M40 24V104"/><rect x="22" y="50" width="36" height="28" class="w"/>${T(33,69,'R')}<line x1="170" y1="16" x2="170" y2="112" class="k2"/>${arr(174,64,216,64)}${T(220,69,'v')}<path d="M90 44l8 8m0-8-8 8M130 44l8 8m0-8-8 8M90 78l8 8m0-8-8 8M130 78l8 8m0-8-8 8M236 38l8 8m0-8-8 8M236 84l8 8m0-8-8 8" class="b"/>${T(104,72,'B 向里','bt')}${T(176,126,'棒长 l')}`)
+};
+
+/* ---------- 文本、公式、代码的显示 ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SYM={omega:'ω',alpha:'α',theta:'θ',varphi:'φ',lambda:'λ',mu:'μ',nu:'ν',varepsilon:'ε',pi:'π',gamma:'γ',eta:'η',Delta:'Δ',Phi:'Φ',int:'∫',oint:'∮',infty:'∞',lfloor:'⌊',rfloor:'⌋'};
+const OPR={times:'×',cdot:'·',le:'≤',ge:'≥',approx:'≈',pm:'±'};
+function math(src,tail){let top=false;
+  const t=src.match(/\\[A-Za-z]+|\\.|[0-9]+(?:\.[0-9]+)?|\s+|[^]/g);let i=0;
+  const sp=()=>{while(i<t.length&&/^\s+$/.test(t[i]))i++;};
+  const grp=()=>{sp();if(t[i]==='{'){i++;const r=seq('}');i++;return r;}return atom(true);};
+  const raw=()=>{sp();i++;let s='';while(t[i]!=='}')s+=t[i++];i++;return s;};
+  function atom(tight){
+    const c=t[i++];
+    if(c[0]==='\\'){const k=c.slice(1);
+      if(k==='frac'){const a=grp(),b=grp();return `<span class="fr"><span>${a}</span><span>${b}</span></span>`;}
+      if(k==='sqrt')return `<span class="sq"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 3 10 6 19 10 .5" vector-effect="non-scaling-stroke"/></svg><span>${grp()}</span></span>`;
+      if(k==='vec')return `<span class="vc">${grp()}</span>`;
+      if(k==='text')return `<span class="tx">${esc(raw())}</span>`;
+      if(k==='sin'||k==='cos')return `<span class="fn">${k}</span>`;
+      if(SYM[k])return /int/.test(k)?`<span class="in">${SYM[k]}</span>`:`<i>${SYM[k]}</i>`;
+      if(OPR[k])return `<span class="op">${OPR[k]}</span>`;
+      if(k==='%')return '%';
+      throw Error('公式里有不认识的 '+c+'：'+src);}
+    if(c==='{'){const r=seq('}');i++;return r;}
+    if(/[0-9]/.test(c[0]))return c;
+    if(/[A-Za-z]/.test(c))return `<i>${c}</i>`;
+    if(/[\u0370-\u03ff]/.test(c))return `<i>${c}</i>`;
+    if(c==='-')return tight?'−':'\u0001';
+    if(c==="'")return '′';
+    if(/[=+<>]/.test(c))return `<span class="op">${esc(c)}</span>`;
+    if(/[\u2e80-\uffff]/.test(c))return `<span class="tx">${c}</span>`;
+    return esc(c);
+  }
+  function seq(end){
+    const o=[],isTop=top;top=false;
+    while(i<t.length&&t[i]!==end){
+      if(/^\s+$/.test(t[i])){i++;continue;}
+      let a=atom(),sub,sup;
+      while(t[i]==='^'||t[i]==='_'){const k=t[i++];if(k==='^')sup=grp();else sub=grp();}
+      if(sub!==undefined&&sup!==undefined)a+=`<span class="ss"><span>${sup}</span><span>${sub}</span></span>`;
+      else if(sub!==undefined)a+=`<sub>${sub}</sub>`;else if(sup!==undefined)a+=`<sup>${sup}</sup>`;
+      if(a[0]==='\u0001'){const p=o[o.length-1];const un=!p||/class="op"/.test(p.slice(0,20))||p==='('||p==='';a=(un?'−':'<span class="op">−</span>')+a.slice(1);}
+      o.push(a);
+    }
+    return isTop?o:o.join('');
+  }
+  // 长式子只允许在第二个等号以后换行
+  top=true;const parts=seq();
+  const ch=[''];let eq=0;for(const x of parts){if(/^<span class="op">[=≈≤]</.test(x)&&eq++)ch.push('');ch[ch.length-1]+=x;}
+  ch[ch.length-1]+=esc(tail||'');
+  return `<span class="m">${ch.map(x=>`<span class="nb">${x}</span>`).join('<wbr>')}</span>`;
+}
+/* 公式后面紧跟的标点不单独换行 */
+const txt=s=>String(s).split(/(\$[^$]+\$[，。；：、）]?)/).map(p=>{if(p[0]!=='$')return esc(p.replace(/ ([=≈]) /g,'\u00a0$1\u00a0').replace(/(\d) (?=[A-Za-zΩμ℃])/g,'$1\u00a0'));const e=p.lastIndexOf('$');return math(p.slice(1,e),p.slice(e+1));}).join('');
+const KW='abstract|base|bool|break|catch|class|continue|decimal|delegate|double|else|finally|for|foreach|if|in|int|interface|namespace|new|null|object|override|private|protected|public|ref|return|sealed|set|get|static|string|this|throw|try|using|value|virtual|void|while';
+const CODE=new RegExp(`("[^"\\n]*")|(//[^\\n]*)|⟦(\\d+)⟧|\\b(${KW})\\b|([^])`,'g');
+const code=(src,blank)=>`<pre tabindex="0"><code>${src.replace(CODE,(m,s,c,b,k)=>s?`<span class="cs">${esc(s)}</span>`:c?`<span class="cc">${esc(c)}</span>`:b!==undefined?blank(+b):k?`<b>${k}</b>`:esc(m))}</code></pre>`;
+
+/* ---------- 判分 ---------- */
+const half=s=>String(s).replace(/[\uff01-\uff5e]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/\u3000/g,' ').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/。/g,'.').replace(/、/g,',');
+function parseNum(s){ // 支持 1/4、25%、2π、π/3、√2、1.2e-5、1.2×10^-5
+  s=half(s).replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/,(?=\d{3})/g,'').replace(/^[a-zA-Zα-ωΑ-Ω]+=/,'').replace(/^约|^≈/,'');
+  const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  s=s.replace(/10(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(m,a,b)=>'10^'+(a?'-':'')+[...b].map(c=>sup.indexOf(c)).join(''));
+  if(!s)return NaN;let i=0;
+  const un=()=>{let g=1;while(s[i]==='-'||s[i]==='+'){if(s[i]==='-')g=-g;i++;}return g*pow();};
+  const pow=()=>{const b=prim();if(s[i]==='^'){i++;return Math.pow(b,un());}return b;};
+  const prim=()=>{
+    if(s[i]==='('){i++;const v=add();if(s[i]!==')')return NaN;i++;return v;}
+    if(s[i]==='π'){i++;return Math.PI;} if(s.substr(i,2).toLowerCase()==='pi'){i+=2;return Math.PI;}
+    if(s[i]==='√'){i++;return Math.sqrt(prim());}
+    const m=/^(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/i.exec(s.slice(i));if(!m)return NaN;i+=m[0].length;return parseFloat(m[0]);};
+  const mul=()=>{let v=un();for(;;){const c=s[i];if(c&&/[*×·xX]/.test(c)){i++;v*=un();}else if(c==='/'||c==='÷'){i++;v/=un();}else if(c==='%'){i++;v/=100;}else if(c&&/[π(√p]/.test(c)){v*=pow();}else return v;}};
+  const add=()=>{let v=mul();while(s[i]==='+'||s[i]==='-'){const c=s[i++];const w=mul();v=c==='+'?v+w:v-w;}return v;};
+  const v=add();
+  return /^[a-zA-ZμΩ·\/²³^0-9%-]*$/.test(s.slice(i))&&!/^[0-9]/.test(s.slice(i))?v:NaN; // 末尾允许带单位
+}
+const near=(x,v,tol)=>Math.abs(x-v)<=Math.abs(v)*tol;
+const squash=s=>half(s).replace(/\s+/g,'');
+function grade(a,raw){
+  if(a.k==='opt'){const v=raw===undefined||raw===''?-1:+raw;return{ok:v===a.idx,empty:v<0};}
+  const s=raw===undefined?'':String(raw);
+  if(a.k==='dict')return gradeDict(a,s);
+  if(!s.trim())return{ok:false,empty:true};
+  if(a.k==='num'){
+    let x=parseNum(s);if(!isFinite(x))return{ok:false,hint:'没看懂这个数，填 0.25、1/4、-3 或 2π 这样的形式'};
+    const v=a.val;
+    if(a.pct&&x>1)x/=100;
+    if(Math.abs(v)<1e-12)return{ok:Math.abs(x)<1e-9,hint:'这里应该是 0，看看里面有没有电荷'};
+    if(a.exact)return{ok:x===v,hint:Math.abs(x-v)<=1?'级次只舍不入，取整数部分':'再看一遍公式'};
+    if(near(x,v,.025))return{ok:true};
+    if(near(-x,v,.025))return{ok:false,hint:'数字对了，正负号反了'};
+    if(x===0)return{ok:false,hint:'不是 0，再代一次数'};
+    const r=Math.abs(x/v),e=Math.log10(r);
+    if(x*v>0&&Math.abs(e-Math.round(e))<.011&&Math.round(e)!==0)return{ok:false,hint:'数字对了，小数点错位，检查单位换算和 10 的次方'};
+    if(near(r,2,.025)||near(r,.5,.025))return{ok:false,hint:'正好差 2 倍，检查公式里的 2 或 1/2'};
+    if(near(r,Math.PI,.025)||near(r,1/Math.PI,.025))return{ok:false,hint:'正好差一个 π，检查公式里有没有 π'};
+    if(near(x*x,Math.abs(v),.025))return{ok:false,hint:'多开了一次方，或者漏了平方'};
+    if(near(x,v*v,.025))return{ok:false,hint:'忘了开平方'};
+    return{ok:false,hint:'先核对公式，再核对代入的数'};
+  }
+  const acc=a.k==='blk'?a.acc:[a.val];
+  const f=a.k==='blk'?squash:(z=>half(z).trim().replace(/\s+/g,' '));
+  const g=f(s);
+  if(acc.some(z=>f(z)===g))return{ok:true};
+  if(acc.some(z=>f(z).toLowerCase()===g.toLowerCase()))return{ok:false,hint:'拼写对了，大小写不对，C# 区分大小写'};
+  if(a.k==='txt'&&squash(acc[0])===squash(s))return{ok:false,hint:'内容对了，空格的位置不对'};
+  return{ok:false};
+}
+function gradeDict(a,s){
+  if(!s.trim())return{ok:false,empty:true,list:[]};
+  const nc=s.replace(/\/\/[^\n]*/g,'').replace(/\/\*[^]*?\*\//g,'');
+  const ns=nc.replace(/[“”]/g,'"').replace(/"[^"\n]*"/g,'""');
+  const zh=/[；（），｛｝：＝＋＜＞]/.test(ns)||/[“”]/.test(nc);
+  const z=squash(nc),bal=(x,y)=>ns.split(x).length===ns.split(y).length;
+  const h=squash(ns);
+  const list=a.checks.map(([t,r])=>({t,ok:new RegExp(r).test(z)}));
+  list.push({t:'大括号和小括号都成对',ok:h.split('{').length===h.split('}').length&&h.split('(').length===h.split(')').length});
+  return{ok:list.every(x=>x.ok),list,zh};
+}
+
+/* ---------- 页面 ---------- */
+const KEY='exam-drill-v1',GOAL=2;
+const SUB={p:{name:'大学物理C',items:P},c:{name:'C#',items:C}};
+const PRI={a:'必拿：先练这些',b:'常考：接着练',c:'有空再看'};
+const BY={};for(const x of P.concat(C))BY[x.id]=x;
+for(const k in SUB)SUB[k].items.sort((x,y)=>x.pri<y.pri?-1:x.pri>y.pri?1:0);
+let S={sub:'p',tab:'learn',cur:{p:'p1',c:'c1'},ok:{},bad:{},off:{},todo:{},cover:false,exam:null,grade:{p:{w1:40,w2:10,w3:50},c:{}}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object')S=Object.assign(S,o);}catch(e){}
+if(!SUB[S.sub])S.sub='p';for(const k in SUB)if(!S.cur||!BY[S.cur[k]])S.cur=Object.assign({p:'p1',c:'c1'},{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const app=document.getElementById('app'),$=s=>document.querySelector(s);
+const chKey=x=>x.sub+':'+x.ch;
+const live=sub=>SUB[sub].items.filter(x=>!S.off[chKey(x)]);
+const done=x=>(S.ok[x.id]||0)>=GOAL;
+let V=null,Q={},tick=0;
+function fresh(it,last){let p;for(let i=0;i<30;i++){p=it.rnd();const j=JSON.stringify(p);if(it.dict||(j!==JSON.stringify(it.ex)&&(!last||(it.bank?p.i!==last.i:j!==JSON.stringify(last)))))break;}return{it,p,m:it.make(p),v:[],g:null,seen:false,n:0};}
+function cur(){const l=live(S.sub);let it=BY[S.cur[S.sub]];if(!l.includes(it)&&l.length)it=l[0];S.cur[S.sub]=it.id;if(!V||V.it!==it)V=fresh(it);return it;}
+const say=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>e.classList.remove('on'),1800);};
+
+/* 题目区：st = {it,m,v,g,seen} ，ns 用来区分练习和小测里的输入框 */
+const showNum=a=>a.pct?`${n(a.val*100)}%`:`${txt('$'+n(a.val)+'$')}${/^(m|k|r|V|J|N|A|H|T|K|s|W|μ|n|×|e|倍|级)/.test(a.unit)?' '+esc(a.unit.split('，')[0]):''}`;
+const right=a=>a.k==='num'?showNum(a):a.k==='opt'?esc(a.choices[a.idx]):esc(a.k==='blk'?a.acc[0]:a.val);
+function body(st,ns,o){
+  o=o||{};const m=st.m,g=st.g,reveal=o.reveal;let h='';
+  h+=`<p>${txt(m.q)}</p>`;
+  if(m.code)h+=code(m.code,i=>{const a=m.ans[i],r=g&&g[i],c=r&&!r.empty?(r.ok?'good':'no'):'';
+    return `<input class="${c}" data-ns="${ns}" data-i="${i}" id="${ns}-${i}" value="${esc(st.v[i]||'')}" aria-label="第 ${i+1} 个空" placeholder="${i+1}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${reveal&&!(r&&r.ok)?`<span class="fix"> ${esc(a.acc[0])}</span>`:''}`;});
+  m.ans.forEach((a,i)=>{const r=g&&g[i],c=r&&(!r.empty||reveal)?(r.ok?'good':'no'):'';
+    const note=r?(r.ok?'<p class="say good">✓ 对</p>':reveal?`<p class="say no">✗ 正确答案：${right(a)}</p>`:r.empty?'<p class="say no">还没填</p>':`<p class="say no">✗ ${esc(r.hint||'不对，再想一次')}</p>`):'';
+    if(a.k==='num'||a.k==='txt')h+=`<div class="fld ${a.k==='txt'?'code':''}"><label for="${ns}-${i}"><b>${esc(a.label)}</b></label><div class="in1"><input class="${c}" id="${ns}-${i}" data-ns="${ns}" data-i="${i}" value="${esc(st.v[i]||'')}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">${a.unit?`<em>${esc(a.unit)}</em>`:''}</div>${note}</div>`;
+    else if(a.k==='opt')h+=`<fieldset><legend>${esc(a.label)}</legend>${a.choices.map((t,j)=>`<label class="opt ${g&&String(st.v[i])===String(j)?c:''} ${reveal&&j===a.idx?'good':''}"><input type="radio" name="${ns}-${i}" data-ns="${ns}" data-i="${i}" value="${j}" ${String(st.v[i])===String(j)?'checked':''}><span>${esc(t)}</span></label>`).join('')}${note}</fieldset>`;
+    else if(a.k==='dict')h+=`<label for="${ns}-${i}"><b>在这里默写，或者写在纸上再对照</b></label><textarea id="${ns}-${i}" data-ns="${ns}" data-i="${i}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${esc(st.v[i]||'')}</textarea>${r&&!r.empty?`<ul class="chk">${r.list.map(x=>`<li class="${x.ok?'':'no'}">${esc(x.t)}</li>`).join('')}</ul>${r.zh?'<p class="say no">代码里有中文标点，上机会报错，换成英文标点。</p>':''}`:''}`;
+    else if(a.k==='blk'&&r&&!r.ok&&!reveal)h+=`<p class="say no">第 ${i+1} 个空：${esc(r.empty?'还没填':r.hint||'不对，再想一次')}</p>`;
+  });
+  return h;
+}
+function example(it){
+  const m=it.make(it.ex),big=m.ans[0];
+  if(it.dict)return `<h2>先照着抄一遍</h2><p>${txt(m.q)}</p>${code(it.ref)}`;
+  let h=`<h2>跟着算一遍</h2><p>${txt(m.q)}</p>${FIG[it.id]||''}`;
+  if(m.code)h+=code(m.code,i=>`<mark>${esc(m.ans[i].acc[0])}</mark>`);
+  if(big.k==='opt'&&it.bank)h+=`<p>${big.choices.map((c,j)=>`${'ABCD'[j]}. ${esc(c)}`).join('<br>')}</p><p><b>选 ${'ABCD'[big.idx]}。</b>${txt(m.steps[0])}</p>`;
+  else h+=`<ol class="steps">${m.steps.map(s=>`<li>${txt(s)}</li>`).join('')}</ol>`;
+  return h;
+}
+function groups(sub,f){const l=live(sub);return Object.keys(PRI).map(k=>{const x=l.filter(i=>i.pri===k);return x.length?f(PRI[k],x):'';}).join('');}
+function learn(){
+  const it=cur(),l=live(S.sub),idx=l.indexOf(it),ok=l.filter(done).length,st=V;
+  const all=st.g&&st.g.every(r=>r.ok);
+  let res='';
+  if(st.g&&!st.seen)res=all?`<div class="res good" id="res"><b>✓ 全对</b><p>${done(it)?'这个题型过关了。':'再换一组做对一次，这个题型就过关。'}</p></div>`:`<div class="res no" id="res"><b>还有没对的</b><p>改红色的地方，再点检查。卡住超过 3 分钟就看解法。</p></div>`;
+  if(st.seen)res=`<div class="res" id="res"><b>解法</b>${it.dict?code(it.ref):`<ol class="steps">${st.m.steps.map(s=>`<li>${txt(s)}</li>`).join('')}</ol>`}<p>盖住它，换一组再做一遍。</p></div>`;
+  const next=l[idx+1];
+  app.innerHTML=`<div class="learn"><aside class="side">${groups(S.sub,(t,x)=>`<h2>${t}</h2>${x.map(i=>`<button type="button" data-go="${i.id}" aria-current="${i===it}"><span>${esc(i.t)}</span><i>${done(i)?'✓':S.ok[i.id]?'1/2':''}</i></button>`).join('')}`)}</aside>
+  <article class="rd"><label class="mut pick-l" for="pick">选题型</label><select class="pick" id="pick">${groups(S.sub,(t,x)=>`<optgroup label="${t}">${x.map(i=>`<option value="${i.id}" ${i===it?'selected':''}>${done(i)?'✓ ':''}${esc(i.t)}</option>`).join('')}</optgroup>`)}</select>
+  <p class="mut" style="margin:8px 0 0">已过关 ${ok} / ${l.length} 个题型，每个题型做对 2 次算过关</p><div class="bar"><i style="width:${l.length?ok/l.length*100:0}%"></i></div>
+  <h1>${esc(it.t)}</h1><p class="see">${txt(it.see)}</p><p class="formula">${txt(it.f)}</p>
+  <div class="row"><button type="button" class="btn" data-act="cover" aria-pressed="${S.cover}">${S.cover?'显示例题':'遮住例题'}</button></div>
+  ${S.cover?'':example(it)+`<p class="trap"><b>易错点</b>　${txt(it.trap)}</p>`}
+  <section class="try"><h2>${it.dict?'盖住，自己默写':it.bank?'换一题，自己选':m0(st)?'换一段代码，自己做':'换一组数字，自己算'}</h2>
+  ${body(st,'L',{reveal:st.seen})}
+  ${res}
+  <div class="row">${all||st.seen?`<button type="button" class="btn main" data-act="again">${it.dict?'清空再默写':'换一组再做'}</button>`:`<button type="button" class="btn main" data-act="check">检查答案</button><button type="button" class="btn" data-act="solve">看解法</button><button type="button" class="btn" data-act="again">${it.dict?'清空':'换一组'}</button>`}</div></section>
+  <div class="nav2">${idx>0?`<button type="button" class="btn" data-go="${l[idx-1].id}">上一个</button>`:'<span></span>'}${next?`<button type="button" class="btn ${done(it)?'main':''}" data-go="${next.id}">下一个：${esc(next.t)}</button>`:'<button type="button" class="btn main" data-tab="quiz">去做小测</button>'}</div></article></div>`;
+}
+const m0=st=>!!st.m.code;
+function mark(it,ok,seen){
+  if(ok){if(!seen)S.ok[it.id]=(S.ok[it.id]||0)+1;if(S.bad[it.id]){S.bad[it.id]--;if(S.bad[it.id]<=0)delete S.bad[it.id];}}
+  else S.bad[it.id]=GOAL;
+  save();
+}
+function check(){
+  const st=V;st.v=read('L',st);st.g=st.m.ans.map((a,i)=>grade(a,st.v[i]));
+  if(st.g.every(r=>r.empty)){st.g=null;say('先填答案，再检查');return;}
+  const all=st.g.every(r=>r.ok);
+  if(all)mark(st.it,true,false);else if(!st.g.some(r=>r.empty))mark(st.it,false);
+  render(true);const r=$('#res');if(r)r.scrollIntoView({block:'nearest'});
+}
+const read=(ns,st)=>st.m.ans.map((a,i)=>{if(a.k==='opt'){const r=document.querySelector(`input[name="${ns}-${i}"]:checked`);return r?r.value:'';}const e=document.getElementById(ns+'-'+i);return e?e.value:st.v[i];});
+
+/* 小测 */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rint(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+function newQuiz(sub){
+  const l=shuf(live(sub).filter(x=>!x.dict)),A=l.filter(x=>x.pri==='a'),B=l.filter(x=>x.pri!=='a');
+  const k=Math.min(7,A.length),pickd=A.slice(0,k).concat(B.slice(0,10-k));for(const x of A.slice(k))if(pickd.length<10)pickd.push(x);
+  Q[sub]={qs:shuf(pickd).map(x=>fresh(x)),t0:Date.now(),end:0};
+}
+const mmss=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function quiz(){
+  const q=Q[S.sub],name=SUB[S.sub].name;
+  if(!q){app.innerHTML=`<div class="rd"><h1>${name}小测，10 题</h1><p>合上资料，拿一张白纸，限时 25 分钟。题目从你勾选的考试范围里抽，必拿的题型占大头，每次都不一样。</p><p>答错的会自动进错题本。</p><div class="row"><button type="button" class="btn main" data-act="qstart">开始</button></div></div>`;return;}
+  const ok=q.end?q.qs.filter(s=>s.g.every(r=>r.ok)).length:0;
+  app.innerHTML=`<div class="rd">${q.end?`<p class="score">${ok} / ${q.qs.length}</p><p>用时 ${mmss(q.end-q.t0)}。${ok>=q.qs.length*.8?'很稳，把错的重练一遍就去睡觉。':ok>=q.qs.length*.6?'会一大半了，把错的题型练到过关再测。':'先别急着再测，去错题里把这些题型重练一遍。'}</p><div class="row"><button type="button" class="btn main" data-tab="bad">去练错题</button><button type="button" class="btn" data-act="qstart">再测一次</button></div>`:`<h1>${name}小测</h1><p class="mut">已用 <span id="clock">${mmss(Date.now()-q.t0)}</span>，建议 25 分钟内交卷。不会的先空着。</p>`}
+  ${q.qs.map((s,i)=>`<section class="q"><h3>第 ${i+1} 题${q.end?(s.g.every(r=>r.ok)?'　✓':'　✗'):''}</h3>${body(s,'Q'+i,{reveal:!!q.end})}${q.end&&!s.g.every(r=>r.ok)?`<details><summary>看解法</summary><div><ol class="steps">${s.m.steps.map(x=>`<li>${txt(x)}</li>`).join('')}</ol><button type="button" class="btn" data-go="${s.it.id}">练这个题型</button></div></details>`:''}</section>`).join('')}
+  ${q.end?'':'<div class="row"><button type="button" class="btn main" data-act="qend">交卷</button></div>'}</div>`;
+}
+function endQuiz(){
+  const q=Q[S.sub];q.qs.forEach((s,i)=>{s.v=read('Q'+i,s);s.g=s.m.ans.map((a,j)=>grade(a,s.v[j]));});
+  const empty=q.qs.filter(s=>s.g.every(r=>r.empty)).length;
+  if(empty&&!confirm(`还有 ${empty} 题没做，确定交卷吗？`)){q.qs.forEach(s=>s.g=null);return;}
+  q.end=Date.now();q.qs.forEach(s=>mark(s.it,s.g.every(r=>r.ok),false));render();
+}
+const badList=sub=>SUB[sub].items.filter(x=>S.bad[x.id]);
+function bad(){
+  const l=badList(S.sub);
+  app.innerHTML=`<div class="rd"><h1>${SUB[S.sub].name}错题</h1>${l.length?`<p>重做时题目会换数字。每个题型再做对 2 次，就自动移出。</p>${l.map(x=>`<div class="item"><div class="hd"><h3>${esc(x.t)}</h3><button type="button" class="btn" data-go="${x.id}" data-cover="1">重练</button></div><p>${txt(x.see)}</p><p class="mut">还要做对 ${S.bad[x.id]} 次</p></div>`).join('')}`:`<p>现在没有错题。练习和小测里答错的题型会出现在这里。</p><div class="row"><button type="button" class="btn main" data-tab="quiz">做一次小测</button></div>`}</div>`;
+}
+function sheet(){
+  const l=live(S.sub),chs=[...new Set(l.map(x=>x.ch))].sort((a,b)=>parseInt(a)-parseInt(b));
+  app.innerHTML=`<div class="rd"><h1>${SUB[S.sub].name}速查</h1><p>盖住蓝字，看着标题说出第一步。说不出来就点“练”。</p><div class="row"><button type="button" class="btn" data-act="print">打印</button></div>
+  ${chs.map(c=>`<h2>${esc(c)}</h2>${l.filter(x=>x.ch===c).map(x=>`<div class="item"><div class="hd"><h3>${esc(x.t)}</h3><button type="button" class="btn" data-go="${x.id}">练</button></div><p style="color:var(--pen)">${txt(x.f)}</p><p>${txt(x.see)}</p>${x.dict?`<details><summary>看完整代码</summary><div>${code(x.ref)}</div></details>`:''}</div>`).join('')}`).join('')}</div>`;
+}
+
+/* 安排 */
+const MSG=[['发给同学或学委','在吗，想请教一下 C# 和大学物理C 的期末：1. 考哪几章？老师有没有划重点或发提纲？2. 题型是什么，每种多少分？3. C# 是笔试还是上机？4. 物理能带计算器吗？5. 方便的话，把作业题和单元测试题拍给我看看，谢谢！'],
+['发给任课老师','老师您好，我是××班的×××，学号××。这学期您的课我落下很多，是我自己的问题。我正在抓紧复习，想请问：之前没交的作业和实验现在还能补交吗？我今天就可以完成。另外想确认一下期末的考试范围和题型。谢谢老师。'],
+['发给豆包、DeepSeek 等 AI，配上题目照片','我是零基础，明天就考这门课。请讲这道题：1. 先告诉我考的是哪个知识点；2. 用最少的步骤写出卷面上能得分的解答；3. 告诉我下次看到什么字眼就用这个方法；4. 出一道只改数字的同类题让我做，等我答完再批改。']];
+const TODO=[['ok','确认自己能参加考试','登录教务系统看两门课的考试安排和资格状态，看不出来就问辅导员。缺课或缺作业太多可能被取消资格。'],['hw','补交作业和实验','打开平时交作业的平台，看还有哪些没交，能补的今天就补。平时分低的话，这一步比刷题更急。'],['scope','要到考试范围','老师的重点、提纲、作业题、单元测试题。拿到以后，作业原题优先，再到下面去掉不考的章。'],['room','确认考场信息','时间、地点、证件、能不能带计算器、C# 是笔试还是上机。']];
+const HR=36e5,pad=x=>String(x).padStart(2,'0');
+const loc=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function defExam(){const a=new Date();a.setDate(a.getDate()+1);a.setHours(9,0,0,0);const b=new Date(a);b.setHours(14,30);return{t1:loc(a),t2:loc(b),first:'p',guess:true};}
+function nightsIn(a,b){ // 23:30 到 5:30 之间安排睡觉
+  const r=[];const d=new Date(a);d.setDate(d.getDate()-1);d.setHours(23,30,0,0);
+  for(;d.getTime()<b;d.setDate(d.getDate()+1)){const s=Math.max(d.getTime(),a),e=Math.min(d.getTime()+6*HR,b);const s2=s===a&&a>d.getTime()?a+.5*HR:s;if(e-s2>=2*HR)r.push([s2,e]);}
+  return r;}
+function lay(a,b,blocks,out){ // 把学习块按比例铺进空闲时间，遇到睡觉就断开
+  const ns=nightsIn(a,b-HR),free=[];let p=a;for(const [s,e] of ns){if(s>p)free.push([p,s]);out.push({s,e,t:'睡觉',d:'别通宵，睡不够背下来的东西想不起来。'});p=e;}if(b>p)free.push([p,b]);
+  const tot=free.reduce((x,f)=>x+f[1]-f[0],0),sum=blocks.reduce((x,k)=>x+k.w,0);let i=0,pos=free.length?free[0][0]:a;
+  for(const k of blocks){let need=tot*k.w/sum;while(need>6e4&&i<free.length){const can=free[i][1]-pos,u=Math.min(can,need);if(u>=5*6e4)out.push({s:pos,e:pos+u,t:k.t,d:k.d});need-=u;pos+=u;if(free[i][1]-pos<6e4){i++;if(free[i])pos=free[i][0];}}}
+}
+function schedule(now,x){
+  const t1=new Date(x.t1).getTime(),t2=new Date(x.t2).getTime(),A=SUB[x.first].name,B=SUB[x.first==='p'?'c':'p'].name,out=[];
+  if(!(t1>0)||!(t2>0))return{err:'把两门考试的时间填完整。'};
+  if(t2<t1+HR)return{err:'第二门要晚于第一门，检查一下时间。'};
+  const now5=Math.ceil(now/3e5)*3e5;
+  if(t1>now5){const end=t1-HR,h=(end-now5)/HR;
+    if(h>=6)lay(now5,end,[{w:Math.min(.5,h*.05),t:'办完上面四件事',d:'消息发出去就开始学，不用等回复。'},{w:h*.2,t:B+'：必拿题型第一轮',d:'看例题，每个题型至少做对 1 次。'},{w:h*.27,t:A+'：必拿题型第一轮',d:'看例题，每个题型至少做对 1 次。'},{w:h*.15,t:B+'：必拿题型练到过关',d:'遮住例题，再做对 1 次。'},{w:h*.2,t:A+'：必拿过关，再练常考',d:'遮住例题做。时间不够就不碰“有空再看”。'},{w:h*.16,t:A+'：小测、错题、速查',d:'做 1 次小测，只补错的题型。'}],out);
+    else if(h>=.5)lay(now5,end,[...(t2-t1<4*HR?[{w:3,t:B+'：只练必拿题型',d:'两门挨得近，第二门也要提前看。'}]:[]),{w:3,t:A+'：只练必拿题型',d:'每个题型做对 1 次就往下走。'},{w:1,t:A+'：速查从头看一遍',d:'看着标题说出第一步。'}],out);
+    if(end>now5)out.push({s:end,e:t1,t:'吃饭、赶路、入场',d:'带证件、笔和允许带的计算器。'});}
+  if(t1+2*HR>now)out.push({s:t1,e:Math.min(t1+2*HR,t2),t:'考试：'+A,ex:1});
+  const p=Math.max(t1+2*HR,now5),e2=t2-.75*HR;
+  if(e2-p>=.5*HR)lay(p,e2,e2-p>4*HR?[{w:3,t:B+'：练没过关的题型',d:'先必拿，再常考。'},{w:2,t:B+'：小测、错题、速查',d:'只补错的题型。'}]:[{w:1,t:B+'：错题和速查',d:'吃点东西，不要和人对上一门的答案。'}],out);
+  if(t2>Math.max(p,now))out.push({s:Math.max(p,e2),e:t2,t:'赶路、入场',d:''});
+  if(t2+2*HR>now)out.push({s:t2,e:t2+2*HR,t:'考试：'+B,ex:1});
+  if(!out.length)return{err:'两门都考完了，好好休息。'};
+  out.sort((a,b)=>a.s-b.s);const m=[];for(const o of out){const z=m[m.length-1];if(z&&z.t===o.t&&o.s-z.e<6e4)z.e=o.e;else m.push(o);}
+  return{rows:m};
+}
+const hm=t=>{const d=new Date(Math.round(t/3e5)*3e5);return pad(d.getHours())+':'+pad(d.getMinutes());};
+const dayName=(t,now)=>{const a=new Date(t),b=new Date(now);const k=Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);return k===0?'今天':k===1?'明天':k===2?'后天':(a.getMonth()+1)+'月'+a.getDate()+'日';};
+function ttHtml(){const now=Date.now(),x=S.exam||defExam(),r=schedule(now,x);if(r.err)return `<p class="say no">${r.err}</p>`;let last='';
+  return `${x.guess?'<p class="mut">现在按“明天 9:00 和 14:30 开考”估计，改成真实时间后会重新排。</p>':''}<ul class="tt">${r.rows.map(o=>{const d=dayName(o.s,now),h=d!==last?d+' ':'';last=d;return `<li class="${o.ex?'ex':''}"><span>${h}${hm(o.s)}–${hm(o.e)}</span><span><b>${esc(o.t)}</b>${o.d?`<span class="mut">${esc(o.d)}</span>`:''}</span></li>`;}).join('')}</ul>`;}
+function needHtml(){const g=S.grade[S.sub]||{},v=k=>g[k]===''||g[k]===undefined?NaN:+g[k];const w1=v('w1'),w2=isNaN(v('w2'))?0:v('w2'),w3=v('w3'),a=v('a'),b=isNaN(v('b'))?0:v('b');
+  if([w1,w3].some(isNaN))return '<p>先填成绩比例。比例看课程平台或问老师。</p>';
+  if(Math.abs(w1+w2+w3-100)>.01)return `<p class="say no">三个比例加起来是 ${w1+w2+w3}%，应该等于 100%。</p>`;
+  if(isNaN(a))return '<p>再填平时分，就能算出期末至少要考多少。</p>';
+  if(!(w3>0))return '<p class="say no">期末比例要大于 0。</p>';
+  const need=Math.ceil((60-(a*w1+b*w2)/100)/(w3/100)-1e-9);
+  return need<=0?'<p><b>按这个比例，总评已经够 60。</b>仍然要去考，缺考不算数。</p>':need>100?'<p class="say no"><b>期末满分也不到 60。</b>现在最要紧的是补交作业、联系老师，把平时分提上来。</p>':`<p>期末至少要考</p><p class="score">${need} 分</p>${need>75?'<p>这个分数不低，先问能不能补交作业，把平时分提上来。</p>':''}`;}
+function plan(){
+  const x=S.exam||defExam(),g=S.grade[S.sub]||{},name=SUB[S.sub].name,chs=[...new Set(SUB[S.sub].items.map(chKey))].sort((a,b)=>parseInt(a.slice(2))-parseInt(b.slice(2)));
+  const f=(k,l)=>`<label>${l}<input id="g-${k}" data-g="${k}" type="number" inputmode="decimal" min="0" max="100" value="${esc(g[k]===undefined?'':g[k])}"></label>`;
+  app.innerHTML=`<div class="rd"><h1>先办四件事，再开始学</h1><p>前 30 分钟先做这些，可能比多练十道题更值分。</p>
+  ${TODO.map(([k,t,d])=>`<label class="tick"><input type="checkbox" id="todo-${k}" data-todo="${k}" ${S.todo[k]?'checked':''}><span><b>${t}</b><br><span class="mut">${d}</span></span></label>`).join('')}
+  <h2>可以直接复制的消息</h2>${MSG.map(([t,m],i)=>`<details><summary>${t}</summary><div><div class="msg">${esc(m)}</div><button type="button" class="btn" data-copy="${i}">复制</button></div></details>`).join('')}
+  <h2>时间表</h2><div class="two wide"><label>第一门考什么<select id="ex-first" data-ex="first"><option value="p" ${x.first==='p'?'selected':''}>大学物理C</option><option value="c" ${x.first==='c'?'selected':''}>C#</option></select></label><label>第一门开考时间<input id="ex-t1" data-ex="t1" type="datetime-local" value="${esc(x.t1)}"></label><label>第二门开考时间<input id="ex-t2" data-ex="t2" type="datetime-local" value="${esc(x.t2)}"></label></div><div id="tt">${ttHtml()}</div><p class="mut">每学 50 分钟停 10 分钟，吃饭时间算在学习段里。</p>
+  <h2>${name}的考试范围</h2><p>拿到老师的范围后，去掉不考的章，练习、小测和速查都会跟着变。</p>${chs.map(k=>`<label class="tick"><input type="checkbox" data-ch="${esc(k)}" ${S.off[k]?'':'checked'}><span>${esc(k.slice(2))}</span></label>`).join('')}
+  <h2>${name}期末要考多少分</h2><p class="mut">${S.sub==='p'?'默认的 40%、10%、50% 来自学校物理教学中心 2016 年的公开简介，可能已经变了，以老师说的为准。':'没有查到 C# 的公开比例，问老师后填进来。没有期中就空着。'}有的课还规定卷面最低分，一起问清楚。</p><div class="two">${f('w1','平时占 %')}${f('w2','期中占 %')}${f('w3','期末占 %')}${f('a','平时得分')}${f('b','期中得分')}</div><div id="need" class="res">${needHtml()}</div>
+  <h2>考场上怎么保分</h2><ul><li>先用 2 分钟翻完整张卷子，先做会的。</li><li>一个空都不留。选择和判断凭印象也要选。</li><li>物理计算题：写“解”、写公式、代入数字、写单位。算不出结果，公式也常常有分。</li><li>C# 编程题：先把类、字段、构造函数、Main 的框架写上，再填中间。</li><li>最后 10 分钟只查漏题、单位和分号。</li></ul>
+  <h2>万一没过</h2><p>一般还有补考，所以一定要去考，也不要作弊或找人替考，那样连补考机会都可能没有。具体规定以教务系统和辅导员的答复为准。</p>
+  <h2>关于这个页面</h2><p>题型轻重是按课程大纲和常见考法估计的，不是老师划的重点。进度只存在这台设备的浏览器里，换手机或清理缓存就没有了。</p><div class="row"><button type="button" class="btn" data-act="reset">清空进度</button></div></div>`;
+}
+function render(keep){
+  clearInterval(tick);const y=window.pageYOffset;
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===S.sub));
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const k=badList(S.sub).length;$('#badn').textContent=k||'';
+  if((S.tab==='learn'||S.tab==='sheet')&&!live(S.sub).length)app.innerHTML='<div class="rd"><h1>没有选中任何一章</h1><p>去“安排”里勾上要考的章。</p><div class="row"><button type="button" class="btn main" data-tab="plan">去选范围</button></div></div>';
+  else ({learn,quiz,bad,sheet,plan}[S.tab]||learn)();
+  if(S.tab==='quiz'&&Q[S.sub]&&!Q[S.sub].end)tick=setInterval(()=>{const c=$('#clock');if(c)c.textContent=mmss(Date.now()-Q[S.sub].t0);},1000);
+  window.scrollTo(0,keep?y:0);save();
+}
+function keepInputs(){if(S.tab==='learn'&&V&&$('.try'))V.v=read('L',V);const q=Q[S.sub];if(S.tab==='quiz'&&q&&!q.end)q.qs.forEach((s,i)=>s.v=read('Q'+i,s));}
+function copy(t){const old=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;min-height:0;height:1px';document.body.appendChild(a);a.select();let k=false;try{k=document.execCommand('copy');}catch(e){}a.remove();say(k?'已复制':'复制不了，长按文字手动复制');};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>say('已复制'),old);else old();}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.sub){keepInputs();S.sub=d.sub;V=null;render();}
+  else if(d.tab){keepInputs();S.tab=d.tab;render();}
+  else if(d.go){keepInputs();S.cur[S.sub]=d.go;S.off[chKey(BY[d.go])]&&delete S.off[chKey(BY[d.go])];if(d.cover)S.cover=true;V=null;S.tab='learn';render();}
+  else if(d.copy)copy(MSG[+d.copy][1]);
+  else if(d.act==='check')check();
+  else if(d.act==='solve'){V.v=read('L',V);V.g=V.m.ans.map((a,i)=>grade(a,V.v[i]));V.seen=true;if(!V.g.every(r=>r.ok))mark(V.it,false);render(true);}
+  else if(d.act==='again'){V=fresh(V.it,V.p);render(true);const t=$('.try');if(t)t.scrollIntoView();}
+  else if(d.act==='cover'){keepInputs();S.cover=!S.cover;render();}
+  else if(d.act==='qstart'){newQuiz(S.sub);if(!Q[S.sub].qs.length){delete Q[S.sub];say('先到“安排”里勾上要考的章');return;}render();}
+  else if(d.act==='qend')endQuiz();
+  else if(d.act==='print')window.print();
+  else if(d.act==='reset'){if(confirm('清空两门课的练习进度和错题？清空后不能恢复。')){S.ok={};S.bad={};V=null;Q={};render(true);say('已清空');}}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(t.id==='pick'){S.cur[S.sub]=t.value;V=null;render();}
+  else if(d.todo){S.todo[d.todo]=t.checked;save();}
+  else if(d.ch){if(t.checked)delete S.off[d.ch];else S.off[d.ch]=1;delete Q[S.sub];save();}
+  else if(d.ex){S.exam=Object.assign({},S.exam||defExam(),{[d.ex]:t.value,guess:false});save();$('#tt').innerHTML=ttHtml();}
+});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.g){(S.grade[S.sub]=S.grade[S.sub]||{})[d.g]=e.target.value;save();$('#need').innerHTML=needHtml();}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.ns==='L'&&e.target.tagName==='INPUT'){e.preventDefault();if($('[data-act=check]'))check();}});
+render();
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
